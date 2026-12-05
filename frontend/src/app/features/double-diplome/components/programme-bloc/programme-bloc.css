@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+.programme {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.type {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--org);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.card-title {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+.essentiel {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 14px;
+}
+.essentiel dt {
+  color: var(--mute);
+}
+.essentiel dd {
+  margin: 0;
+}
+.domaines {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.a-completer {
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--niv-orange-fond);
+  border: 1px solid var(--niv-orange-bord);
+  font-size: 13px;
+}
+.filieres {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.filieres li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.filiere-nom {
+  font-weight: 600;
+}
+.description {
+  flex-basis: 100%;
+}
+.tags-row {
+  margin: 0;
+}
+.tags-row a.tag {
+  text-decoration: none;
+}
+.sous-titre {
+  font-size: 15px;
+  margin: 10px 0 4px;
+}

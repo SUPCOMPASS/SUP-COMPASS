@@ -3,9 +3,29 @@ import { DataService } from '../../../../core/services/data.service';
 import { AsyncState } from '../../../../shared/components/async-state/async-state';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { SchoolCard } from '../../../../shared/components/school-card/school-card';
+import { Ecole, TypeProgramme } from '../../../../core/models/models';
+import { LIBELLE_TYPE, SchoolCard } from '../../../../shared/components/school-card/school-card';
 
 const TOUS = 'all';
+
+export type FiltresEcoles = { pays: string; type: string; domaine: string; rang: number };
+
+/**
+ * Filtre les écoles. Un rang non renseigné (null) ne masque jamais l'école :
+ * seules les bornes connues sont comparées au rang de l'étudiant.
+ */
+export function filtrerEcoles(ecoles: readonly Ecole[], f: FiltresEcoles): Ecole[] {
+  return ecoles.filter((ecole) => {
+    const matchPays = f.pays === TOUS || ecole.pays === f.pays;
+    const matchType = f.type === TOUS || ecole.types.includes(f.type as TypeProgramme);
+    const matchDom = f.domaine === TOUS || ecole.domaines.includes(f.domaine);
+    const matchRang =
+      isNaN(f.rang) ||
+      ((ecole.rangMin === null || f.rang >= ecole.rangMin) &&
+        (ecole.rangMax === null || f.rang <= ecole.rangMax));
+    return matchPays && matchType && matchDom && matchRang;
+  });
+}
 
 @Component({
   selector: 'app-ecoles',
@@ -22,30 +42,25 @@ export class Ecoles {
   protected readonly paysList = computed(() =>
     [...new Set(this.data.ecoles.items().map((e) => e.pays))].sort(),
   );
-  protected readonly langues = computed(() =>
-    [...new Set(this.data.ecoles.items().map((e) => e.langue))].sort(),
-  );
+  protected readonly types = (Object.keys(LIBELLE_TYPE) as TypeProgramme[]).map((id) => ({
+    id,
+    label: LIBELLE_TYPE[id],
+  }));
   protected readonly domainesFilter = this.data.domaines.items;
 
   protected readonly selectedPays = signal<string>(TOUS);
-  protected readonly selectedLangue = signal<string>(TOUS);
+  protected readonly selectedType = signal<string>(TOUS);
   protected readonly selectedDomaine = signal<string>(TOUS);
   protected readonly rangInput = signal('');
 
-  protected readonly filteredEcoles = computed(() => {
-    const pays = this.selectedPays();
-    const langue = this.selectedLangue();
-    const dom = this.selectedDomaine();
-    const rang = parseInt(this.rangInput(), 10);
-
-    return this.data.ecoles.items().filter((ecole) => {
-      const matchPays = pays === TOUS || ecole.pays === pays;
-      const matchLangue = langue === TOUS || ecole.langue === langue;
-      const matchDom = dom === TOUS || ecole.domaines.includes(dom);
-      const matchRang = isNaN(rang) || (rang >= ecole.rangMin && rang <= ecole.rangMax);
-      return matchPays && matchLangue && matchDom && matchRang;
-    });
-  });
+  protected readonly filteredEcoles = computed(() =>
+    filtrerEcoles(this.data.ecoles.items(), {
+      pays: this.selectedPays(),
+      type: this.selectedType(),
+      domaine: this.selectedDomaine(),
+      rang: parseInt(this.rangInput(), 10),
+    }),
+  );
 
   protected onRangChange(event: Event): void {
     this.rangInput.set((event.target as HTMLInputElement).value);
@@ -53,7 +68,7 @@ export class Ecoles {
 
   protected reset(): void {
     this.selectedPays.set(TOUS);
-    this.selectedLangue.set(TOUS);
+    this.selectedType.set(TOUS);
     this.selectedDomaine.set(TOUS);
     this.rangInput.set('');
   }

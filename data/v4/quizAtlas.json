@@ -1,0 +1,198 @@
+{
+ "id": "atlas",
+ "titre": "Atlas des compétences",
+ "echelle": [
+  {
+   "valeur": 0,
+   "label": "Pas du tout"
+  },
+  {
+   "valeur": 1,
+   "label": "Plutôt non"
+  },
+  {
+   "valeur": 3,
+   "label": "Moyennement"
+  },
+  {
+   "valeur": 4,
+   "label": "Plutôt oui"
+  },
+  {
+   "valeur": 5,
+   "label": "Tout à fait"
+  }
+ ],
+ "methode": "Compétences : note d'un critère = moyenne de ses 2 affirmations (0 à 5), gardée avec une décimale. Ambitions : 11 thèmes notés de 0 à 5 sur un seul écran (ou passés). compat(v, p) = 100 × (1 − Σ|v'ᵢ − p'ᵢ| / (5 × n)), où v' et p' sont les valeurs diminuées de leur propre moyenne (on compare la forme, pas le niveau). Score d'un domaine = compat(compétences) si les ambitions sont ignorées ; sinon 0,5 × compat(compétences) + 0,5 × compat(ambitions). Ignorer les ambitions les retire du calcul (elles ne sont pas mises à 0). Tri sur la valeur exacte, affichage arrondi. Management (mi) n'est jamais classé seul : si son score ≥ score du 1er domaine technique − 4, le résultat ajoute « + Management ». Sinon, si les deux premiers domaines techniques sont à 4 points ou moins et que leur paire existe dans les combinaisons, le résultat propose la combinaison.",
+ "affirmations": [
+  {
+   "id": "q1",
+   "critere": "materiel",
+   "texte": "J’aime comprendre comment fonctionnent les composants électroniques et les machines.",
+   "ordre": 0
+  },
+  {
+   "id": "q2",
+   "critere": "code",
+   "texte": "Écrire du code pour résoudre un problème me donne envie de continuer.",
+   "ordre": 1
+  },
+  {
+   "id": "q3",
+   "critere": "maths",
+   "texte": "Les maths (probabilités, algèbre, optimisation) m’attirent plutôt qu’elles ne me freinent.",
+   "ordre": 2
+  },
+  {
+   "id": "q4",
+   "critere": "equipe",
+   "texte": "Je donne le meilleur de moi-même quand je travaille en équipe.",
+   "ordre": 3
+  },
+  {
+   "id": "q5",
+   "critere": "concret",
+   "texte": "Je préfère voir un résultat tangible rapidement plutôt qu’une théorie abstraite.",
+   "ordre": 4
+  },
+  {
+   "id": "q6",
+   "critere": "creativite",
+   "texte": "J’aime imaginer des solutions originales plutôt que suivre une méthode connue.",
+   "ordre": 5
+  },
+  {
+   "id": "q7",
+   "critere": "rigueur",
+   "texte": "Je vérifie mon travail jusqu’au moindre détail avant de le rendre.",
+   "ordre": 6
+  },
+  {
+   "id": "q8",
+   "critere": "recherche",
+   "texte": "Lire des articles scientifiques ou explorer un sujet en profondeur me passionne.",
+   "ordre": 7
+  },
+  {
+   "id": "q9",
+   "critere": "materiel",
+   "texte": "Je suis curieux·se de savoir comment un réseau, un capteur ou un processeur fonctionne.",
+   "ordre": 8
+  },
+  {
+   "id": "q10",
+   "critere": "code",
+   "texte": "Je suis à l’aise pour passer plusieurs heures à programmer ou déboguer.",
+   "ordre": 9
+  },
+  {
+   "id": "q11",
+   "critere": "maths",
+   "texte": "Modéliser un problème avec des équations me semble naturel.",
+   "ordre": 10
+  },
+  {
+   "id": "q12",
+   "critere": "equipe",
+   "texte": "Coordonner un groupe et partager les tâches ne me pose aucun souci.",
+   "ordre": 11
+  },
+  {
+   "id": "q13",
+   "critere": "concret",
+   "texte": "Je veux que mon travail ait un impact direct sur des utilisateurs réels.",
+   "ordre": 12
+  },
+  {
+   "id": "q14",
+   "critere": "creativite",
+   "texte": "Je propose souvent de nouvelles idées dans mes projets.",
+   "ordre": 13
+  },
+  {
+   "id": "q15",
+   "critere": "rigueur",
+   "texte": "Je suis organisé·e et je respecte les normes et les délais.",
+   "ordre": 14
+  },
+  {
+   "id": "q16",
+   "critere": "recherche",
+   "texte": "Je peux persévérer longtemps sur un problème sans réponse évidente.",
+   "ordre": 15
+  }
+ ],
+ "ambitions": {
+  "titre": "Ce qui te passionne",
+  "consigne": "Note chaque thème de 0 à 5, ou passe cette étape.",
+  "items": [
+   {
+    "id": "amb-ia",
+    "domaineId": "ia",
+    "label": "Données & intelligence artificielle",
+    "court": "Faire parler les données et créer des IA qui prédisent ou décident."
+   },
+   {
+    "id": "amb-cy",
+    "domaineId": "cy",
+    "label": "Cybersécurité",
+    "court": "Protéger des systèmes, trouver et corriger leurs failles."
+   },
+   {
+    "id": "amb-cl",
+    "domaineId": "cl",
+    "label": "Cloud & infrastructures",
+    "court": "Faire tourner et automatiser les serveurs et services utilisés par des millions de personnes."
+   },
+   {
+    "id": "amb-gl",
+    "domaineId": "gl",
+    "label": "Applications & logiciels",
+    "court": "Concevoir et coder des applications web, mobiles ou métier."
+   },
+   {
+    "id": "amb-rt",
+    "domaineId": "rt",
+    "label": "Réseaux & télécoms (5G, fibre)",
+    "court": "Connecter un pays : réseaux mobiles, fibre, Internet."
+   },
+   {
+    "id": "amb-rf",
+    "domaineId": "rf",
+    "label": "Ondes, satellites & optique",
+    "court": "Antennes, radars, satellites et lumière."
+   },
+   {
+    "id": "amb-em",
+    "domaineId": "em",
+    "label": "Électronique & embarqué",
+    "court": "Les cartes et puces qui font marcher voitures, avions et appareils."
+   },
+   {
+    "id": "amb-iot",
+    "domaineId": "iot",
+    "label": "Robots & objets connectés",
+    "court": "Robots, drones, usines et villes intelligentes."
+   },
+   {
+    "id": "amb-sm",
+    "domaineId": "sm",
+    "label": "Images, sons & multimédia",
+    "court": "Vision par ordinateur, imagerie médicale, vidéo, 3D."
+   },
+   {
+    "id": "amb-mq",
+    "domaineId": "mq",
+    "label": "Maths appliquées & quantique",
+    "court": "Modéliser, optimiser, calculer ; cryptographie et quantique."
+   },
+   {
+    "id": "amb-mi",
+    "domaineId": "mi",
+    "label": "Projets, produit & entreprise",
+    "court": "Mener une équipe, lancer un produit ou une startup."
+   }
+  ]
+ },
+ "poidsAmbitions": 0.5
+}

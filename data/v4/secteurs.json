@@ -1,0 +1,66 @@
+[
+ {
+  "id": "tel",
+  "nom": "Opérateurs télécom"
+ },
+ {
+  "id": "equ",
+  "nom": "Équipementiers télécom"
+ },
+ {
+  "id": "esn",
+  "nom": "ESN et conseil IT"
+ },
+ {
+  "id": "edi",
+  "nom": "Éditeurs et SaaS"
+ },
+ {
+  "id": "ban",
+  "nom": "Banque, assurance, paiement"
+ },
+ {
+  "id": "ind",
+  "nom": "Industrie et automobile"
+ },
+ {
+  "id": "aer",
+  "nom": "Aéronautique, spatial, défense"
+ },
+ {
+  "id": "san",
+  "nom": "Santé"
+ },
+ {
+  "id": "ene",
+  "nom": "Énergie et environnement"
+ },
+ {
+  "id": "pub",
+  "nom": "Administration et régulateurs"
+ },
+ {
+  "id": "rec",
+  "nom": "Recherche et université"
+ },
+ {
+  "id": "sta",
+  "nom": "Startups"
+ },
+ {
+  "id": "med",
+  "nom": "Médias, jeux, culture"
+ },
+ {
+  "id": "sem",
+  "nom": "Semi-conducteurs"
+ },
+ {
+  "id": "con",
+  "nom": "Conseil en stratégie et management"
+ },
+ {
+  "id": "log",
+  "nom": "Logistique et transport"
+ }
+]

@@ -12,8 +12,11 @@ export class AdminLayout {
   protected readonly sections = [
     { path: 'domaines', label: 'Domaines' },
     { path: 'combinaisons', label: 'Combinaisons' },
+    { path: 'metiers', label: 'Métiers' },
     { path: 'parcours', label: 'Parcours' },
     { path: 'ecoles', label: 'Écoles' },
-    { path: 'criteres', label: 'Critères atlas' },
+    { path: 'programmes', label: 'Programmes' },
+    { path: 'glossaire', label: 'Glossaire' },
+    { path: 'messages', label: 'Messages' },
   ];
 }

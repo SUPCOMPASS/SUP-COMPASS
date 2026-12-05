@@ -1,0 +1,102 @@
+<section class="page">
+  <app-page-header
+    heading="Explorateur des métiers"
+    subtitle="Filtre et trie les métiers par niveau d’avenir, de risque IA ou de demande."
+    [crumbs]="[{ label: 'Domaines', link: '/domaines' }, { label: 'Métiers' }]"
+  />
+
+  <app-async-state
+    [status]="data.status()"
+    [error]="data.error()"
+    (retry)="data.load()"
+    label="Chargement des métiers…"
+    [lines]="6"
+  >
+    <form class="card filtres" role="search" (submit)="$event.preventDefault()">
+      <div class="field">
+        <label for="f-recherche">Rechercher</label>
+        <input
+          id="f-recherche"
+          type="search"
+          placeholder="Ex. data, réseau, cloud…"
+          [value]="recherche()"
+          (input)="recherche.set(valeur($event))"
+        />
+      </div>
+      <div class="field">
+        <label for="f-domaine">Domaine</label>
+        <select id="f-domaine" (change)="filtreDomaine.set(valeur($event))">
+          <option value="" [selected]="!filtreDomaine()">Tous les domaines</option>
+          @for (d of data.domaines.items(); track d.id) {
+            <option [value]="d.id" [selected]="filtreDomaine() === d.id">{{ d.nom }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-acces">Accès</label>
+        <select id="f-acces" (change)="filtreAcces.set(valeur($event))">
+          <option value="" [selected]="!filtreAcces()">Tous les accès</option>
+          @for (a of accesListe; track a.id) {
+            <option [value]="a.id" [selected]="filtreAcces() === a.id">{{ a.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-secteur">Secteur</label>
+        <select id="f-secteur" (change)="filtreSecteur.set(valeur($event))">
+          <option value="" [selected]="!filtreSecteur()">Tous les secteurs</option>
+          @for (s of data.secteurs.items(); track s.id) {
+            <option [value]="s.id" [selected]="filtreSecteur() === s.id">{{ s.nom }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-tri">Trier</label>
+        <select id="f-tri" (change)="changerTri($event)">
+          @for (t of tris; track t.id) {
+            <option [value]="t.id" [selected]="tri() === t.id">{{ t.label }}</option>
+          }
+        </select>
+      </div>
+    </form>
+
+    <p class="resultats" aria-live="polite">
+      <strong>{{ filtres().length }}</strong>
+      <app-info-bulle terme="metier">métiers</app-info-bulle>
+      @if (filtres().length !== data.metiers.items().length) {
+        <button type="button" class="btn btn-outline btn-sm" (click)="reinitialiser()">
+          Tout afficher
+        </button>
+      }
+    </p>
+
+    @if (!filtres().length) {
+      <app-empty-state heading="Aucun métier" message="Aucun métier ne correspond à ces filtres." />
+    } @else if (tri() === 'domaine') {
+      @for (g of groupes(); track g.domaine.id) {
+        <section class="groupe">
+          <h2 class="groupe-titre" [style.border-color]="g.domaine.couleur">
+            {{ g.domaine.nom }}
+          </h2>
+          @for (s of g.sous; track s.sousDomaine.id) {
+            <h3 class="sous-titre">
+              <app-info-bulle terme="sous-domaine">{{ s.sousDomaine.nom }}</app-info-bulle>
+              <span class="compte">{{ s.metiers.length }}</span>
+            </h3>
+            <div class="grid-metiers">
+              @for (m of s.metiers; track m.id) {
+                <app-metier-card [metier]="m" [resume]="false" />
+              }
+            </div>
+          }
+        </section>
+      }
+    } @else {
+      <div class="grid-metiers">
+        @for (m of tries(); track m.id) {
+          <app-metier-card [metier]="m" [resume]="false" />
+        }
+      </div>
+    }
+  </app-async-state>
+</section>

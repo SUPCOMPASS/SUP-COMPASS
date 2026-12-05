@@ -1,0 +1,23 @@
+<span class="ib">
+  <button
+    type="button"
+    class="ib-terme"
+    [class.avec-bulle]="contenu()"
+    [attr.aria-describedby]="contenu() ? idBulle : null"
+    (click)="basculer()"
+    (keydown.escape)="etat.set('ferme')"
+    (blur)="etat.set('auto')"
+  >
+    <ng-content>{{ nom() }}</ng-content>
+  </button>
+  @if (contenu()) {
+    <span
+      role="tooltip"
+      class="ib-bulle"
+      [id]="idBulle"
+      [class.ouvert]="etat() === 'ouvert'"
+      [class.ferme]="etat() === 'ferme'"
+      >{{ contenu() }}</span
+    >
+  }
+</span>

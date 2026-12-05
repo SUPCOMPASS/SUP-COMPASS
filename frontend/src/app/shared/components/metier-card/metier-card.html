@@ -1,0 +1,18 @@
+<article class="card metier-card">
+  <h3 class="mc-nom">
+    <a [routerLink]="['/metiers', metier().id]">{{ metier().nom }}</a>
+  </h3>
+  @if (resume()) {
+    <p class="mc-resume">{{ metier().resume }}</p>
+  }
+  <div class="mc-badges">
+    <app-niveau-badge indicateur="avenir" [niveau]="metier().niveaux.avenir" />
+    <app-niveau-badge indicateur="risque" [niveau]="metier().niveaux.risque" />
+    <app-niveau-badge indicateur="exposition" [niveau]="metier().niveaux.exposition" />
+    <app-niveau-badge
+      indicateur="demande"
+      libelle="Tunisie"
+      [niveau]="metier().niveaux.demande.actuelle.tn"
+    />
+  </div>
+</article>

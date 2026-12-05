@@ -1,0 +1,58 @@
+.ib {
+  position: relative;
+  display: inline-block;
+}
+.ib-terme {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: help;
+  text-align: inherit;
+}
+.ib-terme.avec-bulle {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.ib-terme:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.ib-bulle {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  z-index: 50;
+  width: max-content;
+  max-width: min(280px, 80vw);
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font:
+    400 13px/1.45 Inter,
+    system-ui,
+    sans-serif;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 6px 18px rgba(20, 50, 92, 0.2);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+.ib:hover .ib-bulle:not(.ferme),
+.ib:focus-within .ib-bulle:not(.ferme),
+.ib-bulle.ouvert {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ib-bulle {
+    transition: none;
+  }
+}

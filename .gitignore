@@ -64,6 +64,3 @@ frontend/dist/
 /backend/.env.*
 !/backend/.env.example
 
-# Mock API : base modifiée à l'exécution (recréée depuis db.seed.json)
-/mock-api/db.json
-/mock-api/node_modules/

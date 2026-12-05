@@ -1,28 +1,60 @@
 :host {
   display: block;
 }
+.synthese {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.passerelle {
+  margin: 0 0 8px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.section-titre {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 20px;
+  margin: 0 0 12px;
+}
 .two-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   align-items: start;
 }
-.card-title {
-  font-size: 18px;
-  margin: 0 0 10px;
+.sous-titre {
+  font-size: 15px;
+  margin: 8px 0 6px;
 }
 ul.tags-row {
   list-style: none;
   padding: 0;
   margin: 0;
 }
-[role='tabpanel'] {
-  animation: panel-in 0.2s ease both;
+.liste-lignes {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  gap: 8px;
 }
-@keyframes panel-in {
-  from {
-    opacity: 0;
-  }
+.liste-lignes li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ligne-nom {
+  font-weight: 600;
+}
+.grid-metiers {
+  margin-bottom: 14px;
 }
 @media (max-width: 760px) {
   .two-cols {

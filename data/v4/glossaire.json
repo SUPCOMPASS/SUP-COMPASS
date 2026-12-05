@@ -1,0 +1,370 @@
+[
+ {
+  "id": "exposition",
+  "terme": "Exposition à l'IA",
+  "categorie": "indicateur",
+  "court": "Part des tâches du métier que l'IA générative sait déjà faire. Plus c'est faible, mieux c'est.",
+  "detail": "Mesure technique, pas une prévision d'emploi. Elle vient de l'indice de l'Organisation internationale du travail (OIT, 2025), calculé pour chaque groupe de métiers ISCO-08. Un métier très exposé n'est pas forcément menacé : l'IA peut aussi l'aider.",
+  "niveaux": {
+   "fort": "L'IA sait faire une grande partie des tâches (indice OIT ≥ 0,55).",
+   "moyen": "L'IA sait faire une partie des tâches (indice OIT entre 0,45 et 0,55).",
+   "faible": "Peu de tâches sont faisables par l'IA (indice OIT < 0,45)."
+  }
+ },
+ {
+  "id": "augmentation",
+  "terme": "Augmentation",
+  "categorie": "indicateur",
+  "court": "L'IA aide-t-elle la personne (augmentation) ou la remplace-t-elle (automatisation) ?",
+  "detail": "Note de 0 à 2. 0 : les tâches exposées sont surtout automatisables. 2 : l'IA aide surtout, car le métier repose sur le terrain, le matériel, la responsabilité ou la relation client. Entre en compte dans le risque.",
+  "niveaux": null
+ },
+ {
+  "id": "tendance",
+  "terme": "Tendance des effectifs",
+  "categorie": "indicateur",
+  "court": "Direction prévue du nombre de postes d'ici 2030, de −2 (forte baisse) à +2 (forte hausse).",
+  "detail": "Synthèse des projections BLS 2024-2034, WEF Future of Jobs 2025, Bitkom 2026, APEC 2026, de l'indice Indeed et des retours de terrain SUP'COM. Elle entre dans le risque et dans la demande 2030.",
+  "niveaux": null
+ },
+ {
+  "id": "risque",
+  "terme": "Risque",
+  "categorie": "indicateur",
+  "court": "Probabilité que le métier perde des postes à cause de l'IA. Plus c'est faible, mieux c'est.",
+  "detail": "Combine l'exposition (ce que l'IA peut faire), l'augmentation (l'IA aide ou remplace) et la tendance des effectifs. Exemple : architecte cloud = exposition forte mais risque moyen, car l'IA l'aide et la demande monte.",
+  "niveaux": {
+   "fort": "Le métier risque de perdre des postes : l'IA remplace beaucoup de tâches et/ou la demande baisse.",
+   "moyen": "Le métier va changer : certaines tâches disparaissent, le poste reste.",
+   "faible": "L'IA aide plus qu'elle ne remplace et la demande tient ou monte."
+  }
+ },
+ {
+  "id": "demande",
+  "terme": "Demande actuelle",
+  "categorie": "indicateur",
+  "court": "Nombre d'offres d'emploi pour ce métier aujourd'hui dans la région, comparé aux autres métiers.",
+  "detail": "Estimation SUP'COMPASS en attendant le relevé mensuel des offres. Dès 3 mois de relevés, le niveau sera le tiers (haut, milieu, bas) où se place le métier parmi tous les métiers de la région.",
+  "niveaux": {
+   "fort": "Beaucoup d'offres : parmi les métiers les plus recherchés de la région.",
+   "moyen": "Des offres régulières.",
+   "faible": "Peu d'offres dans cette région."
+  }
+ },
+ {
+  "id": "demande2030",
+  "terme": "Demande 2030",
+  "categorie": "indicateur",
+  "court": "Demande attendue en 2030 : la demande actuelle, corrigée par la tendance des effectifs.",
+  "detail": "Monte d'un cran si la tendance est +2, descend d'un cran si elle est −2, sinon reste égale à la demande actuelle.",
+  "niveaux": {
+   "fort": "Beaucoup d'offres attendues en 2030.",
+   "moyen": "Des offres régulières attendues en 2030.",
+   "faible": "Peu d'offres attendues en 2030."
+  }
+ },
+ {
+  "id": "avenir",
+  "terme": "Avenir",
+  "categorie": "indicateur",
+  "court": "Note de synthèse : demande 2030 dans les 4 régions et faible risque. Plus c'est fort, mieux c'est.",
+  "detail": "Moyenne de la demande 2030 (Tunisie, Europe, Amérique du Nord, Golfe) plus un bonus quand le risque est faible. C'est l'indicateur à regarder en premier pour comparer deux métiers.",
+  "niveaux": {
+   "fort": "Métier recherché en 2030 et peu menacé.",
+   "moyen": "Métier correct, avec des points de vigilance.",
+   "faible": "Peu de demande en 2030 ou risque fort."
+  }
+ },
+ {
+  "id": "niveau",
+  "terme": "Niveau (fort, moyen, faible)",
+  "categorie": "indicateur",
+  "court": "Les indicateurs sont donnés en 3 niveaux, sans chiffre. Le sens dépend de l'indicateur.",
+  "detail": "Pour la demande, la demande 2030 et l'avenir, fort est une bonne nouvelle (vert). Pour l'exposition et le risque, faible est une bonne nouvelle (vert). Les niveaux d'un domaine ou d'un sous-domaine sont la moyenne de ceux de ses métiers.",
+  "niveaux": null
+ },
+ {
+  "id": "region-tn",
+  "terme": "TN",
+  "categorie": "region",
+  "court": "Tunisie.",
+  "detail": "Marché de l'emploi tunisien, y compris l'offshoring et les centres de services.",
+  "niveaux": null
+ },
+ {
+  "id": "region-eu",
+  "terme": "EU",
+  "categorie": "region",
+  "court": "Europe (surtout France, Allemagne, Italie).",
+  "detail": "Les pays où partent le plus souvent les diplômés SUP'COM et où se trouvent les écoles partenaires.",
+  "niveaux": null
+ },
+ {
+  "id": "region-na",
+  "terme": "NA",
+  "categorie": "region",
+  "court": "Amérique du Nord (Canada, États-Unis).",
+  "detail": "Surtout le Canada, destination fréquente des diplômés.",
+  "niveaux": null
+ },
+ {
+  "id": "region-gcc",
+  "terme": "Golfe",
+  "categorie": "region",
+  "court": "Pays du Golfe (Émirats, Arabie saoudite, Qatar…).",
+  "detail": "Pays du Conseil de coopération du Golfe, gros recruteurs d'ingénieurs télécoms et cloud.",
+  "niveaux": null
+ },
+ {
+  "id": "domaine",
+  "terme": "Domaine",
+  "categorie": "structure",
+  "court": "Grande famille de métiers et de compétences (ex. Cybersécurité). L'Atlas en compte 11.",
+  "detail": "10 domaines techniques et 1 domaine passerelle (Management). Chaque domaine a des sous-domaines, des métiers, des UE à prioriser, des options et des filières partenaires.",
+  "niveaux": null
+ },
+ {
+  "id": "sous-domaine",
+  "terme": "Sous-domaine",
+  "categorie": "structure",
+  "court": "Spécialité à l'intérieur d'un domaine (ex. Sécurité offensive dans Cybersécurité).",
+  "detail": "40 sous-domaines au total.",
+  "niveaux": null
+ },
+ {
+  "id": "metier",
+  "terme": "Métier",
+  "categorie": "structure",
+  "court": "Poste réel qu'un ingénieur SUP'COM peut occuper, avec ses niveaux.",
+  "detail": "133 métiers. Un métier appartient à un domaine principal et peut apparaître dans d'autres (colonne « Aussi en »).",
+  "niveaux": null
+ },
+ {
+  "id": "aussi-en",
+  "terme": "Aussi en",
+  "categorie": "structure",
+  "court": "Autres domaines qui mènent aussi à ce métier.",
+  "detail": "Sert à construire les combinaisons de domaines.",
+  "niveaux": null
+ },
+ {
+  "id": "combinaison",
+  "terme": "Combinaison",
+  "categorie": "structure",
+  "court": "Profil à cheval sur deux domaines (ex. IA + Cybersécurité), proposé quand tes deux meilleurs résultats sont proches.",
+  "detail": "35 combinaisons : les paires de domaines qui partagent au moins deux métiers, plus chaque domaine technique associé au Management.",
+  "niveaux": null
+ },
+ {
+  "id": "passerelle",
+  "terme": "Domaine passerelle",
+  "categorie": "structure",
+  "court": "Le Management ne sort jamais seul : il s'ajoute à ton meilleur domaine technique.",
+  "detail": "Un ingénieur SUP'COM devient chef de projet, product manager ou consultant après une base technique.",
+  "niveaux": null
+ },
+ {
+  "id": "acces",
+  "terme": "Accès",
+  "categorie": "structure",
+  "court": "Quand on peut occuper le poste : J = dès le diplôme, E = après 3 à 5 ans d'expérience, D = avec un doctorat.",
+  "detail": "",
+  "niveaux": {
+   "J": "Accessible dès la sortie de SUP'COM.",
+   "E": "Demande 3 à 5 ans d'expérience.",
+   "D": "Demande en général un doctorat."
+  }
+ },
+ {
+  "id": "secteur",
+  "terme": "Secteur",
+  "categorie": "structure",
+  "court": "Secteur d'activité où le métier s'exerce (banque, santé, énergie, opérateur…).",
+  "detail": "Un même métier peut s'exercer dans plusieurs secteurs ; santé et énergie sont transversaux.",
+  "niveaux": null
+ },
+ {
+  "id": "isco",
+  "terme": "Groupe ISCO",
+  "categorie": "structure",
+  "court": "Code international du métier (classification ISCO-08 de l'OIT), utilisé pour lire l'exposition à l'IA.",
+  "detail": "Code à 4 chiffres. Plusieurs métiers SUP'COMPASS peuvent partager le même groupe.",
+  "niveaux": null
+ },
+ {
+  "id": "quiz",
+  "terme": "Quiz d'orientation",
+  "categorie": "quiz",
+  "court": "16 affirmations et un écran d'ambitions (environ 4 minutes) qui remplissent ton Atlas des compétences.",
+  "detail": "Chaque affirmation se note de 0 à 5 et alimente un critère de l'Atlas.",
+  "niveaux": null
+ },
+ {
+  "id": "profil",
+  "terme": "Profil",
+  "categorie": "quiz",
+  "court": "Tes compétences et goûts (8 critères) et, si tu le veux, tes ambitions (11 thèmes).",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "compatibilite",
+  "terme": "Compatibilité",
+  "categorie": "quiz",
+  "court": "À quel point ton profil ressemble à celui du domaine.",
+  "detail": "On compare la forme de ton radar à celle du domaine (tes points forts relatifs), pas ton niveau général.",
+  "niveaux": null
+ },
+ {
+  "id": "atlas",
+  "terme": "Atlas des compétences",
+  "categorie": "quiz",
+  "court": "Ton radar de compétences (8 critères) et tes ambitions, remplis par le quiz et réglables au curseur.",
+  "detail": "Si deux domaines sont très proches, l'Atlas te propose leur combinaison. Le Management s'ajoute à ton domaine technique quand il te ressemble aussi.",
+  "niveaux": null
+ },
+ {
+  "id": "carte-domaines",
+  "terme": "Carte des domaines",
+  "categorie": "structure",
+  "court": "Vue des liens domaines → combinaisons → métiers. Clique sur un domaine pour voir ses chemins.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "critere-materiel",
+  "terme": "Matériel",
+  "categorie": "quiz",
+  "court": "Goût pour les objets, l'électronique, ce qu'on touche.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "critere-maths",
+  "terme": "Maths",
+  "categorie": "quiz",
+  "court": "Goût pour les mathématiques et le raisonnement abstrait.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "critere-equipe",
+  "terme": "Équipe",
+  "categorie": "quiz",
+  "court": "Goût pour le travail en groupe, les échanges et les clients.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "critere-concret",
+  "terme": "Concret",
+  "categorie": "quiz",
+  "court": "Besoin de voir un résultat utile et visible.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "critere-code",
+  "terme": "Code",
+  "categorie": "quiz",
+  "court": "Goût pour la programmation.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "critere-creativite",
+  "terme": "Créativité",
+  "categorie": "quiz",
+  "court": "Goût pour inventer, concevoir, imaginer.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "critere-rigueur",
+  "terme": "Rigueur",
+  "categorie": "quiz",
+  "court": "Goût pour la méthode, la précision et la sûreté.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "critere-recherche",
+  "terme": "Recherche",
+  "categorie": "quiz",
+  "court": "Goût pour comprendre en profondeur et explorer l'inconnu.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "ambitions",
+  "terme": "Ambitions",
+  "categorie": "quiz",
+  "court": "Ce qui te passionne : 11 thèmes, un par domaine. Tu peux les ignorer : ils sortent alors du calcul.",
+  "detail": "Les ambitions complètent les compétences. Si tu les prends en compte, elles comptent pour moitié dans la compatibilité.",
+  "niveaux": null
+ },
+ {
+  "id": "ue",
+  "terme": "UE (unité d'enseignement)",
+  "categorie": "formation",
+  "court": "Bloc de cours du plan d'études SUP'COM, regroupant plusieurs matières (EE).",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "ee",
+  "terme": "EE (élément d'enseignement)",
+  "categorie": "formation",
+  "court": "Une matière à l'intérieur d'une UE.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "ue-prioriser",
+  "terme": "UE à prioriser",
+  "categorie": "formation",
+  "court": "UE du tronc commun (S1 à S4) les plus utiles pour ce domaine : celles à travailler en priorité.",
+  "detail": "Calculées à partir du lien entre chaque matière et chaque domaine.",
+  "niveaux": null
+ },
+ {
+  "id": "option",
+  "terme": "Option",
+  "categorie": "formation",
+  "court": "Parcours de 3e année à SUP'COM (SIA, AIM, CySed, MIT, SysTIC).",
+  "detail": "Chaque option est notée selon son lien avec le domaine.",
+  "niveaux": null
+ },
+ {
+  "id": "parcours",
+  "terme": "Parcours",
+  "categorie": "formation",
+  "court": "Les étapes conseillées de la 1re année au premier emploi pour ce domaine.",
+  "detail": "UE à soigner, option, stage, double diplôme ou mobilité, premier poste.",
+  "niveaux": null
+ },
+ {
+  "id": "double-diplome",
+  "terme": "Double diplôme (DD)",
+  "categorie": "formation",
+  "court": "Une partie du cursus faite dans une école partenaire, qui donne son diplôme en plus de celui de SUP'COM.",
+  "detail": "Candidature en 2e année ; places limitées. Partenaires : Télécom Paris, IMT Atlantique, Télécom SudParis, EURECOM, CentraleSupélec, Passau, Trente, Rennes, ESIGELEC.",
+  "niveaux": null
+ },
+ {
+  "id": "mobilite",
+  "terme": "Mobilité non diplômante (MND)",
+  "categorie": "formation",
+  "court": "Semestre d'études dans une école partenaire, sans diplôme supplémentaire.",
+  "detail": "",
+  "niveaux": null
+ },
+ {
+  "id": "filiere",
+  "terme": "Filière",
+  "categorie": "formation",
+  "court": "Spécialité choisie dans l'école partenaire (ex. CYBER à Télécom Paris).",
+  "detail": "Chaque filière est reliée aux domaines qu'elle prépare.",
+  "niveaux": null
+ }
+]

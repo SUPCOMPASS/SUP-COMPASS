@@ -1,0 +1,3680 @@
+[
+ {
+  "id": "ELC01-01.1",
+  "ueCode": "ELC01-01",
+  "intitule": "Circuits et Systèmes Numériques",
+  "heures": {
+   "cours": 21,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.5,
+  "evaluation": {
+   "tp": 0,
+   "at": 50,
+   "pr": 0,
+   "ds": 0,
+   "ex": 50
+  },
+  "domaines": {
+   "em": 3,
+   "iot": 1
+  }
+ },
+ {
+  "id": "ELC01-01.2",
+  "ueCode": "ELC01-01",
+  "intitule": "Hyperfréquences",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "rf": 3
+  }
+ },
+ {
+  "id": "ELC01-01.3",
+  "ueCode": "ELC01-01",
+  "intitule": "Antennes",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "rf": 3,
+   "rt": 1
+  }
+ },
+ {
+  "id": "INF01-01.1",
+  "ueCode": "INF01-01",
+  "intitule": "Algorithmique et structures de données avancées",
+  "heures": {
+   "cours": 30,
+   "td": 12,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.5,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 30,
+   "ex": 70
+  },
+  "domaines": {
+   "gl": 3,
+   "ia": 2,
+   "cy": 1,
+   "cl": 1,
+   "mq": 1
+  }
+ },
+ {
+  "id": "INF01-01.2",
+  "ueCode": "INF01-01",
+  "intitule": "Atelier de programmation C",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "em": 2,
+   "gl": 2,
+   "cy": 1
+  }
+ },
+ {
+  "id": "INF01-01.3",
+  "ueCode": "INF01-01",
+  "intitule": "Architecture et Système d'exploitation",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "em": 2,
+   "cy": 2,
+   "cl": 2,
+   "gl": 1
+  }
+ },
+ {
+  "id": "RES01-01.1",
+  "ueCode": "RES01-01",
+  "intitule": "Introduction aux Technologies du monde digital",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "rt": 1,
+   "mi": 1,
+   "cl": 1
+  }
+ },
+ {
+  "id": "RES01-01.2",
+  "ueCode": "RES01-01",
+  "intitule": "Architectures et Fonctions des Réseaux de Télécommunication",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "rt": 3
+  }
+ },
+ {
+  "id": "RES01-01.3",
+  "ueCode": "RES01-01",
+  "intitule": "Réseaux Locaux et IP",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "rt": 3,
+   "cy": 1,
+   "cl": 1,
+   "iot": 1
+  }
+ },
+ {
+  "id": "MDI01-01.1",
+  "ueCode": "MDI01-01",
+  "intitule": "Mathématiques pour les TIC",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 2,
+   "sm": 2,
+   "rf": 1,
+   "mq": 3
+  }
+ },
+ {
+  "id": "MDI01-01.2",
+  "ueCode": "MDI01-01",
+  "intitule": "Théorie du signal",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "sm": 3,
+   "rt": 2,
+   "rf": 2,
+   "mq": 1
+  }
+ },
+ {
+  "id": "MDI01-01.3",
+  "ueCode": "MDI01-01",
+  "intitule": "Probabilités et processus aléatoires",
+  "heures": {
+   "cours": 30,
+   "td": 12,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.5,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 40,
+   "ex": 60
+  },
+  "domaines": {
+   "ia": 3,
+   "sm": 2,
+   "rt": 2,
+   "mq": 3
+  }
+ },
+ {
+  "id": "SCS01-01.1",
+  "ueCode": "SCS01-01",
+  "intitule": "Entreprenariat : Management des affaires",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "SCS01-01.2",
+  "ueCode": "SCS01-01",
+  "intitule": "Droit des Affaires",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "mi": 2
+  }
+ },
+ {
+  "id": "SCS01-01.3",
+  "ueCode": "SCS01-01",
+  "intitule": "Macroéconomie",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "mi": 2
+  }
+ },
+ {
+  "id": "LCG01-01.1",
+  "ueCode": "LCG01-01",
+  "intitule": "Anglais",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.3,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {}
+ },
+ {
+  "id": "LCG01-01.2",
+  "ueCode": "LCG01-01",
+  "intitule": "Français",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.6,
+  "evaluation": {
+   "tp": 0,
+   "at": 20,
+   "pr": 0,
+   "ds": 0,
+   "ex": 80
+  },
+  "domaines": {}
+ },
+ {
+  "id": "LCG01-01.3",
+  "ueCode": "LCG01-01",
+  "intitule": "Séminaires d'ouverture (Français)",
+  "heures": {
+   "cours": 0,
+   "td": 9,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 9,
+  "periode": null,
+  "coef": 0.1,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {}
+ },
+ {
+  "id": "ELC02-01.1",
+  "ueCode": "ELC02-01",
+  "intitule": "Architecture et programmation embarquée",
+  "heures": {
+   "cours": 21,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.5,
+  "evaluation": {
+   "tp": 0,
+   "at": 50,
+   "pr": 0,
+   "ds": 0,
+   "ex": 50
+  },
+  "domaines": {
+   "em": 3,
+   "iot": 3
+  }
+ },
+ {
+  "id": "ELC02-01.2",
+  "ueCode": "ELC02-01",
+  "intitule": "Théorie de l'information et Codage",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "rt": 2,
+   "sm": 1,
+   "cy": 1,
+   "rf": 1,
+   "mq": 2
+  }
+ },
+ {
+  "id": "ELC02-01.3",
+  "ueCode": "ELC02-01",
+  "intitule": "Projet de conception RF et Electronique",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "rf": 3,
+   "em": 2
+  }
+ },
+ {
+  "id": "INF02-01.1",
+  "ueCode": "INF02-01",
+  "intitule": "Conception des bases de données relationnelles",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.5,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "gl": 3,
+   "ia": 2,
+   "cl": 1
+  }
+ },
+ {
+  "id": "INF02-01.2",
+  "ueCode": "INF02-01",
+  "intitule": "Programmation Orientée Objet (C++)",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 6,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 30,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "gl": 3,
+   "em": 1
+  }
+ },
+ {
+  "id": "INF02-01.3",
+  "ueCode": "INF02-01",
+  "intitule": "Linux et programmation système",
+  "heures": {
+   "cours": 6,
+   "td": 0,
+   "tp": 15,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 100,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "cl": 3,
+   "cy": 2,
+   "em": 2,
+   "gl": 1
+  }
+ },
+ {
+  "id": "RES02-01.1",
+  "ueCode": "RES02-01",
+  "intitule": "Routage et Commutation dans les réseaux",
+  "heures": {
+   "cours": 30,
+   "td": 12,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.75,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 20,
+   "ex": 80
+  },
+  "domaines": {
+   "rt": 3,
+   "cy": 1,
+   "cl": 1
+  }
+ },
+ {
+  "id": "RES02-01.2",
+  "ueCode": "RES02-01",
+  "intitule": "Pratique réseaux",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 21,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 100,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "rt": 3,
+   "cl": 1,
+   "cy": 1
+  }
+ },
+ {
+  "id": "MDI02-01.1",
+  "ueCode": "MDI02-01",
+  "intitule": "Recherche opérationnelle",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 2,
+   "rt": 1,
+   "mq": 3
+  }
+ },
+ {
+  "id": "MDI02-01.2",
+  "ueCode": "MDI02-01",
+  "intitule": "Optimisation convexe",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 3,
+   "sm": 2,
+   "rt": 1,
+   "mq": 3
+  }
+ },
+ {
+  "id": "MDI02-01.3",
+  "ueCode": "MDI02-01",
+  "intitule": "Traitement du signal",
+  "heures": {
+   "cours": 21,
+   "td": 0,
+   "tp": 21,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.5,
+  "evaluation": {
+   "tp": 50,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 50
+  },
+  "domaines": {
+   "sm": 3,
+   "rt": 2,
+   "rf": 1,
+   "iot": 1
+  }
+ },
+ {
+  "id": "SCS02-01.1",
+  "ueCode": "SCS02-01",
+  "intitule": "Management des projets",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "mi": 3,
+   "gl": 1
+  }
+ },
+ {
+  "id": "SCS02-01.2",
+  "ueCode": "SCS02-01",
+  "intitule": "PACTE",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 0,
+   "pr": 42
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.66,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 100,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "mi": 2
+  }
+ },
+ {
+  "id": "LCG02-01.1",
+  "ueCode": "LCG02-01",
+  "intitule": "Anglais",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.6,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {}
+ },
+ {
+  "id": "LCG02-01.2",
+  "ueCode": "LCG02-01",
+  "intitule": "Français",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.3,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {}
+ },
+ {
+  "id": "LCG02-01.3",
+  "ueCode": "LCG02-01",
+  "intitule": "Séminaires d'ouverture (Français)",
+  "heures": {
+   "cours": 0,
+   "td": 9,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 9,
+  "periode": null,
+  "coef": 0.1,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {}
+ },
+ {
+  "id": "ELC03-01.1",
+  "ueCode": "ELC03-01",
+  "intitule": "Composants et Systèmes optiques",
+  "heures": {
+   "cours": 30,
+   "td": 12,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.5,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 40,
+   "ex": 60
+  },
+  "domaines": {
+   "rf": 3,
+   "rt": 2
+  }
+ },
+ {
+  "id": "ELC03-01.2",
+  "ueCode": "ELC03-01",
+  "intitule": "Transmission numérique",
+  "heures": {
+   "cours": 21,
+   "td": 9,
+   "tp": 12,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.5,
+  "evaluation": {
+   "tp": 15,
+   "at": 0,
+   "pr": 0,
+   "ds": 25,
+   "ex": 60
+  },
+  "domaines": {
+   "rt": 3,
+   "rf": 2,
+   "sm": 1
+  }
+ },
+ {
+  "id": "INF03-01.1",
+  "ueCode": "INF03-01",
+  "intitule": "Unified Modeling Language",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "gl": 3
+  }
+ },
+ {
+  "id": "INF03-01.2",
+  "ueCode": "INF03-01",
+  "intitule": "Technologies (Web et mobile)",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1",
+  "coef": 0.5,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "gl": 3,
+   "cl": 1
+  }
+ },
+ {
+  "id": "INF03-01.3",
+  "ueCode": "INF03-01",
+  "intitule": "Projet Développement (Web et Mobile)",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "gl": 3,
+   "cl": 1,
+   "mi": 1
+  }
+ },
+ {
+  "id": "RES03-01.1",
+  "ueCode": "RES03-01",
+  "intitule": "Propagation multitrajets et diversités",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "rf": 3,
+   "rt": 2
+  }
+ },
+ {
+  "id": "RES03-01.2",
+  "ueCode": "RES03-01",
+  "intitule": "Fondements et architectures des réseaux cellulaires",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "rt": 3
+  }
+ },
+ {
+  "id": "RES03-01.3",
+  "ueCode": "RES03-01",
+  "intitule": "WLAN & Réseaux IP étendus",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "rt": 3,
+   "iot": 1,
+   "cy": 1
+  }
+ },
+ {
+  "id": "MDI03-01.1",
+  "ueCode": "MDI03-01",
+  "intitule": "Inférence statistique",
+  "heures": {
+   "cours": 30,
+   "td": 12,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.5,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 30,
+   "ex": 70
+  },
+  "domaines": {
+   "ia": 3,
+   "sm": 1,
+   "mq": 3
+  }
+ },
+ {
+  "id": "MDI03-01.2",
+  "ueCode": "MDI03-01",
+  "intitule": "Atelier d'optimisation",
+  "heures": {
+   "cours": 6,
+   "td": 0,
+   "tp": 0,
+   "at": 15,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "ia": 2,
+   "mq": 3
+  }
+ },
+ {
+  "id": "MDI03-01.3",
+  "ueCode": "MDI03-01",
+  "intitule": "Ingénierie des données",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 3,
+   "cl": 2,
+   "gl": 1
+  }
+ },
+ {
+  "id": "SCS03-01.1",
+  "ueCode": "SCS03-01",
+  "intitule": "Comptabilité financière",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 20,
+   "pr": 0,
+   "ds": 0,
+   "ex": 80
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "SCS03-01.2",
+  "ueCode": "SCS03-01",
+  "intitule": "Finances d'Entreprise",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 20,
+   "pr": 0,
+   "ds": 0,
+   "ex": 80
+  },
+  "domaines": {
+   "mi": 3,
+   "mq": 1
+  }
+ },
+ {
+  "id": "SCS03-01.3",
+  "ueCode": "SCS03-01",
+  "intitule": "Culture Entrepreneuriale",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "LCG03-01.1",
+  "ueCode": "LCG03-01",
+  "intitule": "Anglais",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1",
+  "coef": 0.6,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {}
+ },
+ {
+  "id": "LCG03-01.2",
+  "ueCode": "LCG03-01",
+  "intitule": "Français",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.3,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {}
+ },
+ {
+  "id": "LCG03-01.3",
+  "ueCode": "LCG03-01",
+  "intitule": "Séminaires d'ouverture (Français)",
+  "heures": {
+   "cours": 0,
+   "td": 9,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 9,
+  "periode": null,
+  "coef": 0.1,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {}
+ },
+ {
+  "id": "INF04-01/B1.1",
+  "ueCode": "INF04-01/B1",
+  "intitule": "Introduction à l'Ingénierie des Services Numériques",
+  "heures": {
+   "cours": 12,
+   "td": 0,
+   "tp": 0,
+   "at": 9,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "gl": 2,
+   "cl": 2,
+   "mi": 1
+  }
+ },
+ {
+  "id": "INF04-01/B1.2",
+  "ueCode": "INF04-01/B1",
+  "intitule": "Technologies des services",
+  "heures": {
+   "cours": 12,
+   "td": 0,
+   "tp": 0,
+   "at": 9,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "cl": 3,
+   "gl": 2
+  }
+ },
+ {
+  "id": "INF04-01/B2.1",
+  "ueCode": "INF04-01/B2",
+  "intitule": "Fondement de l'IA",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 3
+  }
+ },
+ {
+  "id": "INF04-01/B2.2",
+  "ueCode": "INF04-01/B2",
+  "intitule": "Big Data",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 2,
+   "cl": 3,
+   "mq": 1
+  }
+ },
+ {
+  "id": "RES04-01/B1.1",
+  "ueCode": "RES04-01/B1",
+  "intitule": "IoT devices",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "iot": 3,
+   "em": 2
+  }
+ },
+ {
+  "id": "RES04-01/B1.2",
+  "ueCode": "RES04-01/B1",
+  "intitule": "Fondement Cloud",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cl": 3
+  }
+ },
+ {
+  "id": "RES04-01/B2.1",
+  "ueCode": "RES04-01/B2",
+  "intitule": "Réseaux Large Bande LTE/LTE-Pro",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "rt": 3,
+   "rf": 1
+  }
+ },
+ {
+  "id": "RES04-01/B2.2",
+  "ueCode": "RES04-01/B2",
+  "intitule": "Évolution et Migration vers la 6G",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "rt": 3,
+   "rf": 1
+  }
+ },
+ {
+  "id": "INFSCS04-03/B1.1",
+  "ueCode": "INFSCS04-03/B1",
+  "intitule": "Algorithmes et Protocoles Cryptographiques",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "cy": 3,
+   "mq": 2
+  }
+ },
+ {
+  "id": "INFSCS04-03/B1.2",
+  "ueCode": "INFSCS04-03/B1",
+  "intitule": "Cyber Security Fundamental",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "cy": 3
+  }
+ },
+ {
+  "id": "INFSCS04-03/B2.1",
+  "ueCode": "INFSCS04-03/B2",
+  "intitule": "Économie Digitale : introduction aux modèles des Plateformes",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "INFSCS04-03/B2.2",
+  "ueCode": "INFSCS04-03/B2",
+  "intitule": "Droit du Numérique",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "mi": 2,
+   "cy": 1
+  }
+ },
+ {
+  "id": "UEC04.1",
+  "ueCode": "UEC04",
+  "intitule": "Culture générale",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {}
+ },
+ {
+  "id": "UEC04.2",
+  "ueCode": "UEC04",
+  "intitule": "Systèmes et Techniques avancées",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {}
+ },
+ {
+  "id": "UEC04.3",
+  "ueCode": "UEC04",
+  "intitule": "Certifications",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {}
+ },
+ {
+  "id": "UEC04.4",
+  "ueCode": "UEC04",
+  "intitule": "Digital et Secteurs Économiques",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.25,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "mi": 2
+  }
+ },
+ {
+  "id": "PRJ04.1",
+  "ueCode": "PRJ04",
+  "intitule": "Challenge d'entreprendre",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 30,
+   "pr": 0
+  },
+  "heuresTotal": 30,
+  "periode": "P2",
+  "coef": 0.4,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "PRJ04.2",
+  "ueCode": "PRJ04",
+  "intitule": "Projet de Préparation Métier (P2M)",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 0,
+   "pr": 84
+  },
+  "heuresTotal": 84,
+  "periode": "P1/P2",
+  "coef": 0.6,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 100,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {}
+ },
+ {
+  "id": "MDI05-04.1",
+  "ueCode": "MDI05-04",
+  "intitule": "Traitements avancés des images",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "sm": 3,
+   "ia": 2
+  }
+ },
+ {
+  "id": "MDI05-04.2",
+  "ueCode": "MDI05-04",
+  "intitule": "Accès aux images",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "sm": 3,
+   "cl": 1
+  }
+ },
+ {
+  "id": "MDI05-04.3",
+  "ueCode": "MDI05-04",
+  "intitule": "Atelier applications en imagerie médicale",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "sm": 3,
+   "ia": 2
+  }
+ },
+ {
+  "id": "MDI05-05.1",
+  "ueCode": "MDI05-05",
+  "intitule": "Traitements audio et modalités connexes",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "sm": 3,
+   "ia": 2
+  }
+ },
+ {
+  "id": "MDI05-05.2",
+  "ueCode": "MDI05-05",
+  "intitule": "Approches de fusion",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "sm": 2,
+   "ia": 2,
+   "mq": 1
+  }
+ },
+ {
+  "id": "MDI05-05.3",
+  "ueCode": "MDI05-05",
+  "intitule": "Atelier Traitement de données multisources",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "sm": 2,
+   "ia": 2
+  }
+ },
+ {
+  "id": "MDI05-06.1",
+  "ueCode": "MDI05-06",
+  "intitule": "Apprentissage avancé",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 3,
+   "sm": 1
+  }
+ },
+ {
+  "id": "MDI05-06.2",
+  "ueCode": "MDI05-06",
+  "intitule": "Techniques de tracking",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "sm": 3,
+   "ia": 2,
+   "iot": 1,
+   "mq": 2
+  }
+ },
+ {
+  "id": "MDI05-06.3",
+  "ueCode": "MDI05-06",
+  "intitule": "Atelier applications techniques de tracking",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "sm": 2,
+   "ia": 2,
+   "iot": 1
+  }
+ },
+ {
+  "id": "INF05-10.1",
+  "ueCode": "INF05-10",
+  "intitule": "Imagerie 3D",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "sm": 3,
+   "gl": 1
+  }
+ },
+ {
+  "id": "INF05-10.2",
+  "ueCode": "INF05-10",
+  "intitule": "Extended reality",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "sm": 3,
+   "gl": 2
+  }
+ },
+ {
+  "id": "INF05-10.3",
+  "ueCode": "INF05-10",
+  "intitule": "Atelier extended reality",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "sm": 3,
+   "gl": 2
+  }
+ },
+ {
+  "id": "SCS05-07.1",
+  "ueCode": "SCS05-07",
+  "intitule": "Business Intelligence",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "mi": 2,
+   "ia": 2
+  }
+ },
+ {
+  "id": "SCS05-07.2",
+  "ueCode": "SCS05-07",
+  "intitule": "Innovation et valorisation",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "SCS05-07.3",
+  "ueCode": "SCS05-07",
+  "intitule": "Management des équipes",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "MDI05-03.1",
+  "ueCode": "MDI05-03",
+  "intitule": "Computer vision et applications",
+  "heures": {
+   "cours": 12,
+   "td": 3,
+   "tp": 6,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "sm": 3,
+   "ia": 2
+  }
+ },
+ {
+  "id": "MDI05-03.2",
+  "ueCode": "MDI05-03",
+  "intitule": "Deep Computer Vision",
+  "heures": {
+   "cours": 12,
+   "td": 3,
+   "tp": 6,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 3,
+   "sm": 3
+  }
+ },
+ {
+  "id": "MDI05-03.3",
+  "ueCode": "MDI05-03",
+  "intitule": "Atelier Computer vision",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "sm": 3,
+   "ia": 2
+  }
+ },
+ {
+  "id": "INF05-08.1",
+  "ueCode": "INF05-08",
+  "intitule": "Indexation et recherche dans des bases massives MM",
+  "heures": {
+   "cours": 9,
+   "td": 0,
+   "tp": 0,
+   "at": 12,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "ia": 2,
+   "sm": 2,
+   "cl": 1
+  }
+ },
+ {
+  "id": "INF05-08.2",
+  "ueCode": "INF05-08",
+  "intitule": "Machine Learning & bases massives MM",
+  "heures": {
+   "cours": 12,
+   "td": 3,
+   "tp": 6,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 3,
+   "cl": 1,
+   "sm": 1,
+   "mq": 1
+  }
+ },
+ {
+  "id": "INF05-08.3",
+  "ueCode": "INF05-08",
+  "intitule": "Atelier Analyse et gestion du contenu Massif Multimodal",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "ia": 2,
+   "sm": 2,
+   "cl": 1
+  }
+ },
+ {
+  "id": "INF05-09.1",
+  "ueCode": "INF05-09",
+  "intitule": "Données spatiales : traitement, analyse et applications",
+  "heures": {
+   "cours": 15,
+   "td": 3,
+   "tp": 3,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 2,
+   "gl": 1
+  }
+ },
+ {
+  "id": "INF05-09.2",
+  "ueCode": "INF05-09",
+  "intitule": "Développement de solutions intelligentes pour Location Analytics",
+  "heures": {
+   "cours": 0,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "ia": 2,
+   "gl": 2
+  }
+ },
+ {
+  "id": "INF05-09.3",
+  "ueCode": "INF05-09",
+  "intitule": "Technologies de développement web pour Infrastructures de données spatiales",
+  "heures": {
+   "cours": 12,
+   "td": 0,
+   "tp": 0,
+   "at": 9,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "gl": 3,
+   "cl": 1
+  }
+ },
+ {
+  "id": "RES05-06.1",
+  "ueCode": "RES05-06",
+  "intitule": "Fondements du Web of Things",
+  "heures": {
+   "cours": 12,
+   "td": 9,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "iot": 3,
+   "gl": 1
+  }
+ },
+ {
+  "id": "RES05-06.2",
+  "ueCode": "RES05-06",
+  "intitule": "MLOps for IoT Edges",
+  "heures": {
+   "cours": 12,
+   "td": 9,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 2,
+   "cl": 2,
+   "iot": 2
+  }
+ },
+ {
+  "id": "RES05-06.3",
+  "ueCode": "RES05-06",
+  "intitule": "Atelier Cloud of Things",
+  "heures": {
+   "cours": 3,
+   "td": 6,
+   "tp": 0,
+   "at": 12,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "cl": 3,
+   "iot": 2
+  }
+ },
+ {
+  "id": "SCS05-06.1",
+  "ueCode": "SCS05-06",
+  "intitule": "Les contrats d'affaires",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "SCS05-06.2",
+  "ueCode": "SCS05-06",
+  "intitule": "Fintech",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "mi": 3,
+   "ia": 1,
+   "mq": 1
+  }
+ },
+ {
+  "id": "SCS05-06.3",
+  "ueCode": "SCS05-06",
+  "intitule": "Intelligence artificielle et éthique",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "mi": 2,
+   "ia": 2
+  }
+ },
+ {
+  "id": "INF05-05.1",
+  "ueCode": "INF05-05",
+  "intitule": "Application Security",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3,
+   "gl": 1
+  }
+ },
+ {
+  "id": "INF05-05.2",
+  "ueCode": "INF05-05",
+  "intitule": "Linux Administration and Security",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3,
+   "cl": 2
+  }
+ },
+ {
+  "id": "INF05-05.3",
+  "ueCode": "INF05-05",
+  "intitule": "Blockchain and e-payment",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3,
+   "mi": 1,
+   "mq": 1
+  }
+ },
+ {
+  "id": "RES05-05.1",
+  "ueCode": "RES05-05",
+  "intitule": "Security of mobile and wireless networks",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3,
+   "rt": 2
+  }
+ },
+ {
+  "id": "RES05-05.2",
+  "ueCode": "RES05-05",
+  "intitule": "IoT and Cloud Security",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3,
+   "cl": 2,
+   "iot": 2
+  }
+ },
+ {
+  "id": "RES05-05.3",
+  "ueCode": "RES05-05",
+  "intitule": "Cyber infrastructures protection",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3,
+   "rt": 1
+  }
+ },
+ {
+  "id": "INF05-06.1",
+  "ueCode": "INF05-06",
+  "intitule": "Threat Intelligence",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3
+  }
+ },
+ {
+  "id": "INF05-06.2",
+  "ueCode": "INF05-06",
+  "intitule": "Machine Learning and AI for Cybersecurity Operations",
+  "heures": {
+   "cours": 9,
+   "td": 0,
+   "tp": 0,
+   "at": 12,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "cy": 3,
+   "ia": 2
+  }
+ },
+ {
+  "id": "INF05-06.3",
+  "ueCode": "INF05-06",
+  "intitule": "Intrusion detection",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3,
+   "rt": 1
+  }
+ },
+ {
+  "id": "INF05-07.1",
+  "ueCode": "INF05-07",
+  "intitule": "Incident response and digital forensics",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3
+  }
+ },
+ {
+  "id": "INF05-07.2",
+  "ueCode": "INF05-07",
+  "intitule": "Security Auditing",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3,
+   "mi": 1
+  }
+ },
+ {
+  "id": "INF05-07.3",
+  "ueCode": "INF05-07",
+  "intitule": "Ethical Hacking and Penetration testing",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3
+  }
+ },
+ {
+  "id": "SCS05-05.1",
+  "ueCode": "SCS05-05",
+  "intitule": "Telecommunication Security Legal Aspects",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "cy": 2,
+   "mi": 2
+  }
+ },
+ {
+  "id": "SCS05-05.2",
+  "ueCode": "SCS05-05",
+  "intitule": "Security Certification (Cisco CyberOps)",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3,
+   "rt": 1
+  }
+ },
+ {
+  "id": "SCS05-05.3",
+  "ueCode": "SCS05-05",
+  "intitule": "Risk and Incident Management",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "cy": 3,
+   "mi": 2
+  }
+ },
+ {
+  "id": "MAN05-01.1",
+  "ueCode": "MAN05-01",
+  "intitule": "Startup Studio : de l'idée au prototype",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "MAN05-01.2",
+  "ueCode": "MAN05-01",
+  "intitule": "Management de l'innovation",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "MAN05-01.3",
+  "ueCode": "MAN05-01",
+  "intitule": "Économie Agentielle : Théorie et Appl. des Agents Intelligents",
+  "heures": {
+   "cours": 9,
+   "td": 0,
+   "tp": 0,
+   "at": 12,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "mi": 2,
+   "ia": 2,
+   "mq": 1
+  }
+ },
+ {
+  "id": "SCS05-02.1",
+  "ueCode": "SCS05-02",
+  "intitule": "Réglementation des Données et de l'IA",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "mi": 2,
+   "ia": 1,
+   "cy": 1
+  }
+ },
+ {
+  "id": "SCS05-02.2",
+  "ueCode": "SCS05-02",
+  "intitule": "Agents IA pour les services numériques",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 2,
+   "mi": 2
+  }
+ },
+ {
+  "id": "SCS05-02.3",
+  "ueCode": "SCS05-02",
+  "intitule": "Management de la sécurité des Systèmes d'Information",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "cy": 2,
+   "mi": 2
+  }
+ },
+ {
+  "id": "MAN05-02.1",
+  "ueCode": "MAN05-02",
+  "intitule": "BI et Génie Logiciel Appliqué à la Gestion de Projet",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "mi": 2,
+   "gl": 2
+  }
+ },
+ {
+  "id": "MAN05-02.2",
+  "ueCode": "MAN05-02",
+  "intitule": "Digital technology and business value",
+  "heures": {
+   "cours": 9,
+   "td": 0,
+   "tp": 0,
+   "at": 12,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "MAN05-02.3",
+  "ueCode": "MAN05-02",
+  "intitule": "Management des équipes",
+  "heures": {
+   "cours": 12,
+   "td": 0,
+   "tp": 0,
+   "at": 9,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "MDI05-01.1",
+  "ueCode": "MDI05-01",
+  "intitule": "AI-Augmented DataViz & Intelligent Analytics",
+  "heures": {
+   "cours": 15,
+   "td": 0,
+   "tp": 0,
+   "at": 6,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "ia": 3,
+   "mi": 1,
+   "mq": 1
+  }
+ },
+ {
+  "id": "MDI05-01.2",
+  "ueCode": "MDI05-01",
+  "intitule": "Massive Data Pipelines & Intelligent Content Management",
+  "heures": {
+   "cours": 21,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.66,
+  "evaluation": {
+   "tp": 0,
+   "at": 50,
+   "pr": 0,
+   "ds": 0,
+   "ex": 50
+  },
+  "domaines": {
+   "ia": 2,
+   "cl": 3
+  }
+ },
+ {
+  "id": "INF05-01.1",
+  "ueCode": "INF05-01",
+  "intitule": "DevOps, MLOps et AI-Driven Solutions",
+  "heures": {
+   "cours": 21,
+   "td": 0,
+   "tp": 0,
+   "at": 21,
+   "pr": 0
+  },
+  "heuresTotal": 42,
+  "periode": "P1/P2",
+  "coef": 0.66,
+  "evaluation": {
+   "tp": 0,
+   "at": 50,
+   "pr": 0,
+   "ds": 0,
+   "ex": 50
+  },
+  "domaines": {
+   "cl": 3,
+   "ia": 2
+  }
+ },
+ {
+  "id": "INF05-01.2",
+  "ueCode": "INF05-01",
+  "intitule": "Plateformes et Composants de l'IoT",
+  "heures": {
+   "cours": 6,
+   "td": 0,
+   "tp": 0,
+   "at": 15,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "iot": 3,
+   "cl": 1
+  }
+ },
+ {
+  "id": "ELC05-01.1",
+  "ueCode": "ELC05-01",
+  "intitule": "Algorithmics for EDGE processing in IoT systems",
+  "heures": {
+   "cours": 6,
+   "td": 15,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "iot": 3,
+   "em": 2,
+   "ia": 1
+  }
+ },
+ {
+  "id": "ELC05-01.2",
+  "ueCode": "ELC05-01",
+  "intitule": "Pratique MPSoC pour traitement Edge",
+  "heures": {
+   "cours": 6,
+   "td": 0,
+   "tp": 0,
+   "at": 15,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "em": 3,
+   "iot": 2
+  }
+ },
+ {
+  "id": "ELC05-01.3",
+  "ueCode": "ELC05-01",
+  "intitule": "Pratique des capteurs intelligents",
+  "heures": {
+   "cours": 6,
+   "td": 0,
+   "tp": 0,
+   "at": 15,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "iot": 3,
+   "em": 2
+  }
+ },
+ {
+  "id": "ELC05-02.1",
+  "ueCode": "ELC05-02",
+  "intitule": "Architectures et dimensionnement des systèmes Radio Numérique",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 0,
+   "pr": 0,
+   "ds": 0,
+   "ex": 100
+  },
+  "domaines": {
+   "rt": 3,
+   "rf": 2,
+   "mq": 1
+  }
+ },
+ {
+  "id": "ELC05-02.2",
+  "ueCode": "ELC05-02",
+  "intitule": "Techniques avancées des systèmes de communication sans fil",
+  "heures": {
+   "cours": 3,
+   "td": 0,
+   "tp": 0,
+   "at": 18,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "rt": 3,
+   "rf": 2
+  }
+ },
+ {
+  "id": "ELC05-02.3",
+  "ueCode": "ELC05-02",
+  "intitule": "Technologies Photoniques et Applications",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "rf": 3,
+   "rt": 2
+  }
+ },
+ {
+  "id": "ELC05-03.1",
+  "ueCode": "ELC05-03",
+  "intitule": "Compatibilité Électromagnétique (CEM)",
+  "heures": {
+   "cours": 9,
+   "td": 0,
+   "tp": 0,
+   "at": 12,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 60,
+   "pr": 0,
+   "ds": 0,
+   "ex": 40
+  },
+  "domaines": {
+   "rf": 3,
+   "em": 2
+  }
+ },
+ {
+  "id": "ELC05-03.2",
+  "ueCode": "ELC05-03",
+  "intitule": "Pratique de la mesure RF",
+  "heures": {
+   "cours": 3,
+   "td": 0,
+   "tp": 0,
+   "at": 18,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 60,
+   "pr": 0,
+   "ds": 0,
+   "ex": 40
+  },
+  "domaines": {
+   "rf": 3
+  }
+ },
+ {
+  "id": "ELC05-03.3",
+  "ueCode": "ELC05-03",
+  "intitule": "Pratique de la mesure de la qualité des liaisons optiques",
+  "heures": {
+   "cours": 3,
+   "td": 0,
+   "tp": 0,
+   "at": 18,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 60,
+   "pr": 0,
+   "ds": 0,
+   "ex": 40
+  },
+  "domaines": {
+   "rf": 3,
+   "rt": 1
+  }
+ },
+ {
+  "id": "ELC05-04.1",
+  "ueCode": "ELC05-04",
+  "intitule": "Data space models and Applications",
+  "heures": {
+   "cours": 9,
+   "td": 0,
+   "tp": 0,
+   "at": 12,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 60,
+   "pr": 0,
+   "ds": 0,
+   "ex": 40
+  },
+  "domaines": {
+   "iot": 2,
+   "ia": 2,
+   "cl": 1,
+   "mq": 1
+  }
+ },
+ {
+  "id": "ELC05-04.2",
+  "ueCode": "ELC05-04",
+  "intitule": "Smart Grid use case",
+  "heures": {
+   "cours": 6,
+   "td": 0,
+   "tp": 0,
+   "at": 15,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "iot": 3,
+   "rt": 1
+  }
+ },
+ {
+  "id": "ELC05-04.3",
+  "ueCode": "ELC05-04",
+  "intitule": "Smart e-Health use case",
+  "heures": {
+   "cours": 9,
+   "td": 0,
+   "tp": 0,
+   "at": 12,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 60,
+   "pr": 0,
+   "ds": 0,
+   "ex": 40
+  },
+  "domaines": {
+   "iot": 3,
+   "ia": 1
+  }
+ },
+ {
+  "id": "SCS05-01.1",
+  "ueCode": "SCS05-01",
+  "intitule": "Gestion de Cycle de Vie des Produits PLM",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 40,
+   "pr": 0,
+   "ds": 0,
+   "ex": 60
+  },
+  "domaines": {
+   "mi": 3,
+   "em": 1
+  }
+ },
+ {
+  "id": "SCS05-01.2",
+  "ueCode": "SCS05-01",
+  "intitule": "Technologies émergentes : Chaînes de valeurs et business Models",
+  "heures": {
+   "cours": 9,
+   "td": 0,
+   "tp": 0,
+   "at": 12,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P2",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 100,
+   "pr": 0,
+   "ds": 0,
+   "ex": 0
+  },
+  "domaines": {
+   "mi": 3
+  }
+ },
+ {
+  "id": "SCS05-01.3",
+  "ueCode": "SCS05-01",
+  "intitule": "Marketing Digital",
+  "heures": {
+   "cours": 15,
+   "td": 6,
+   "tp": 0,
+   "at": 0,
+   "pr": 0
+  },
+  "heuresTotal": 21,
+  "periode": "P1",
+  "coef": 0.33,
+  "evaluation": {
+   "tp": 0,
+   "at": 30,
+   "pr": 0,
+   "ds": 0,
+   "ex": 70
+  },
+  "domaines": {
+   "mi": 3
+  }
+ }
+]

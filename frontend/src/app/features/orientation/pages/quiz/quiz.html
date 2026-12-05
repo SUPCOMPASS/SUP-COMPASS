@@ -1,126 +1,190 @@
 <section class="page">
   <app-page-header
     heading="Quiz d’orientation"
-    subtitle="16 affirmations, environ 3 minutes. À la fin, ton atlas est rempli automatiquement."
+    subtitle="16 affirmations puis ce qui te passionne, environ 4 minutes. À la fin, ton atlas est rempli automatiquement."
   />
 
-  @if (!termine()) {
-    <div class="card quiz-card">
-      <div class="progress-head">
-        <span>Question {{ etape() + 1 }} sur {{ questions.length }}</span>
-        <span>{{ progression() }} %</span>
-      </div>
-      <div
-        class="progress-bar"
-        role="progressbar"
-        aria-label="Progression du quiz"
-        [attr.aria-valuenow]="progression()"
-        aria-valuemin="0"
-        aria-valuemax="100"
-      >
-        <div class="progress-fill" [style.width.%]="progression()"></div>
-      </div>
+  <app-async-state
+    [status]="data.status()"
+    [error]="data.error()"
+    (retry)="data.load()"
+    label="Chargement du quiz…"
+    [lines]="5"
+  >
+    @switch (phase()) {
+      @case ('affirmations') {
+        <div class="card quiz-card">
+          <div class="progress-head">
+            <span>Question {{ etape() + 1 }} sur {{ questions().length }}</span>
+            <span>{{ progression() }} %</span>
+          </div>
+          <div
+            class="progress-bar"
+            role="progressbar"
+            aria-label="Progression du quiz"
+            [attr.aria-valuenow]="progression()"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="progress-fill" [style.width.%]="progression()"></div>
+          </div>
 
-      <fieldset class="question">
-        <legend>{{ question().texte }}</legend>
-        <div class="choix">
-          @for (c of choix; track c.valeur) {
-            <label class="choix-item" [class.on]="reponseCourante() === c.valeur">
+          <fieldset class="question">
+            <legend>{{ question()?.texte }}</legend>
+            <div class="choix">
+              @for (c of choix(); track c.valeur) {
+                <label class="choix-item" [class.on]="reponseCourante() === c.valeur">
+                  <input
+                    type="radio"
+                    name="reponse"
+                    [value]="c.valeur"
+                    [checked]="reponseCourante() === c.valeur"
+                    (change)="repondre(c.valeur)"
+                  />
+                  <span>{{ c.label }}</span>
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <div class="nav-btns">
+            <button
+              type="button"
+              class="btn btn-outline"
+              (click)="precedent()"
+              [disabled]="etape() === 0"
+            >
+              Précédent
+            </button>
+            <button
+              type="button"
+              class="btn"
+              (click)="suivant()"
+              [disabled]="reponseCourante() === undefined"
+            >
+              Suivant
+            </button>
+          </div>
+        </div>
+      }
+
+      @case ('ambitions') {
+        <div class="card quiz-card">
+          <h2 class="ecran-titre">
+            {{ ecranAmbitions()?.titre }}
+            <app-info-bulle terme="ambitions"
+              ><span class="sr-only">Ambitions</span>?</app-info-bulle
+            >
+          </h2>
+          <p class="sub">{{ ecranAmbitions()?.consigne }} 0 = pas du tout, 5 = énormément.</p>
+
+          <div class="ambitions">
+            @for (a of data.ambitions(); track a.id) {
+              <fieldset class="ambition">
+                <legend>
+                  <app-info-bulle [texte]="a.court">{{ a.label }}</app-info-bulle>
+                </legend>
+                <div class="notes">
+                  @for (n of notesAmbition; track n) {
+                    <label class="note" [class.on]="reponsesAmbitions()[a.id] === n">
+                      <input
+                        type="radio"
+                        [name]="'amb-' + a.id"
+                        [value]="n"
+                        [checked]="reponsesAmbitions()[a.id] === n"
+                        (change)="noterAmbition(a.id, n)"
+                      />
+                      <span>{{ n }}</span>
+                    </label>
+                  }
+                </div>
+              </fieldset>
+            }
+          </div>
+
+          <div class="nav-btns">
+            <button type="button" class="btn btn-outline" (click)="precedent()">Précédent</button>
+            <button type="button" class="btn btn-outline" (click)="passerAmbitions()">
+              Passer cette étape
+            </button>
+            <button
+              type="button"
+              class="btn"
+              (click)="validerAmbitions()"
+              [disabled]="!ambitionsCompletes()"
+            >
+              Voir mon résultat
+            </button>
+          </div>
+        </div>
+      }
+
+      @case ('resultat') {
+        <div class="card resultat" aria-live="polite">
+          <h2>Ton orientation</h2>
+          <app-orientation-resultat [orientation]="orientation()" />
+
+          @if (aDesAmbitions()) {
+            <label class="interrupteur">
               <input
-                type="radio"
-                name="reponse"
-                [value]="c.valeur"
-                [checked]="reponseCourante() === c.valeur"
-                (change)="repondre(c.valeur)"
+                type="checkbox"
+                role="switch"
+                [checked]="prendreAmbitions()"
+                (change)="basculerAmbitions($event)"
               />
-              <span>{{ c.label }}</span>
+              <span>Prendre en compte mes ambitions</span>
             </label>
           }
-        </div>
-      </fieldset>
 
-      <div class="nav-btns">
-        <button
-          type="button"
-          class="btn btn-outline"
-          (click)="precedent()"
-          [disabled]="etape() === 0"
-        >
-          Précédent
-        </button>
-        <button
-          type="button"
-          class="btn"
-          (click)="suivant()"
-          [disabled]="reponseCourante() === undefined"
-        >
-          {{ etape() === questions.length - 1 ? 'Voir mon résultat' : 'Suivant' }}
-        </button>
-      </div>
-    </div>
-  } @else {
-    <div class="card resultat" aria-live="polite">
-      <h2>Ton orientation</h2>
-      <p class="sub">
-        Ton atlas a été rempli avec tes réponses. Voici les domaines qui te correspondent le mieux :
-      </p>
-
-      <app-async-state
-        [status]="data.status()"
-        [error]="data.error()"
-        (retry)="data.load()"
-        label="Calcul de ton résultat…"
-        [lines]="3"
-      >
-        <ol class="podium">
-          @for (item of podium(); track item.domaine.id; let i = $index) {
-            <li class="podium-row">
-              <span class="rank-num">{{ i + 1 }}</span>
-              <div>
-                <a [routerLink]="['/domaines/domaine', item.domaine.id]" class="domaine-link">{{
-                  item.domaine.nom
-                }}</a>
-                <p class="resume">{{ item.domaine.resume }}</p>
-                <div class="progress-bar" aria-hidden="true">
-                  <div class="progress-fill" [style.width.%]="item.match"></div>
-                </div>
-              </div>
-              <span class="rank-pct">{{ item.match }} %</span>
-            </li>
+          @if (orientation().type !== 'uniforme') {
+            <h3 class="proches-titre">Les domaines les plus proches</h3>
+            <ol class="podium">
+              @for (item of proches(); track item.domaine.id; let i = $index) {
+                <li class="podium-row">
+                  <span class="rank-num">{{ i + 1 }}</span>
+                  <div>
+                    <a [routerLink]="['/domaines/domaine', item.domaine.id]" class="domaine-link">{{
+                      item.domaine.nom
+                    }}</a>
+                    <p class="resume">{{ item.domaine.resume }}</p>
+                  </div>
+                </li>
+              }
+            </ol>
           }
-        </ol>
-      </app-async-state>
 
-      <div class="nav-btns">
-        <a class="btn" routerLink="/atlas">Voir mon atlas</a>
-        <button type="button" class="btn btn-outline" (click)="recommencer()">
-          Refaire le quiz
-        </button>
-        @if (auth.user()) {
-          <button
-            type="button"
-            class="btn btn-outline"
-            (click)="sauvegarder()"
-            [disabled]="sauvegarde() || sauvegardeEnCours() || data.status() !== 'ready'"
-          >
-            @if (sauvegardeEnCours()) {
-              <span class="spinner" aria-hidden="true"></span>
+          <div class="nav-btns">
+            <a class="btn" routerLink="/atlas">Voir mon atlas</a>
+            <button type="button" class="btn btn-outline" (click)="recommencer()">
+              Refaire le quiz
+            </button>
+            @if (auth.user()) {
+              <button
+                type="button"
+                class="btn btn-outline"
+                (click)="sauvegarder()"
+                [disabled]="sauvegarde() || sauvegardeEnCours()"
+              >
+                @if (sauvegardeEnCours()) {
+                  <span class="spinner" aria-hidden="true"></span>
+                }
+                Sauvegarder dans Mon profil
+              </button>
             }
-            Sauvegarder dans Mon profil
-          </button>
-        }
-      </div>
-      @if (erreur()) {
-        <p class="feedback is-error" role="alert">{{ erreur() }}</p>
+          </div>
+          @if (erreur()) {
+            <p class="feedback is-error" role="alert">{{ erreur() }}</p>
+          }
+          @if (sauvegarde()) {
+            <p class="feedback" role="status">
+              Résultat sauvegardé. <a routerLink="/profil">Le retrouver dans Mon profil</a>
+            </p>
+          } @else if (!auth.user()) {
+            <p class="hint">Connecte-toi pour sauvegarder ce résultat dans ton profil.</p>
+          }
+          <p class="hint">Outil d’aide à la réflexion, pas un test scientifique.</p>
+        </div>
       }
-      @if (sauvegarde()) {
-        <p class="feedback" role="status">
-          Résultat sauvegardé. <a routerLink="/profil">Le retrouver dans Mon profil</a>
-        </p>
-      } @else if (!auth.user()) {
-        <p class="hint">Connecte-toi pour sauvegarder ce résultat dans ton profil.</p>
-      }
-      <p class="hint">Outil d’aide à la réflexion, pas un test scientifique.</p>
-    </div>
-  }
+    }
+  </app-async-state>
 </section>

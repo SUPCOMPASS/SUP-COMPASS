@@ -1,0 +1,60 @@
+@if (listeOptions().length) {
+  <details class="repli">
+    <summary>
+      <app-info-bulle terme="option">Options SUP’COM conseillées</app-info-bulle>
+      <span class="compte">{{ listeOptions().length }}</span>
+    </summary>
+    <ul class="repli-corps tags-row">
+      @for (o of listeOptions(); track o.sigle) {
+        <li class="tag">{{ o.nom }}</li>
+      }
+    </ul>
+  </details>
+}
+
+@if (dd().length || mnd().length) {
+  <details class="repli">
+    <summary>
+      <app-info-bulle terme="double-diplome">Doubles diplômes</app-info-bulle> et
+      <app-info-bulle terme="mobilite">mobilités</app-info-bulle>
+      <span class="compte">{{ dd().length + mnd().length }}</span>
+    </summary>
+    <div class="repli-corps">
+      @if (dd().length) {
+        <ul class="liste">
+          @for (x of dd(); track x.programme.id) {
+            <li>
+              <a [routerLink]="['/double-diplome', x.programme.ecoleId]" class="ecole">{{
+                x.ecole?.nom ?? x.programme.ecoleId
+              }}</a>
+              <span class="hint">{{ x.programme.intitule }}</span>
+              @if (x.filieres.length) {
+                <span class="filieres">
+                  <app-info-bulle terme="filiere">Filières</app-info-bulle> :
+                  @for (f of x.filieres; track f.id; let last = $last) {
+                    <app-info-bulle [texte]="infoFiliere(f)">{{ f.nom }}</app-info-bulle>{{
+                      last ? '' : ' · '
+                    }}
+                  }
+                </span>
+              }
+            </li>
+          }
+        </ul>
+      }
+      @if (mnd().length) {
+        <h3 class="sous-titre">Mobilités (semestre ou stage à l’étranger)</h3>
+        <ul class="liste">
+          @for (x of mnd(); track x.programme.id) {
+            <li>
+              <a [routerLink]="['/double-diplome', x.programme.ecoleId]" class="ecole">{{
+                x.ecole?.nom ?? x.programme.ecoleId
+              }}</a>
+              <span class="hint">{{ x.programme.intitule }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </details>
+}

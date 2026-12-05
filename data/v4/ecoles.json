@@ -1,0 +1,352 @@
+[
+ {
+  "id": "telecom-paris",
+  "nom": "Télécom Paris (Institut Polytechnique de Paris)",
+  "pays": "France",
+  "ville": "Palaiseau",
+  "siteWeb": "https://www.telecom-paris.fr/en/home",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "DD",
+   "MND"
+  ],
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "gl",
+   "rt",
+   "rf",
+   "em",
+   "iot",
+   "sm",
+   "mq",
+   "mi"
+  ]
+ },
+ {
+  "id": "imt-atlantique",
+  "nom": "IMT Atlantique",
+  "pays": "France",
+  "ville": "Brest / Nantes / Rennes",
+  "siteWeb": "https://www.imt-atlantique.fr",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "DD"
+  ],
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "gl",
+   "rt",
+   "rf",
+   "em",
+   "iot",
+   "sm",
+   "mq",
+   "mi"
+  ]
+ },
+ {
+  "id": "telecom-sudparis",
+  "nom": "Télécom SudParis (Institut Polytechnique de Paris)",
+  "pays": "France",
+  "ville": "Évry / Palaiseau",
+  "siteWeb": "https://www.telecom-sudparis.eu",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "DD"
+  ],
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "gl",
+   "rt",
+   "rf",
+   "em",
+   "mq"
+  ]
+ },
+ {
+  "id": "eurecom",
+  "nom": "EURECOM",
+  "pays": "France",
+  "ville": "Sophia Antipolis",
+  "siteWeb": "https://www.eurecom.edu",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "DD"
+  ],
+  "domaines": [
+   "ia",
+   "cy",
+   "rt",
+   "rf",
+   "iot"
+  ]
+ },
+ {
+  "id": "centralesupelec",
+  "nom": "CentraleSupélec",
+  "pays": "France",
+  "ville": "Gif-sur-Yvette",
+  "siteWeb": "https://www.centralesupelec.fr",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "DD"
+  ],
+  "domaines": [
+   "rt",
+   "rf"
+  ]
+ },
+ {
+  "id": "uni-passau",
+  "nom": "Université de Passau (Faculté d'informatique et de mathématiques)",
+  "pays": "Allemagne",
+  "ville": "Passau",
+  "siteWeb": "https://www.uni-passau.de",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "DD"
+  ],
+  "domaines": [
+   "ia",
+   "cy",
+   "gl",
+   "rt",
+   "em",
+   "iot"
+  ]
+ },
+ {
+  "id": "unitn",
+  "nom": "Université de Trente",
+  "pays": "Italie",
+  "ville": "Trente",
+  "siteWeb": "https://www.unitn.it",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "DD",
+   "MND"
+  ],
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "rt",
+   "rf",
+   "sm",
+   "mq",
+   "mi"
+  ]
+ },
+ {
+  "id": "univ-rennes",
+  "nom": "Université de Rennes (ISTIC)",
+  "pays": "France",
+  "ville": "Rennes",
+  "siteWeb": "https://www.univ-rennes.fr",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "DD"
+  ],
+  "domaines": [
+   "ia",
+   "cy",
+   "rt",
+   "rf"
+  ]
+ },
+ {
+  "id": "esigelec",
+  "nom": "ESIGELEC",
+  "pays": "France",
+  "ville": "Rouen",
+  "siteWeb": "https://www.esigelec.fr",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "DD",
+   "MND"
+  ],
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "gl",
+   "rt",
+   "em",
+   "iot",
+   "mi"
+  ]
+ },
+ {
+  "id": "ensta-paris",
+  "nom": "ENSTA Paris",
+  "pays": "France",
+  "ville": "Palaiseau",
+  "siteWeb": "https://www.ensta-paris.fr",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "MND"
+  ],
+  "domaines": [
+   "ia",
+   "cy",
+   "em",
+   "iot",
+   "sm",
+   "mq"
+  ]
+ },
+ {
+  "id": "inp-toulouse",
+  "nom": "INP Toulouse",
+  "pays": "France",
+  "ville": "Toulouse",
+  "siteWeb": "https://www.inp-toulouse.fr",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "MND"
+  ],
+  "domaines": [
+   "ia",
+   "cl",
+   "rt",
+   "rf",
+   "em",
+   "iot",
+   "sm"
+  ]
+ },
+ {
+  "id": "unipd",
+  "nom": "Université de Padoue",
+  "pays": "Italie",
+  "ville": "Padoue",
+  "siteWeb": "https://www.unipd.it",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "MND"
+  ],
+  "domaines": [
+   "ia",
+   "mq"
+  ]
+ },
+ {
+  "id": "hepia",
+  "nom": "HEPIA – Haute école du paysage, d'ingénierie et d'architecture de Genève",
+  "pays": "Suisse",
+  "ville": "Genève",
+  "siteWeb": "https://www.hesge.ch/hepia",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "MND"
+  ],
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "iot",
+   "mq"
+  ]
+ },
+ {
+  "id": "offenburg",
+  "nom": "Offenburg University of Applied Sciences",
+  "pays": "Allemagne",
+  "ville": "Offenburg",
+  "siteWeb": "https://www.hs-offenburg.de",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "MND"
+  ],
+  "domaines": [
+   "ia",
+   "gl",
+   "rt",
+   "iot",
+   "sm",
+   "mq",
+   "mi"
+  ]
+ },
+ {
+  "id": "cnam",
+  "nom": "CNAM – Conservatoire national des arts et métiers",
+  "pays": "France",
+  "ville": "Paris",
+  "siteWeb": "https://www.cnam.fr",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "MND"
+  ],
+  "domaines": [
+   "ia",
+   "cl",
+   "rt",
+   "em",
+   "iot"
+  ]
+ },
+ {
+  "id": "inp-grenoble",
+  "nom": "Grenoble INP",
+  "pays": "France",
+  "ville": "Grenoble",
+  "siteWeb": "https://www.grenoble-inp.fr",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "MND"
+  ],
+  "domaines": [
+   "cy",
+   "cl",
+   "gl",
+   "rt",
+   "iot"
+  ]
+ },
+ {
+  "id": "bilkent",
+  "nom": "Université de Bilkent",
+  "pays": "Turquie",
+  "ville": "Ankara",
+  "siteWeb": "https://w3.bilkent.edu.tr",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "MND"
+  ],
+  "domaines": [
+   "ia",
+   "mq"
+  ]
+ },
+ {
+  "id": "enseirb",
+  "nom": "ENSEIRB-MATMECA (Bordeaux INP)",
+  "pays": "France",
+  "ville": "Bordeaux",
+  "siteWeb": "https://enseirb-matmeca.bordeaux-inp.fr",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "MND"
+  ],
+  "domaines": []
+ },
+ {
+  "id": "ets-montreal",
+  "nom": "ÉTS Montréal",
+  "pays": "Canada",
+  "ville": "Montréal",
+  "siteWeb": "https://www.etsmtl.ca",
+  "miseAJour": "2026-12-04",
+  "types": [
+   "MND"
+  ],
+  "domaines": []
+ }
+]

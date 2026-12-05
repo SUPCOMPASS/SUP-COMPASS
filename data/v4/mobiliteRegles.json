@@ -1,0 +1,140 @@
+{
+ "types": [
+  {
+   "code": "MDD",
+   "nom": "Mobilité de Double Diplôme",
+   "quand": "Après réussite de la 1A et de la 2A",
+   "duree": "2 ans dans l'école partenaire",
+   "diplomes": "Diplôme de l'école partenaire + diplôme SUP'COM"
+  },
+  {
+   "code": "MND",
+   "nom": "Mobilité Non Diplômante",
+   "quand": "Un semestre en 2A, ou une partie / la totalité de la 3A",
+   "duree": "1 semestre à 1 an",
+   "diplomes": "Diplôme SUP'COM uniquement"
+  }
+ ],
+ "eligibilite": [
+  "Moyenne des semestres achevés à SUP'COM au moment de l'appel (session principale)",
+  "Moyennes de langues (français, anglais) et score TOEIC",
+  "Nombre d'ECTS validés (les rattrapages excluent ou classent en dernier)",
+  "Stage de formation humaine validé"
+ ],
+ "regles": [
+  "Les candidats ayant passé (ou devant passer) des rattrapages sont exclus, ou classés après ceux qui ont validé tous leurs ECTS",
+  "Tant qu'il n'est admis nulle part, un étudiant peut candidater à tout programme dont il remplit les conditions",
+  "Une fois admis quelque part, toutes ses autres candidatures sont annulées (même sans confirmation de sa part)",
+  "Manifester son intérêt engage à aller au bout de la procédure ; ne pas obtenir son premier choix de filière n'est pas un motif de désistement",
+  "SUP'COM peut annuler une mobilité en cas de baisse notable des résultats (rang ou moyenne) après l'admission",
+  "Aucune candidature sans accord préalable de SUP'COM ; la Direction des stages doit être en copie de tous les échanges avec le partenaire",
+  "Un étudiant peut proposer une bourse dans un établissement non partenaire : une commission SUP'COM étudie le dossier",
+  "Pendant la mobilité : rester inscrit à SUP'COM, transmettre ses résultats et, pour un DD, le diplôme étranger"
+ ],
+ "etapes": [
+  "Lancement de l'appel par la Direction des stages (offre, conditions, calendrier)",
+  "Manifestation d'intérêt (formulaire)",
+  "Présélection et nomination par SUP'COM",
+  "Dépôt du dossier sur la plateforme du partenaire",
+  "Sélection par le partenaire (dossier et/ou entretien)",
+  "Résultats, confirmation (sinon affecté d'office), annulation des autres candidatures",
+  "Admission finale en fin d'année (résultats S3/S4, TOEIC, stages) et ordre de mérite des bourses"
+ ],
+ "bourses": [
+  {
+   "type": "MESRS (nationale)",
+   "pour": "DD (ingénieur) en France",
+   "regle": "Quota selon le classement de l'école partenaire ; attribuée par ordre de mérite sur tout le cursus SUP'COM"
+  },
+  {
+   "type": "IFT (Institut français de Tunisie)",
+   "pour": "DD en France",
+   "regle": "Sur proposition de SUP'COM, ordre de mérite"
+  },
+  {
+   "type": "Eiffel",
+   "pour": "DD ingénieur en France",
+   "regle": "Sur proposition de l'école partenaire française (excellence)"
+  },
+  {
+   "type": "Erasmus+",
+   "pour": "DD et mobilité en Europe",
+   "regle": "Attribuée par l'établissement partenaire"
+  },
+  {
+   "type": "Autres",
+   "pour": "Régionales ou sur projets",
+   "regle": "Ex. Bade-Wurtemberg, Bavière"
+  }
+ ],
+ "flux": [
+  {
+   "annee": "2022-2023",
+   "dd": 40,
+   "mnd": 12,
+   "total": 52,
+   "boursesNationales": 19,
+   "boursesAutres": 17
+  },
+  {
+   "annee": "2023-2024",
+   "dd": 45,
+   "mnd": 6,
+   "total": 51,
+   "boursesNationales": 19,
+   "boursesAutres": 18
+  },
+  {
+   "annee": "2024-2025",
+   "dd": 47,
+   "mnd": 2,
+   "total": 49,
+   "boursesNationales": 21,
+   "boursesAutres": 16
+  },
+  {
+   "annee": "2025-2026",
+   "dd": 47,
+   "mnd": 2,
+   "total": 49,
+   "boursesNationales": 21,
+   "boursesAutres": 18
+  },
+  {
+   "annee": "2026-2027",
+   "dd": 40,
+   "mnd": 4,
+   "total": 44,
+   "boursesNationales": 18,
+   "boursesAutres": 13
+  }
+ ],
+ "profilAdmis": [
+  {
+   "annee": "2025-2026",
+   "nbAdmis": 49,
+   "moyenneINDP1": {
+    "max": 15.7,
+    "min": 12.9,
+    "plupart": "13,5 à 15,5"
+   },
+   "rangINDP1Max": 99,
+   "note": "Lu sur graphique (approximatif), tous programmes confondus"
+  },
+  {
+   "annee": "2026-2027",
+   "nbAdmis": 44,
+   "moyenneINDP1": {
+    "max": 16.7,
+    "min": 13.3,
+    "plupart": "14 à 16"
+   },
+   "rangINDP1Max": 103,
+   "note": "Lu sur graphique ; plusieurs admis ont vu leur moyenne baisser en 2A (cercles rouges de la présentation)"
+  }
+ ],
+ "sources": [
+  "S36",
+  "S37"
+ ]
+}

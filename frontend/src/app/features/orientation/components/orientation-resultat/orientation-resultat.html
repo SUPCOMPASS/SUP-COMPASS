@@ -1,0 +1,32 @@
+@switch (orientation().type) {
+  @case ('uniforme') {
+    <div class="orientation uniforme" role="status">
+      <p class="titre">Réponses trop uniformes</p>
+      <p>Toutes tes notes sont égales : nuance tes réponses pour obtenir un résultat.</p>
+    </div>
+  }
+  @default {
+    <div class="orientation">
+      <p class="kicker">
+        @switch (orientation().type) {
+          @case ('combinaison') {
+            Ton profil : une
+            <app-info-bulle terme="combinaison">combinaison</app-info-bulle> de deux domaines
+          }
+          @case ('management') {
+            Ton profil : un domaine +
+            <app-info-bulle terme="passerelle">Management</app-info-bulle>
+          }
+          @default {
+            Ton domaine
+          }
+        }
+      </p>
+      <p class="titre">{{ nom() }}</p>
+      <p class="resume">{{ resume() }}</p>
+      <a class="btn" [routerLink]="lien()"
+        >Voir la fiche<span class="sr-only"> {{ nom() }}</span></a
+      >
+    </div>
+  }
+}

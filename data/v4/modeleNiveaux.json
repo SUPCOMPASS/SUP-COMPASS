@@ -1,0 +1,34 @@
+{
+ "version": "4.0",
+ "miseAJour": "2026-12-04",
+ "affichage": "Niveaux uniquement (faible, moyen, fort) : aucun chiffre n'est montré à l'étudiant.",
+ "exposition": "Lue dans la table isco_exposition : niveau du groupe ISCO-08 du métier selon l'indice OIT 2025 (fort si μ ≥ 0,55, moyen si 0,45 ≤ μ < 0,55, faible sinon). Même groupe ISCO, même niveau : la valeur ne dépend pas de l'avis de quelqu'un.",
+ "augmentation": "0 = tâches surtout automatisables, 1 = mixte, 2 = l'IA aide surtout (terrain, matériel, responsabilité, relation client). Choix SUP'COMPASS, à relire.",
+ "tendance": "−2 à +2 : direction des effectifs (BLS 2024-34, WEF 2025, Bitkom 2026, APEC 2026, indice Indeed, retour terrain SUP'COM).",
+ "regles": {
+  "atlas_seuil_combinaison": 4,
+  "atlas_calcul": "Compétences : note d'un critère = moyenne de ses 2 affirmations (0 à 5), gardée avec une décimale. Ambitions : 11 thèmes notés de 0 à 5 sur un seul écran (ou passés). compat(v, p) = 100 × (1 − Σ|v'ᵢ − p'ᵢ| / (5 × n)), où v' et p' sont les valeurs diminuées de leur propre moyenne (on compare la forme, pas le niveau). Score d'un domaine = compat(compétences) si les ambitions sont ignorées ; sinon 0,5 × compat(compétences) + 0,5 × compat(ambitions). Ignorer les ambitions les retire du calcul (elles ne sont pas mises à 0). Tri sur la valeur exacte, affichage arrondi. Management (mi) n'est jamais classé seul : si son score ≥ score du 1er domaine technique − 4, le résultat ajoute « + Management ». Sinon, si les deux premiers domaines techniques sont à 4 points ou moins et que leur paire existe dans les combinaisons, le résultat propose la combinaison.",
+  "combinaison_min_metiers": 2,
+  "exposition_seuils_mu": {
+   "fort": 0.55,
+   "moyen": 0.45
+  },
+  "risque_regle": "points = rang(exposition) + (1 - augmentation) + 1 si tendance < 0 + 1 si tendance = -2 ; fort >= 3, moyen = 2, faible <= 1",
+  "demande_2030_regle": "niveau actuel monté d'un cran si tendance = +2, descendu d'un cran si tendance = -2",
+  "avenir_regle": "points = moyenne des rangs de la demande 2030 (4 régions) + 0,5 x (2 - rang du risque) ; fort >= 2,5, faible < 1,75, sinon moyen",
+  "agregation_regle": "domaine, sous-domaine, combinaison : moyenne des rangs (faible 1, moyen 2, fort 3) de leurs métiers, arrondie"
+ },
+ "demande": "Niveau actuel par région : estimation SUP'COMPASS en attendant les relevés mensuels d'offres (table releve_offres). Dès 3 mois de relevés, le niveau = tercile du nombre d'offres parmi les métiers de la région.",
+ "estime_vs_source": {
+  "source": [
+   "μ OIT par groupe ISCO",
+   "direction des tendances"
+  ],
+  "estime": [
+   "groupe ISCO choisi pour un métier",
+   "augmentation",
+   "demande actuelle (avant scraping)",
+   "poids EE → domaine"
+  ]
+ }
+}

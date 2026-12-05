@@ -1,7 +1,7 @@
 <section class="page">
   <app-page-header
     heading="Double diplôme"
-    subtitle="Trouve les écoles selon ton domaine, ton pays, la langue et ton rang."
+    subtitle="Trouve les écoles selon ton domaine, le type de séjour, le pays et ton rang."
   />
 
   <app-async-state
@@ -66,26 +66,26 @@
       </fieldset>
 
       <fieldset>
-        <legend class="filter-title">Langue</legend>
+        <legend class="filter-title">Type</legend>
         <div class="chips">
           <button
             type="button"
             class="chip"
-            [class.on]="selectedLangue() === tous"
-            [attr.aria-pressed]="selectedLangue() === tous"
-            (click)="selectedLangue.set(tous)"
+            [class.on]="selectedType() === tous"
+            [attr.aria-pressed]="selectedType() === tous"
+            (click)="selectedType.set(tous)"
           >
-            Toutes
+            Tous
           </button>
-          @for (l of langues(); track l) {
+          @for (t of types; track t.id) {
             <button
               type="button"
               class="chip"
-              [class.on]="selectedLangue() === l"
-              [attr.aria-pressed]="selectedLangue() === l"
-              (click)="selectedLangue.set(l)"
+              [class.on]="selectedType() === t.id"
+              [attr.aria-pressed]="selectedType() === t.id"
+              (click)="selectedType.set(t.id)"
             >
-              {{ l }}
+              {{ t.label }}
             </button>
           }
         </div>
@@ -103,7 +103,9 @@
           (input)="onRangChange($event)"
           aria-describedby="rang-aide"
         />
-        <span id="rang-aide" class="hint">Laisse vide pour tout voir.</span>
+        <span id="rang-aide" class="hint"
+          >Laisse vide pour tout voir. Les écoles sans rang renseigné restent affichées.</span
+        >
       </div>
     </div>
 
@@ -123,7 +125,7 @@
     } @else {
       <app-empty-state
         heading="Aucune école trouvée"
-        message="Élargis tes filtres : change de pays, de domaine ou de rang."
+        message="Élargis tes filtres : change de type, de pays, de domaine ou de rang."
       />
       <p class="reset">
         <button type="button" class="btn btn-outline btn-sm" (click)="reset()">

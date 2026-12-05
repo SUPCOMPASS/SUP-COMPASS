@@ -1,0 +1,254 @@
+[
+ {
+  "id": "S1",
+  "titre": "Règlement des études de la formation d'ingénieur (SUP'COM)",
+  "url": "https://www.supcom.tn/pages/Reglement_ingenieur",
+  "fiabilite": "officielle"
+ },
+ {
+  "id": "S2",
+  "titre": "Page Formations – Ingénieurs (SUP'COM)",
+  "url": "https://www.supcom.tn/formations/Ing%C3%A9nieurs",
+  "fiabilite": "officielle"
+ },
+ {
+  "id": "S3",
+  "titre": "Livret d'accueil SUP'COM 2023-2024",
+  "url": "https://www.supcom.tn/storage/app/public/pages/Admission/Livret%20d'accueil_2023-2024.pdf",
+  "fiabilite": "officielle (lu partiellement, tableaux S3-S5 en images)"
+ },
+ {
+  "id": "S4",
+  "titre": "Rapport d'auto-évaluation EUR-ACE SUP'COM 2022",
+  "url": "https://www.supcom.tn/storage/app/public/pages/June2023/RAE_EURACE_SUPCOM_2022.pdf",
+  "fiabilite": "officielle (lu p.1-28)"
+ },
+ {
+  "id": "S5",
+  "titre": "Rapport de mission d'audit CTI – SUP'COM (2023)",
+  "url": "https://www.cti-commission.fr/wp-content/uploads/2023/06/supcom_tunisie_rmad_202304.pdf",
+  "fiabilite": "officielle (lu p.1-15)"
+ },
+ {
+  "id": "S6",
+  "titre": "Décision CTI n°2017/09-04 (SUP'COM)",
+  "url": "https://www.cti-commission.fr/wp-content/uploads/2017/10/supcom_tunisie_decision_20170904.pdf",
+  "fiabilite": "officielle (2017, liste de partenaires datée)"
+ },
+ {
+  "id": "S7",
+  "titre": "Télécom Paris – Partenariats internationaux",
+  "url": "https://www.telecom-paris.fr/fr/international/strategie/partenariats",
+  "fiabilite": "officielle école partenaire"
+ },
+ {
+  "id": "S8",
+  "titre": "Télécom Paris – International admissions (double diplôme, calendrier)",
+  "url": "https://www.telecom-paris.fr/en/engineering/application?dest=deadlines",
+  "fiabilite": "officielle école partenaire"
+ },
+ {
+  "id": "S9",
+  "titre": "Télécom Paris – Zoom sur la formation d'ingénieur (2024)",
+  "url": "https://telecom-paris.fr/wp-content-EvDsK19/uploads/2024/11/zoom-formation-ingenieur.pdf",
+  "fiabilite": "officielle école partenaire"
+ },
+ {
+  "id": "S10",
+  "titre": "IMT – Mobilité en 3e année (options par école)",
+  "url": "https://www.telecom-paris.fr/wp-content-EvDsK19/uploads/2024/11/IMT-mobilite-3e-annee.pdf",
+  "fiabilite": "officielle IMT"
+ },
+ {
+  "id": "S11",
+  "titre": "IMT Atlantique – présentation double diplôme (2019)",
+  "url": "https://www.etsit.upm.es/fileadmin/documentos/servicios/internacionales/alumnosETSIT/universidades/Francia/IMT_Atlantique_01.10.2019.pdf",
+  "fiabilite": "officielle mais datée (2019)"
+ },
+ {
+  "id": "S12",
+  "titre": "ONISEP – Diplôme d'ingénieur Télécom SudParis",
+  "url": "https://www.onisep.fr/ressources/structures-enseignement/ile-de-france/essonne/telecom-sudparis-site-d-evry-institut-polytechnique-de-paris-etablissement-experimental/diplome-d-ingenieur-de-telecom-sudparis-de-l-institut-mines-telecom",
+  "fiabilite": "officielle (ONISEP)"
+ },
+ {
+  "id": "S13",
+  "titre": "Télécom SudParis – fiche partenaire Sup'Com (projet GATE, 2013)",
+  "url": "https://gate.wp.telecom-sudparis.eu/gate-partenaires/supcom/",
+  "fiabilite": "officielle école partenaire, datée"
+ },
+ {
+  "id": "S14",
+  "titre": "EURECOM – Fact sheet 2026-2027",
+  "url": "https://www.eurecom.edu/sites/default/files/inline-files/Fact%20Sheet_EURECOM_2026_2027_1.pdf",
+  "fiabilite": "officielle école partenaire"
+ },
+ {
+  "id": "S15",
+  "titre": "Wikipédia FR – École supérieure des communications de Tunis",
+  "url": "https://fr.wikipedia.org/wiki/%C3%89cole_sup%C3%A9rieure_des_communications_de_Tunis",
+  "fiabilite": "secondaire, ancienne"
+ },
+ {
+  "id": "S16",
+  "titre": "Tanitjobs – Emploi ingénieur en Tunisie : métiers et salaires (2026)",
+  "url": "https://www.tanitjobs.com/blog/670/emploi-ingenieur-tunisie-metiers-salaires-recrutement/",
+  "fiabilite": "secondaire, estimations"
+ },
+ {
+  "id": "S17",
+  "titre": "Tanitjobs – Ingénieur réseaux télécom : fibre, mobile, transmission (2026)",
+  "url": "https://www.tanitjobs.com/blog/889/emploi-ingenieur-reseaux-telecom-fibre-optique-tunisie-2026/",
+  "fiabilite": "secondaire"
+ },
+ {
+  "id": "S18",
+  "titre": "Tanitjobs – Métiers NOC, datacenter, NetDevOps en Tunisie (2026)",
+  "url": "https://www.tanitjobs.com/blog/1053/noc-datacenter-netdevops-metiers-reseau-tunisie-2026",
+  "fiabilite": "secondaire"
+ },
+ {
+  "id": "S19",
+  "titre": "Télécom SudParis – fiche Campus France (2026)",
+  "url": "https://ressources.campusfrance.org/pratique/etablissements/fr/ing_telecom_sud-paris_fr.pdf",
+  "fiabilite": "officielle"
+ },
+ {
+  "id": "S20",
+  "titre": "OIT – Generative AI and Jobs : A Refined Global Index of Occupational Exposure (WP140, 2025)",
+  "url": "https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf",
+  "fiabilite": "officielle (annexe lue par résumé)"
+ },
+ {
+  "id": "S21",
+  "titre": "BLS – AI, information technology and employment, 2024-34",
+  "url": "https://www.bls.gov/opub/ted/2026/artificial-intelligence-information-technology-and-employment-2024-34.htm",
+  "fiabilite": "officielle"
+ },
+ {
+  "id": "S22",
+  "titre": "BLS – Occupational Outlook Handbook (projections 2025-35, salaires mai 2025)",
+  "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+  "fiabilite": "officielle"
+ },
+ {
+  "id": "S23",
+  "titre": "WEF – Future of Jobs Report 2025, chapitre 2",
+  "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/",
+  "fiabilite": "officielle (enquête employeurs)"
+ },
+ {
+  "id": "S24",
+  "titre": "Microsoft Research – Working with AI (2025)",
+  "url": "https://arxiv.org/html/2507.07935v6",
+  "fiabilite": "étude d'usage (scores par grand groupe)"
+ },
+ {
+  "id": "S25",
+  "titre": "Bitkom – Arbeitsmarkt IT-Fachkräfte 2026",
+  "url": "https://www.bitkom.org/sites/main/files/2026-09/bitkom-studienbericht-arbeitsmarkt-it-fachkraefte-2026.pdf",
+  "fiabilite": "officielle (fédération)"
+ },
+ {
+  "id": "S26",
+  "titre": "France Travail – Métiers du numérique 2026",
+  "url": "https://www.francetravail.org/accueil/actualites/infographies/2026/les-metiers-du-numerique-tour-d-horizon-des-enjeux-et-des-opportunites.html?type=article",
+  "fiabilite": "officielle"
+ },
+ {
+  "id": "S27",
+  "titre": "APEC – Cadres les plus recrutés en 2026",
+  "url": "https://www.apec.fr/tendances-emploi-cadre/recrutement-et-pratiques-rh/quels-sont-les-cadres-qui-seront-les-plus-recrutes-en-2026-.html",
+  "fiabilite": "officielle"
+ },
+ {
+  "id": "S28",
+  "titre": "Business News – 46 000 ingénieurs ont quitté la Tunisie en dix ans (2026)",
+  "url": "https://businessnews.com.tn/2026/04/21/exode-massif-46-000-ingenieurs-ont-quitte-la-tunisie-en-dix-ans/1397642/",
+  "fiabilite": "presse"
+ },
+ {
+  "id": "S29",
+  "titre": "Khaleej Times – UAE firms face AI, cloud, ML talent shortage (2026)",
+  "url": "https://www.khaleejtimes.com/business/uae-firms-face-ai-cloud-machine-learning-talent-shortage-eye-eastern-europe-africa-for-hiring",
+  "fiabilite": "presse"
+ },
+ {
+  "id": "S30",
+  "titre": "Deloitte – Cybersecurity talent gap in the Middle East (2026)",
+  "url": "https://www.deloitte.com/middle-east/en/services/consulting/perspectives/tackling-the-cybersecurity-talent-gap-in-the-middle-east.html",
+  "fiabilite": "cabinet"
+ },
+ {
+  "id": "S31",
+  "titre": "Gulf News – AI talent reshaping hiring in the Gulf (2026)",
+  "url": "https://gulfnews.com/business/ai-talent-is-reshaping-hiring-pay-and-career-paths-across-the-gulf-1.500421015",
+  "fiabilite": "presse"
+ },
+ {
+  "id": "S32",
+  "titre": "LHH – Top tech roles in MENA (2026)",
+  "url": "https://www.lhh.com/en-ae/insights/top-tech-roles-in-mena",
+  "fiabilite": "cabinet"
+ },
+ {
+  "id": "S33",
+  "titre": "Appel à candidature DD Télécom Paris 2027-2028 + précisions (Direction des stages SUP'COM, sept. 2026)",
+  "url": null,
+  "fiabilite": "document interne SUP'COM"
+ },
+ {
+  "id": "S34",
+  "titre": "Tableau DD et mobilités AU 2025-2026 (Direction des stages)",
+  "url": null,
+  "fiabilite": "document interne SUP'COM"
+ },
+ {
+  "id": "S35",
+  "titre": "Tableau DD et mobilités AU 2024-2025 (Direction des stages)",
+  "url": null,
+  "fiabilite": "document interne SUP'COM"
+ },
+ {
+  "id": "S36",
+  "titre": "Présentation « Programmes de mobilité : offres, modalités » du 23/09/2026",
+  "url": null,
+  "fiabilite": "document interne SUP'COM"
+ },
+ {
+  "id": "S37",
+  "titre": "Programmes d'échange à l'international, mise à jour du 9 juillet 2026 (et version du 12 août 2025)",
+  "url": null,
+  "fiabilite": "règlement interne SUP'COM"
+ },
+ {
+  "id": "S38",
+  "titre": "Présentation SUP'COM & EURECOM 2026 (DD ingénieur de spécialisation et masters)",
+  "url": null,
+  "fiabilite": "document école partenaire"
+ },
+ {
+  "id": "S39",
+  "titre": "Tableau rectifié DD et mobilité ESIGELEC (2024-2025)",
+  "url": null,
+  "fiabilite": "document interne SUP'COM"
+ },
+ {
+  "id": "S40",
+  "titre": "Plans d'études SUP'COM : TC S1 à S4 et options SIA, AIM, CySed, MIT, SysTIC (tableaux fournis en images)",
+  "url": null,
+  "fiabilite": "officielle (plan d'études)"
+ },
+ {
+  "id": "S41",
+  "titre": "Indice Indeed des offres d'emploi en développement logiciel (FRED, série IHLIDXUSTPSOFTDEVE)",
+  "url": "https://fred.stlouisfed.org/series/IHLIDXUSTPSOFTDEVE",
+  "fiabilite": "officielle (données Indeed Hiring Lab)"
+ },
+ {
+  "id": "S42",
+  "titre": "Harvey Nash – The state of UK cloud hiring in 2026",
+  "url": "https://www.harveynash.co.uk/latest-news/what-uk-employers-really-want-from-cloud-professionals-in-2026",
+  "fiabilite": "secondaire (cabinet de recrutement)"
+ }
+]

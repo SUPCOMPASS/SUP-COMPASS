@@ -1,0 +1,299 @@
+import './preparer.js';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { after, describe, it } from 'node:test';
+import request from 'supertest';
+import { creerApp } from '../src/app.js';
+import { pool } from '../src/config/database.js';
+import { env } from '../src/config/env.js';
+import { seedContenu } from '../src/db/seed.js';
+import { catalogue, invaliderCatalogue } from '../src/modules/contenu/catalogue.js';
+import { differences } from './comparer.js';
+
+const app = creerApp();
+after(() => pool.end());
+
+const ref = (nom: string) => JSON.parse(readFileSync(new URL(`../../data/v4/${nom}.json`, import.meta.url), 'utf8'));
+const parId = <T extends Record<string, unknown>>(liste: T[], cle = 'id') =>
+  Object.fromEntries(liste.map((x) => [x[cle], x]));
+
+async function connecter(email: string, motDePasse: string): Promise<string> {
+  const res = await request(app).post('/api/auth/connexion').send({ email, motDePasse });
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  return res.body.token;
+}
+async function inscrire(email: string): Promise<string> {
+  const res = await request(app)
+    .post('/api/auth/inscription')
+    .send({ prenom: 'Test', nom: 'Étudiant', email, motDePasse: 'motdepasse123' });
+  assert.equal(res.status, 201, JSON.stringify(res.body));
+  return res.body.token;
+}
+
+describe('Santé et erreurs', () => {
+  it('GET /api/sante : base connectée', async () => {
+    const res = await request(app).get('/api/sante');
+    assert.equal(res.status, 200);
+    assert.equal(res.body.base, 'connectée');
+  });
+
+  it('route inconnue : 404 JSON { erreur, message }', async () => {
+    const res = await request(app).get('/api/nexiste-pas');
+    assert.equal(res.status, 404);
+    assert.equal(res.body.erreur, 'ROUTE_INCONNUE');
+    assert.ok(res.body.message);
+  });
+
+  it('JSON mal formé : 400', async () => {
+    const res = await request(app).post('/api/messages').set('Content-Type', 'application/json').send('{"nom":');
+    assert.equal(res.status, 400);
+    assert.equal(res.body.erreur, 'VALIDATION');
+  });
+
+  it('réponses volumineuses compressées (gzip)', async () => {
+    const res = await request(app).get('/api/metiers').set('Accept-Encoding', 'gzip');
+    assert.equal(res.headers['content-encoding'], 'gzip');
+  });
+
+  it('CORS : seul le front configuré est autorisé', async () => {
+    const ok = await request(app).get('/api/criteres').set('Origin', env.CORS_ORIGIN[0]!);
+    assert.equal(ok.headers['access-control-allow-origin'], env.CORS_ORIGIN[0]);
+    const ko = await request(app).get('/api/criteres').set('Origin', 'https://site-inconnu.example');
+    assert.equal(ko.headers['access-control-allow-origin'], undefined);
+  });
+});
+
+describe('Contenu public', () => {
+  it('le catalogue reproduit les données de référence data/v4', async () => {
+    invaliderCatalogue();
+    const c = await catalogue();
+    const sansSource = (ues: Record<string, unknown>[]) => ues.map(({ source: _s, ...u }) => u);
+    const paires: [string, unknown, unknown][] = [
+      ['criteres', c.criteres, ref('criteres')],
+      ['ambitions', c.ambitions, ref('ambitions')],
+      ['glossaire', parId(c.glossaire), parId(ref('glossaire'))],
+      ['secteurs', parId(c.secteurs), parId(ref('secteurs'))],
+      ['ues', parId(sansSource(c.ues), 'code'), parId(sansSource(ref('ues')), 'code')],
+      ['ees', parId(c.ees), parId(ref('ees'))],
+      ['options', parId(c.options), parId(ref('options'))],
+      ['metiers', parId(c.metiers), parId(ref('metiers'))],
+      ['sousDomaines', parId(c.sousDomaines), parId(ref('sousDomaines'))],
+      ['domaines', parId(c.domaines), parId(ref('domaines'))],
+      ['combinaisons', parId(c.combinaisons), parId(ref('combinaisons'))],
+      ['parcours', parId(c.parcours), parId(ref('parcours'))],
+      ['ecoles', parId(c.ecoles.map(({ rangMin: _a, rangMax: _b, deadline: _c, ...e }) => e)), parId(ref('ecoles'))],
+      ['quiz', c.quiz, ref('quizAtlas')],
+    ];
+    for (const [nom, api, reference] of paires) {
+      assert.deepEqual(differences(api, reference), [], `${nom} diffère des données de référence`);
+    }
+  });
+
+  it('GET /api/domaines : 11 domaines, Management est une passerelle', async () => {
+    const res = await request(app).get('/api/domaines');
+    assert.equal(res.status, 200);
+    assert.equal(res.body.length, 11);
+    assert.equal(res.body.find((d: { id: string }) => d.id === 'mi').type, 'passerelle');
+    assert.equal(res.headers['cache-control'], 'public, max-age=60');
+  });
+
+  it('GET /api/metiers : filtres et tri, sans les champs de méthode', async () => {
+    const res = await request(app).get('/api/metiers').query({ domaine: 'cy', tri: 'avenir' });
+    assert.equal(res.status, 200);
+    assert.ok(res.body.length > 0);
+    assert.ok(res.body.every((m: { domaines: string[] }) => m.domaines.includes('cy')));
+    assert.equal(res.body[0].niveaux.avenir, 'fort');
+    assert.equal(res.body[0].justification, undefined);
+    const fiche = await request(app).get(`/api/metiers/${res.body[0].id}`);
+    assert.ok(fiche.body.justification);
+  });
+
+  it('filtre invalide : 400 avec un message en français', async () => {
+    const res = await request(app).get('/api/metiers').query({ acces: 'chef' });
+    assert.equal(res.status, 400);
+    assert.equal(res.body.erreur, 'VALIDATION');
+    assert.match(res.body.message, /attendu|Option/i);
+  });
+
+  it('élément inexistant : 404', async () => {
+    const res = await request(app).get('/api/domaines/zz');
+    assert.equal(res.status, 404);
+    assert.equal(res.body.erreur, 'INTROUVABLE');
+  });
+
+  it('écoles : rang et date limite, null quand inconnus', async () => {
+    const res = await request(app).get('/api/ecoles');
+    const tp = res.body.find((e: { id: string }) => e.id === 'telecom-paris');
+    assert.deepEqual([tp.rangMin, tp.rangMax, tp.deadline], [1, 15, 'Février 2027']);
+    const autre = res.body.find((e: { id: string }) => e.id === 'eurecom');
+    assert.deepEqual([autre.rangMin, autre.rangMax, autre.deadline], [null, null, null]);
+  });
+
+  it('quiz : 16 affirmations, 11 ambitions, échelle 0-1-3-4-5', async () => {
+    const res = await request(app).get('/api/quiz');
+    assert.equal(res.body.affirmations.length, 16);
+    assert.equal(res.body.ambitions.items.length, 11);
+    assert.deepEqual(res.body.echelle.map((e: { valeur: number }) => e.valeur), [0, 1, 3, 4, 5]);
+  });
+});
+
+describe('Authentification', () => {
+  it('inscription, doublon refusé, connexion, /moi', async () => {
+    const token = await inscrire('nouveau@supcom.tn');
+    const doublon = await request(app)
+      .post('/api/auth/inscription')
+      .send({ prenom: 'A', nom: 'B', email: 'NOUVEAU@supcom.tn', motDePasse: 'motdepasse123' });
+    assert.equal(doublon.status, 409);
+    const moi = await request(app).get('/api/auth/moi').set('Authorization', `Bearer ${token}`);
+    assert.equal(moi.status, 200);
+    assert.deepEqual(
+      { prenom: moi.body.prenom, email: moi.body.email, role: moi.body.role },
+      { prenom: 'Test', email: 'nouveau@supcom.tn', role: 'student' },
+    );
+    assert.equal(moi.body.password_hash, undefined);
+  });
+
+  it('mauvais mot de passe et compte inconnu : même réponse 401', async () => {
+    const a = await request(app).post('/api/auth/connexion').send({ email: 'nouveau@supcom.tn', motDePasse: 'faux-faux' });
+    const b = await request(app).post('/api/auth/connexion').send({ email: 'personne@supcom.tn', motDePasse: 'faux-faux' });
+    assert.equal(a.status, 401);
+    assert.deepEqual(a.body, b.body);
+  });
+
+  it('inscription invalide : 400 champ par champ', async () => {
+    const res = await request(app).post('/api/auth/inscription').send({ prenom: '', email: 'pas-un-email', motDePasse: '123' });
+    assert.equal(res.status, 400);
+    assert.ok(res.body.details.length >= 3);
+  });
+
+  it('jeton absent ou faux : 401', async () => {
+    assert.equal((await request(app).get('/api/auth/moi')).status, 401);
+    assert.equal((await request(app).get('/api/moi/favoris').set('Authorization', 'Bearer faux')).status, 401);
+  });
+
+  it('changement de mot de passe puis suppression du compte', async () => {
+    const token = await inscrire('temporaire@supcom.tn');
+    const patch = await request(app)
+      .patch('/api/auth/moi/mot-de-passe')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ motDePasse: 'nouveaumdp456' });
+    assert.equal(patch.status, 204);
+    await connecter('temporaire@supcom.tn', 'nouveaumdp456');
+    assert.equal((await request(app).delete('/api/auth/moi').set('Authorization', `Bearer ${token}`)).status, 204);
+    assert.equal((await request(app).get('/api/auth/moi').set('Authorization', `Bearer ${token}`)).status, 401);
+  });
+});
+
+describe('Données de l’utilisateur (/api/moi)', () => {
+  it('favoris : ajout sans doublon, liste, retrait', async () => {
+    const token = await inscrire('favoris@supcom.tn');
+    const auth = { Authorization: `Bearer ${token}` };
+    assert.equal((await request(app).post('/api/moi/favoris').set(auth).send({ domaineId: 'cy' })).status, 201);
+    assert.equal((await request(app).post('/api/moi/favoris').set(auth).send({ domaineId: 'cy' })).status, 201);
+    assert.equal((await request(app).post('/api/moi/favoris').set(auth).send({ domaineId: 'zz' })).status, 404);
+    const liste = await request(app).get('/api/moi/favoris').set(auth);
+    assert.deepEqual(liste.body.map((f: { domaineId: string }) => f.domaineId), ['cy']);
+    assert.equal((await request(app).delete('/api/moi/favoris/cy').set(auth)).status, 204);
+    assert.equal((await request(app).get('/api/moi/favoris').set(auth)).body.length, 0);
+  });
+
+  it('résultats : validation, enregistrement, isolés par utilisateur', async () => {
+    const a = { Authorization: `Bearer ${await inscrire('resultat-a@supcom.tn')}` };
+    const b = { Authorization: `Bearer ${await inscrire('resultat-b@supcom.tn')}` };
+    const invalide = await request(app).post('/api/moi/resultats').set(a).send({ notes: [1, 2, 3] });
+    assert.equal(invalide.status, 400);
+
+    const cree = await request(app)
+      .post('/api/moi/resultats')
+      .set(a)
+      .send({ notes: [1.5, 5, 3, 2, 5, 4, 3, 5], ambitions: null, resultat: 'ia', classement: [{ domaineId: 'ia', match: 91 }] });
+    assert.equal(cree.status, 201);
+    assert.deepEqual(cree.body.notes, [1.5, 5, 3, 2, 5, 4, 3, 5]);
+    assert.equal(cree.body.ambitions, null);
+
+    assert.equal((await request(app).get('/api/moi/resultats').set(b)).body.length, 0);
+    assert.equal((await request(app).delete(`/api/moi/resultats/${cree.body.id}`).set(b)).status, 404);
+    assert.equal((await request(app).delete(`/api/moi/resultats/${cree.body.id}`).set(a)).status, 204);
+  });
+});
+
+describe('Administration', () => {
+  it('étudiant : 403 ; sans jeton : 401', async () => {
+    const token = await inscrire('pas-admin@supcom.tn');
+    assert.equal((await request(app).get('/api/admin/messages').set('Authorization', `Bearer ${token}`)).status, 403);
+    assert.equal((await request(app).get('/api/admin/messages')).status, 401);
+  });
+
+  it('écoles : création, rang modifié visible en public, validation, suppression', async () => {
+    const auth = { Authorization: `Bearer ${await connecter(env.ADMIN_EMAIL!, env.ADMIN_PASSWORD!)}` };
+    const ecole = { id: 'ecole-test', nom: 'École test', pays: 'France', ville: 'Lyon', siteWeb: 'https://exemple.fr', rangMin: null, rangMax: null, deadline: null };
+    assert.equal((await request(app).post('/api/admin/ecoles').set(auth).send(ecole)).status, 201);
+    assert.equal((await request(app).post('/api/admin/ecoles').set(auth).send(ecole)).status, 409);
+
+    const maj = await request(app).put('/api/admin/ecoles/ecole-test').set(auth).send({ ...ecole, rangMin: 3, rangMax: 20, deadline: 'Mai 2027' });
+    assert.equal(maj.status, 200);
+    const publique = await request(app).get('/api/ecoles/ecole-test');
+    assert.deepEqual([publique.body.rangMin, publique.body.rangMax, publique.body.deadline], [3, 20, 'Mai 2027']);
+
+    const incoherent = await request(app).put('/api/admin/ecoles/ecole-test').set(auth).send({ ...ecole, rangMin: 30, rangMax: 5 });
+    assert.equal(incoherent.status, 400);
+
+    assert.equal((await request(app).delete('/api/admin/ecoles/ecole-test').set(auth)).status, 204);
+    assert.equal((await request(app).get('/api/ecoles/ecole-test')).status, 404);
+  });
+
+  it('métiers : modification des niveaux reprise dans les niveaux du domaine', async () => {
+    const auth = { Authorization: `Bearer ${await connecter(env.ADMIN_EMAIL!, env.ADMIN_PASSWORD!)}` };
+    const avant = (await request(app).get('/api/metiers/ia-data-analyst')).body;
+    const { id: _id, domainePrincipal: _d, entrees: _e, justification: _j, uesCles: _u, optionsConseillees: _o, ...corps } = avant;
+    const res = await request(app)
+      .put('/api/admin/metiers/ia-data-analyst')
+      .set(auth)
+      .send({ ...corps, niveaux: { ...corps.niveaux, avenir: 'faible' } });
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    assert.equal((await request(app).get('/api/metiers/ia-data-analyst')).body.niveaux.avenir, 'faible');
+  });
+
+  it('domaine encore utilisé : 409 avec un message clair', async () => {
+    const auth = { Authorization: `Bearer ${await connecter(env.ADMIN_EMAIL!, env.ADMIN_PASSWORD!)}` };
+    const res = await request(app).delete('/api/admin/domaines/ia').set(auth);
+    assert.equal(res.status, 409);
+    assert.match(res.body.message, /métiers/);
+  });
+
+  it('messages : envoi public validé, lecture et suppression par l’admin', async () => {
+    assert.equal((await request(app).post('/api/messages').send({ nom: 'A', email: 'a@b.co', message: 'court' })).status, 400);
+    assert.equal(
+      (await request(app).post('/api/messages').send({ nom: 'Amel', email: 'amel@exemple.tn', message: 'Bonjour, une question sur le double diplôme.' })).status,
+      201,
+    );
+    const auth = { Authorization: `Bearer ${await connecter(env.ADMIN_EMAIL!, env.ADMIN_PASSWORD!)}` };
+    const liste = await request(app).get('/api/admin/messages').set(auth);
+    assert.equal(liste.body.length, 1);
+    assert.equal((await request(app).patch(`/api/admin/messages/${liste.body[0].id}`).set(auth).send({ lu: true })).body.lu, true);
+    assert.equal((await request(app).delete(`/api/admin/messages/${liste.body[0].id}`).set(auth)).status, 204);
+  });
+});
+
+describe('Seed rejouable', () => {
+  it('recharger le contenu garde comptes, favoris, résultats et rangs saisis', async () => {
+    const auth = { Authorization: `Bearer ${await inscrire('seed@supcom.tn')}` };
+    await request(app).post('/api/moi/favoris').set(auth).send({ domaineId: 'rt' });
+    await request(app).post('/api/moi/resultats').set(auth).send({ notes: [3, 3, 3, 3, 3, 3, 3, 4] });
+    await pool.query("UPDATE ecole SET rang_min = 7 WHERE id = 'eurecom'");
+
+    const client = await pool.connect();
+    try {
+      await seedContenu(client, () => undefined);
+    } finally {
+      client.release();
+    }
+    invaliderCatalogue();
+
+    assert.deepEqual((await request(app).get('/api/moi/favoris').set(auth)).body.map((f: { domaineId: string }) => f.domaineId), ['rt']);
+    assert.equal((await request(app).get('/api/moi/resultats').set(auth)).body.length, 1);
+    assert.equal((await request(app).get('/api/ecoles/eurecom')).body.rangMin, 7);
+    // Le contenu modifié dans l'admin revient à la référence.
+    assert.equal((await request(app).get('/api/metiers/ia-data-analyst')).body.niveaux.avenir, 'moyen');
+  });
+});

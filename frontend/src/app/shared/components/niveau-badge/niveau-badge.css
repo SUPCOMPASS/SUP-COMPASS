@@ -1,0 +1,47 @@
+.nb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.nb-point {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.nb-label {
+  color: var(--mute);
+  font-weight: 500;
+}
+.nb-vert {
+  background: var(--niv-vert-fond);
+  border-color: var(--niv-vert-bord);
+}
+.nb-vert .nb-point {
+  background: var(--niv-vert);
+}
+.nb-orange {
+  background: var(--niv-orange-fond);
+  border-color: var(--niv-orange-bord);
+}
+.nb-orange .nb-point {
+  background: var(--niv-orange);
+}
+.nb-rouge {
+  background: var(--niv-rouge-fond);
+  border-color: var(--niv-rouge-bord);
+}
+.nb-rouge .nb-point {
+  background: var(--niv-rouge);
+}
+.nb-gris .nb-point {
+  background: var(--niv-gris);
+}

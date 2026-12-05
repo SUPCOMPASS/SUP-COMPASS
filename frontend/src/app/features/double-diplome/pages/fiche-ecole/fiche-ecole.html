@@ -3,56 +3,40 @@
     <section class="page">
       <app-page-header
         [heading]="e.nom"
-        [subtitle]="e.programme"
+        [subtitle]="(e.ville ? e.ville + ', ' : '') + e.pays"
         [crumbs]="[{ label: 'Double diplôme', link: '/double-diplome' }, { label: e.nom }]"
       >
-        <a class="btn" [href]="e.siteWeb" target="_blank" rel="noopener noreferrer">
-          Site officiel<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span> ↗
-        </a>
+        @if (e.siteWeb) {
+          <a class="btn" [href]="e.siteWeb" target="_blank" rel="noopener noreferrer">
+            Site officiel<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span> ↗
+          </a>
+        }
       </app-page-header>
 
       <div class="tags-row">
         <span class="tag">{{ e.pays }}</span>
-        <span class="tag">{{ e.langue }}</span>
-        <span class="tag tag-orange">Rang {{ e.rangMin }}–{{ e.rangMax }}</span>
+        @for (t of e.types; track t) {
+          <span class="tag">{{ t === 'DD' ? 'Double diplôme' : 'Mobilité' }}</span>
+        }
+        <span class="tag tag-orange">Rang {{ e.rangMin ?? '—' }}–{{ e.rangMax ?? '—' }}</span>
+        <span class="tag">Date limite : {{ e.deadline ?? '—' }}</span>
       </div>
 
-      <div class="two-cols">
-        <div class="card">
-          <h2 class="card-title">Programme et durée</h2>
-          <dl>
-            <dt>Programme</dt>
-            <dd>{{ e.programme }}</dd>
-            <dt>Durée</dt>
-            <dd>{{ e.duree }}</dd>
-            <dt>Date limite de candidature</dt>
-            <dd>{{ e.deadline }}</dd>
-          </dl>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">Conditions d’admission</h2>
-          <ul class="plain-list">
-            @for (item of e.conditions; track item) {
-              <li>{{ item }}</li>
-            }
-          </ul>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">Domaines liés</h2>
-          @if (domaines().length) {
-            <ul class="plain-list">
-              @for (d of domaines(); track d.id) {
-                <li>
-                  <a [routerLink]="['/domaines/domaine', d.id]">{{ d.nom }}</a>
-                </li>
-              }
-            </ul>
-          } @else {
-            <p class="hint">Aucun domaine lié pour le moment.</p>
+      @if (domaines().length) {
+        <p class="domaines">
+          <app-info-bulle terme="domaine">Domaines</app-info-bulle> préparés :
+          @for (d of domaines(); track d.id; let last = $last) {
+            <a [routerLink]="['/domaines/domaine', d.id]">{{ d.nom }}</a>{{ last ? '' : ' · ' }}
           }
-        </div>
+        </p>
+      }
+
+      <div class="programmes">
+        @for (p of programmes(); track p.id) {
+          <app-programme-bloc [programme]="p" [deadline]="e.deadline" />
+        } @empty {
+          <p class="hint">Aucun programme renseigné pour cette école.</p>
+        }
       </div>
 
       <p class="maj hint">

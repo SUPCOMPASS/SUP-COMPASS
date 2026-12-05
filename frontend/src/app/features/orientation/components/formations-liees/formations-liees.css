@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+ul.tags-row {
+  list-style: none;
+  margin: 0;
+}
+.liste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.liste li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ecole {
+  font-weight: 600;
+}
+.filieres {
+  font-size: 13px;
+}
+.sous-titre {
+  font-size: 15px;
+  margin: 14px 0 4px;
+}

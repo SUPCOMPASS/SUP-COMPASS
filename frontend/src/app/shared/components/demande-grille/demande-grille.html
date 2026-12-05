@@ -1,0 +1,43 @@
+<table class="grille">
+  <caption class="sr-only">
+    Demande par région, aujourd’hui et en 2030
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col"><app-info-bulle terme="demande">Demande</app-info-bulle></th>
+      @for (r of regions(); track r.id) {
+        <th scope="col">
+          <app-info-bulle [terme]="'region-' + r.id">{{ r.nom }}</app-info-bulle>
+        </th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Aujourd’hui</th>
+      @for (r of regions(); track r.id) {
+        <td>
+          <app-niveau-badge
+            indicateur="demande"
+            [libelle]="r.nom"
+            [niveau]="demande().actuelle[r.id]"
+            [seul]="true"
+          />
+        </td>
+      }
+    </tr>
+    <tr>
+      <th scope="row"><app-info-bulle terme="demande2030">En 2030</app-info-bulle></th>
+      @for (r of regions(); track r.id) {
+        <td>
+          <app-niveau-badge
+            indicateur="demande2030"
+            [libelle]="r.nom"
+            [niveau]="demande()['2030'][r.id]"
+            [seul]="true"
+          />
+        </td>
+      }
+    </tr>
+  </tbody>
+</table>

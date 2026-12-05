@@ -1,0 +1,50 @@
+[
+ {
+  "id": "materiel",
+  "label": "Matériel",
+  "type": "interet",
+  "ordre": 0
+ },
+ {
+  "id": "maths",
+  "label": "Maths",
+  "type": "interet",
+  "ordre": 1
+ },
+ {
+  "id": "equipe",
+  "label": "Équipe",
+  "type": "interet",
+  "ordre": 2
+ },
+ {
+  "id": "concret",
+  "label": "Concret",
+  "type": "interet",
+  "ordre": 3
+ },
+ {
+  "id": "code",
+  "label": "Code",
+  "type": "disposition",
+  "ordre": 4
+ },
+ {
+  "id": "creativite",
+  "label": "Créativité",
+  "type": "disposition",
+  "ordre": 5
+ },
+ {
+  "id": "rigueur",
+  "label": "Rigueur",
+  "type": "disposition",
+  "ordre": 6
+ },
+ {
+  "id": "recherche",
+  "label": "Recherche",
+  "type": "disposition",
+  "ordre": 7
+ }
+]

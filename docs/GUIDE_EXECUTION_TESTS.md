@@ -1,9 +1,10 @@
-# SUP'COMPASS — Guide d'exécution et de test (Objectif 4)
+# SUP'COMPASS — Guide d'exécution et de test
 
 Projet Web SUP'COM 2025/2026 — Yassine Affes & Mahmoud Hriz
 
-Ce guide explique comment lancer le site en local et comment vérifier chaque fonctionnalité de l'Objectif 4.
-Durée : environ 10 minutes pour l'installation et 15 minutes pour les tests.
+Ce guide explique comment lancer le site en local (site Angular, API Express et base PostgreSQL)
+et comment vérifier chaque fonctionnalité.
+Comptez environ 15 minutes pour l'installation (Docker compris) et 15 minutes pour les tests.
 
 ---
 
@@ -13,10 +14,18 @@ Durée : environ 10 minutes pour l'installation et 15 minutes pour les tests.
 |---|---|---|
 | Node.js | 22 ou plus | `node -v` |
 | npm | 10 ou plus | `npm -v` |
+| Docker Desktop | récent, **lancé** | `docker version` (les parties *Client* et *Server* doivent s'afficher) |
 | Git | toute version récente | `git --version` |
 | Navigateur | Chrome, Firefox ou Edge récent | — |
 
-Aucune base de données n'est nécessaire : le front utilise un **mock API** (json-server) qui simule le backend.
+**Installer Docker Desktop sous Windows :**
+
+1. Dans un terminal administrateur, lancer `wsl --install`, puis redémarrer l'ordinateur.
+2. Installer Docker Desktop depuis <https://www.docker.com/products/docker-desktop/>.
+3. Lancer Docker Desktop une fois et attendre que l'icône de la baleine indique « Engine running ».
+
+La base de données tourne dans Docker sur le port **5433** : un PostgreSQL déjà installé sur l'ordinateur
+(port 5432) n'est jamais utilisé ni modifié.
 
 ---
 
@@ -25,72 +34,70 @@ Aucune base de données n'est nécessaire : le front utilise un **mock API** (js
 ```bash
 git clone https://github.com/SUPCOMPASS/SUP-COMPASS.git
 cd SUP-COMPASS
-
-cd mock-api
-npm install
-
-cd ../frontend
-npm install
+npm install                              # installe aussi backend/ et frontend/
+cp backend/.env.example backend/.env     # sous PowerShell : Copy-Item backend/.env.example backend/.env
 ```
+
+Ouvrir ensuite `backend/.env` et remplir :
+
+- `JWT_SECRET` : une longue chaîne aléatoire. Pour en générer une :
+  `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` ;
+- `ADMIN_PASSWORD` : le mot de passe du compte administrateur (12 caractères minimum).
 
 ---
 
 ## 3. Lancement
 
-Il faut **deux terminaux**, ouverts à la racine du projet.
-
-**Terminal 1 : mock API** (à lancer en premier)
+Avec Docker Desktop lancé, depuis la racine du projet :
 
 ```bash
-cd mock-api
-npm start
+npm run dev
 ```
 
-Résultat attendu : `Mock API SUP'COMPASS : http://localhost:3001 (latence simulée : 400 ms)`.
+Cette commande unique :
 
-**Terminal 2 : site Angular**
+1. démarre la base PostgreSQL (conteneur Docker) ;
+2. applique les migrations et charge le contenu la première fois ;
+3. crée le compte administrateur (et un compte étudiant de démonstration) ;
+4. lance l'API sur <http://localhost:3000/api> et le site sur **<http://localhost:4200>**.
 
-```bash
-cd frontend
-npm start
-```
+Résultat attendu dans le terminal : `[api] PostgreSQL connecté.`, puis `[web] ➜ Local: http://localhost:4200/`.
+`Ctrl+C` arrête l'API et le site. La base reste allumée ; `npm run db:down` l'arrête.
 
-Ensuite, ouvrir **http://localhost:4200** dans le navigateur.
-
-### Comptes de démonstration
+### Comptes
 
 | Rôle | E-mail | Mot de passe |
 |---|---|---|
-| Étudiant | `etudiant@supcom.tn` | `etudiant1234` |
-| Administrateur | `admin@supcom.tn` | `admin1234` |
+| Étudiant (démonstration) | `etudiant@supcom.tn` | `etudiant1234` |
+| Administrateur | valeur de `ADMIN_EMAIL` (`admin@supcom.tn` par défaut) | valeur de `ADMIN_PASSWORD` dans `backend/.env` |
 
-### Commandes utiles
+### Commandes utiles (à la racine)
 
-| Commande | Dossier | Effet |
-|---|---|---|
-| `npm run reset` | `mock-api/` | Remet les données de départ (après des essais d'ajout ou de suppression) |
-| `MOCK_DELAY=0 npm start` | `mock-api/` | Lance l'API sans latence simulée (sous PowerShell : `$env:MOCK_DELAY=0; npm start`) |
-| `npm test` | `frontend/` | Tests unitaires (16 tests, Vitest) |
-| `npm run lint` | `frontend/` | Vérification ESLint (TypeScript, Angular, accessibilité) |
-| `npm run format:check` | `frontend/` | Vérification du formatage Prettier |
-| `npm run build` | `frontend/` | Build de production (SSR et pages pré-rendues) |
+| Commande | Effet |
+|---|---|
+| `npm run db:seed` | Recharge le contenu de référence. Les comptes, favoris, résultats, messages et rangs des écoles sont gardés. |
+| `npm run db:reset` | Efface toute la base de développement et la reconstruit (refusé en production). |
+| `npm test` | Tests de l'API (25 tests, sur une base de test séparée), puis tests unitaires du site (18 fichiers, 53 tests). |
+| `npm run build` | Compile l'API et construit le site de production. |
+| `npm --prefix frontend run lint` | Vérification ESLint (TypeScript, Angular, accessibilité). |
 
 ---
 
 ## 4. Scénario de test manuel
 
-Cocher chaque ligne au fur et à mesure. Le résultat attendu est indiqué entre parenthèses.
+Cochez chaque ligne au fur et à mesure. Le résultat attendu est indiqué entre parenthèses.
 
 ### A. Visiteur (sans compte)
 
-- [ ] **Accueil** `/` : un squelette de chargement apparaît brièvement, puis les 3 domaines mis en avant s'affichent.
-- [ ] **Carte des domaines** (menu *Domaines*) : cliquer sur « IA & Data » (les combinaisons et métiers liés s'allument en orange, et un panneau d'aperçu s'affiche).
-- [ ] **Fiche domaine** (bouton *Voir la fiche*) : les 4 onglets Présentation, Roadmap, Débouchés et Double diplôme fonctionnent, au clic comme avec les flèches du clavier.
-- [ ] **Fiche combinaison** : depuis l'onglet *Débouchés*, ouvrir « IA + Cyber ».
-- [ ] **Quiz** (menu *Quiz*) : répondre aux 16 questions (le podium des 3 domaines s'affiche).
-- [ ] **Atlas** (menu *Atlas*) : il est pré-rempli par le quiz. Bouger un curseur (le classement et le radar changent en direct).
-- [ ] **Double diplôme** : filtrer par pays « Canada » (1 école), puis saisir le rang 45 (le résultat change). Ouvrir une fiche école.
-- [ ] **Contact** (pied de page) : envoyer un message vide (messages d'erreur sous chaque champ), puis un message valide (« Merci ! Ton message a bien été envoyé. »).
+- [ ] **Accueil** `/` : un squelette de chargement apparaît brièvement, puis les domaines mis en avant s'affichent.
+- [ ] **Carte des domaines** (menu *Domaines*) : 11 blocs reliés par une flèche par combinaison ; Management au centre, relié en pointillés. Un 1er clic sur « IA & Data » le met en avant (aperçu), un 2e clic ouvre sa fiche.
+- [ ] **Fiche domaine** : sans défiler, on voit le nom, la phrase, les 3 badges (avenir, risque IA, exposition IA), la demande par région (aujourd'hui / 2030) et les métiers triés par avenir. Le reste est replié (sous-domaines, UE à prioriser par leur nom, options, doubles diplômes, parcours). Survoler un badge affiche le sens du niveau.
+- [ ] **Fiche combinaison** : ouvrir « IA + Cyber » (même structure, liens vers les deux domaines).
+- [ ] **Métiers** (menu *Métiers*) : les métiers sont groupés par domaine puis sous-domaine. Filtrer par domaine, accès, secteur ; trier par risque IA ou demande. Cliquer sur un métier ouvre sa fiche (badges, demande, missions, UE clés).
+- [ ] **Quiz** (menu *Quiz*) : répondre aux 16 affirmations, puis l'écran des ambitions (qu'on peut passer). Le résultat donne un domaine ou une combinaison, avec un lien vers sa fiche, sans pourcentage. Management n'est jamais proposé seul.
+- [ ] **Atlas** (menu *Atlas*) : il est pré-rempli par le quiz (notes à une décimale). Bouger un curseur (le classement change en direct) ; ouvrir *Ambitions* et les activer.
+- [ ] **Double diplôme** : filtrer par type, par domaine puis par rang. Une école sans rang affiche « — » et n'est pas masquée. Ouvrir une fiche école : chaque programme montre ses filières et les domaines qu'elles préparent ; les informations manquantes sont signalées « à compléter ».
+- [ ] **Contact** (pied de page) : envoyer un message vide (messages d'erreur sous chaque champ), puis un message valide (message de confirmation).
 - [ ] **Page 404** : ouvrir `/page-inexistante` (message et lien de retour).
 - [ ] **Page protégée** : ouvrir `/profil` (redirection vers la page de connexion).
 
@@ -98,64 +105,79 @@ Cocher chaque ligne au fur et à mesure. Le résultat attendu est indiqué entre
 
 - [ ] **Mauvais mot de passe** (« E-mail ou mot de passe incorrect. »).
 - [ ] **Connexion** avec le bon mot de passe (redirection vers *Mon profil*).
-- [ ] **Favori** : ouvrir une fiche domaine et cliquer sur *Ajouter aux favoris* (le bouton devient « ★ Dans mes favoris »).
+- [ ] **Favori** : ouvrir une fiche domaine et cliquer sur *Ajouter aux favoris* (le bouton change d'état).
 - [ ] **Sauvegarde** : dans l'Atlas, cliquer sur *Sauvegarder mon profil* (message de confirmation).
 - [ ] **Mon profil** : les onglets *Résultats sauvegardés* et *Domaines favoris* contiennent ce qui vient d'être ajouté.
-- [ ] **Persistance** : recharger la page (F5). Les données sont toujours là, car elles sont stockées par l'API.
-- [ ] **Paramètres** : changer le mot de passe (8 caractères minimum, avec confirmation).
-- [ ] **Inscription** : se déconnecter, créer un nouveau compte via *Créer un compte*, puis le supprimer dans *Paramètres*.
+- [ ] **Persistance** : recharger la page (F5), puis relancer `npm run dev`. Les données sont toujours là, car elles sont dans PostgreSQL.
+- [ ] **Paramètres** : changer le mot de passe (8 caractères minimum).
+- [ ] **Inscription** : se déconnecter, créer un compte via *Créer un compte* (prénom, nom, e-mail, mot de passe), puis le supprimer dans *Paramètres*.
 
-### C. Administrateur (`admin@supcom.tn`)
+### C. Administrateur
 
 - [ ] Le lien **Admin** apparaît dans la barre de navigation.
-- [ ] **Ajouter** un domaine, par exemple « Photonique » (il apparaît dans le tableau, puis sur la carte des domaines).
-- [ ] **Modifier** une école, par exemple la date limite (la fiche école est mise à jour).
-- [ ] **Supprimer** le domaine ajouté (avec une étape de confirmation).
+- [ ] **Écoles** : modifier le rang minimum, le rang maximum et la date limite d'une école (la fiche école et le filtre par rang en tiennent compte).
+- [ ] **Métiers** : passer l'avenir d'un métier de « fort » à « moyen » (le badge change sur la fiche du domaine).
+- [ ] **Domaines** : ajouter un domaine, puis le supprimer (avec une étape de confirmation). Supprimer « IA & Data » est refusé avec une explication, car il a des métiers.
+- [ ] **Messages** : le message envoyé en A apparaît. Le marquer comme lu, puis le supprimer.
+- [ ] Données invalides (par exemple un rang minimum plus grand que le rang maximum) : le formulaire affiche le message d'erreur de l'API.
 - [ ] Un étudiant qui ouvre `/admin` est redirigé vers son profil.
 
 ### D. Robustesse et UX
 
-- [ ] **API arrêtée** : fermer le terminal 1 et recharger une page (message « Impossible de charger les données » avec un bouton *Réessayer*). Relancer l'API, puis cliquer sur *Réessayer* (le contenu revient).
-- [ ] **Responsive** : ouvrir les outils de développement (F12) puis le mode appareil, et tester 390 px (téléphone), 768 px (tablette) et 1280 px. Le menu burger fonctionne et il n'y a aucun défilement horizontal.
+- [ ] **API arrêtée** : `Ctrl+C` dans le terminal, puis recharger une page déjà ouverte (« Impossible de charger les données » avec un bouton *Réessayer*). Relancer `npm run dev`, puis cliquer sur *Réessayer* (le contenu revient).
+- [ ] **Base arrêtée** : `npm run db:down`, puis ouvrir <http://localhost:3000/api/sante> (`503`, « La base de données est indisponible. »). Relancer avec `npm run db:up`.
+- [ ] **Responsive** : outils de développement (F12), mode appareil, tester 390 px, 768 px et 1280 px. Le menu burger fonctionne et il n'y a aucun défilement horizontal.
 - [ ] **Clavier** : naviguer avec Tab, Entrée et Échap. Le lien « Aller au contenu principal » apparaît au premier Tab, et Échap ferme le menu mobile.
 
 ---
 
 ## 5. Tester l'API directement (optionnel)
 
-Avec le navigateur ou `curl`, le mock API étant lancé :
+Avec le navigateur ou `curl`, pendant que `npm run dev` tourne :
 
 | Requête | Résultat attendu |
 |---|---|
-| `GET http://localhost:3001/domaines` | Liste des 6 domaines (JSON) |
-| `GET http://localhost:3001/ecoles?pays=France` | Écoles filtrées par pays |
-| `GET http://localhost:3001/favoris` (sans jeton) | `401 Connexion requise.` |
-| `GET http://localhost:3001/utilisateurs` | `404` (les comptes ne sont jamais exposés) |
+| `GET http://localhost:3000/api/sante` | `{"statut":"ok","base":"connectée"}` |
+| `GET http://localhost:3000/api/domaines` | Liste des 11 domaines (JSON) |
+| `GET http://localhost:3000/api/metiers?domaine=cy&tri=avenir` | Métiers de la cybersécurité, ceux qui ont le meilleur avenir en premier |
+| `GET http://localhost:3000/api/metiers?acces=chef` | `400` `{"erreur":"VALIDATION","message":"…"}` |
+| `GET http://localhost:3000/api/moi/favoris` (sans jeton) | `401` |
+| `GET http://localhost:3000/api/admin/messages` (jeton étudiant) | `403` |
 
 Exemple de connexion :
 
 ```bash
-curl -X POST http://localhost:3001/auth/login -H "Content-Type: application/json" \
-     -d "{\"email\":\"etudiant@supcom.tn\",\"password\":\"etudiant1234\"}"
+curl -X POST http://localhost:3000/api/auth/connexion -H "Content-Type: application/json" \
+     -d "{\"email\":\"etudiant@supcom.tn\",\"motDePasse\":\"etudiant1234\"}"
 ```
 
 La réponse contient `{ token, user }`. Le jeton s'envoie ensuite dans l'en-tête `Authorization: Bearer <token>`.
-La liste complète des routes se trouve dans le `README.md` (section *Mock API endpoints*).
+La liste complète des routes se trouve dans le `README.md` (section *API endpoints*).
 
 ---
 
 ## 6. Tests automatiques et qualité
 
-Depuis `frontend/` :
+Depuis la racine :
 
 ```bash
-npm test               # 11 fichiers, 16 tests : services (API, auth), algorithme de classement, pages
-npm run lint           # attendu : « All files pass linting. »
-npm run format:check   # attendu : « All matched files use Prettier code style! »
-npm run build          # attendu : build réussi, 11 pages pré-rendues
+npm test                                   # API : 25 tests ; site : 18 fichiers, 53 tests
+npm --prefix frontend run lint             # attendu : « All files pass linting. »
+npm --prefix frontend run format:check     # attendu : « All matched files use Prettier code style! »
+npm run build                              # attendu : build réussi, 12 pages pré-rendues
 ```
 
-### Scores Lighthouse mesurés (build de production)
+Les tests de l'API utilisent la base `supcompass_test`, remise à zéro à chaque lancement. Ils vérifient notamment :
+
+- que les données servies par l'API sont identiques aux fichiers de référence `data/v4/*.json` ;
+- l'inscription, la connexion et les refus 401/403 ;
+- la validation des données ;
+- les favoris, les résultats, les messages et l'administration ;
+- que le rechargement du contenu garde les données des utilisateurs.
+
+### Scores Lighthouse (build de production)
+
+Ces scores ont été mesurés sur la version précédente du site (données servies par un mock API). Il faut les mesurer de nouveau avec l'API réelle.
 
 | Page | Performance | Accessibilité | Bonnes pratiques | SEO |
 |---|---|---|---|---|
@@ -164,8 +186,8 @@ npm run build          # attendu : build réussi, 11 pages pré-rendues
 | Double diplôme `/double-diplome` | 88 | 100 | 100 | 100 |
 | Atlas `/atlas` | 88 | 100 | 100 | 100 |
 
-Pour refaire la mesure : Chrome, F12, onglet *Lighthouse*, mode *Navigation*, puis *Analyser*. Le mesurer en navigation
-privée évite que les extensions faussent le résultat.
+Pour refaire la mesure : Chrome, F12, onglet *Lighthouse*, mode *Navigation*, puis *Analyser*. La mesure en
+navigation privée évite que les extensions faussent le résultat.
 
 ---
 
@@ -173,8 +195,9 @@ privée évite que les extensions faussent le résultat.
 
 | Symptôme | Cause | Solution |
 |---|---|---|
-| « Le serveur ne répond pas » sur toutes les pages | Mock API non lancé | `cd mock-api && npm start` |
-| `EADDRINUSE: 3001` ou `4200` | Port déjà utilisé | Fermer l'ancien terminal, ou relancer l'ordinateur |
-| Données bizarres après des essais | Base de démo modifiée | `cd mock-api && npm run reset` |
-| Connecté mais « Session expirée » | Base réinitialisée pendant que la session était ouverte | Se reconnecter |
-| `ng` introuvable | Dépendances non installées | `cd frontend && npm install` |
+| `npm run dev` s'arrête sur `docker compose` | Docker Desktop n'est pas lancé | Lancer Docker Desktop, attendre « Engine running », puis relancer |
+| « Configuration invalide (backend/.env) » | `.env` absent ou incomplet | Copier `.env.example` vers `.env` et remplir `JWT_SECRET` et `ADMIN_PASSWORD` |
+| « Le serveur ne répond pas » sur toutes les pages | API arrêtée | Relancer `npm run dev` |
+| « Le port 3000 est déjà utilisé » | Une autre API tourne déjà | Fermer l'ancien terminal, ou changer `PORT` dans `backend/.env` |
+| Données étranges après des essais dans l'admin | Contenu modifié | `npm run db:seed` (recharge le contenu, garde les comptes) |
+| Connecté mais renvoyé vers la connexion | Jeton expiré (1 jour) ou base réinitialisée | Se reconnecter |

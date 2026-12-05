@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+.synthese {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.infos {
+  margin: 0;
+  font-size: 14px;
+}
+.liste-tags {
+  list-style: none;
+  margin: 0;
+}

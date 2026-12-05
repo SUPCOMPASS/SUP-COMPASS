@@ -4,11 +4,13 @@ import { RouterLink } from '@angular/router';
 import { DataService } from '../../../../core/services/data.service';
 import { AsyncState } from '../../../../shared/components/async-state/async-state';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
+import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
+import { ProgrammeBloc } from '../../components/programme-bloc/programme-bloc';
 
 @Component({
   selector: 'app-fiche-ecole',
-  imports: [RouterLink, PageHeader, EmptyState, AsyncState],
+  imports: [RouterLink, PageHeader, EmptyState, AsyncState, InfoBulle, ProgrammeBloc],
   templateUrl: './fiche-ecole.html',
   styleUrl: './fiche-ecole.css',
 })
@@ -19,12 +21,15 @@ export class FicheEcole {
   readonly id = input.required<string>();
 
   protected readonly ecole = computed(() => this.data.ecoles.get(this.id()));
-  /** Domaines liés à l'école (ceux qui existent encore). */
+  /** Doubles diplômes d'abord, puis mobilités. */
+  protected readonly programmes = computed(() =>
+    [...this.data.programmesDe(this.id())].sort(
+      (a, b) => Number(a.type !== 'DD') - Number(b.type !== 'DD'),
+    ),
+  );
+  /** Domaines préparés par l'école (ceux qui existent encore). */
   protected readonly domaines = computed(() =>
-    (this.ecole()?.domaines ?? []).flatMap((d) => {
-      const domaine = this.data.domaines.get(d);
-      return domaine ? [domaine] : [];
-    }),
+    this.data.domainesParIds(this.ecole()?.domaines ?? []),
   );
 
   constructor() {

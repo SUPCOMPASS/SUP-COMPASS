@@ -7,59 +7,70 @@
         [crumbs]="[{ label: 'Domaines', link: '/domaines' }, { label: c.nom }]"
       />
 
-      <p class="composition">
-        Combine :
-        @for (d of domaines(); track d.id; let last = $last) {
-          <a [routerLink]="['/domaines/domaine', d.id]">{{ d.nom }}</a>{{ last ? '' : ' + ' }}
-        }
-      </p>
-
-      <app-tabs [tabs]="tabs" [(active)]="activeTab" label="Sections de la fiche combinaison" />
-
-      <div
-        role="tabpanel"
-        [id]="'panel-' + activeTab()"
-        [attr.aria-labelledby]="'tab-' + activeTab()"
-        tabindex="0"
-      >
-        @switch (activeTab()) {
-          @case ('presentation') {
-            <div class="card">
-              <h2 class="card-title">Prérequis</h2>
-              <ul class="plain-list">
-                @for (item of c.prerequis; track item) {
-                  <li>{{ item }}</li>
-                }
-              </ul>
-            </div>
-          }
-
-          @case ('roadmap') {
-            <app-roadmap [steps]="parcours()" />
-          }
-
-          @case ('metiers') {
-            <div class="card">
-              <h2 class="card-title">Débouchés</h2>
-              <ul class="tags-row">
-                @for (item of c.debouches; track item) {
-                  <li class="tag tag-orange">{{ item }}</li>
-                }
-              </ul>
-              @if (metiers().length) {
-                <h3 class="sous-titre">Métiers de la carte</h3>
-                <ul class="plain-list">
-                  @for (m of metiers(); track m.id) {
-                    <li>
-                      <strong>{{ m.nom }}</strong> — {{ m.resume }}
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
-          }
-        }
+      <div class="card synthese">
+        <div>
+          <p class="passerelle">
+            <app-info-bulle terme="combinaison">Combinaison</app-info-bulle> de
+            @for (d of domaines(); track d.id; let last = $last) {
+              <a [routerLink]="['/domaines/domaine', d.id]">{{ d.nom }}</a>{{ last ? '' : ' et ' }}
+            }
+          </p>
+          <div class="badges-row">
+            <app-niveau-badge indicateur="avenir" [niveau]="c.niveaux.avenir" />
+            <app-niveau-badge indicateur="risque" [niveau]="c.niveaux.risque" />
+            <app-niveau-badge indicateur="exposition" [niveau]="c.niveaux.exposition" />
+          </div>
+        </div>
+        <app-demande-grille [demande]="c.niveaux.demande" />
       </div>
+
+      <h2 class="section-titre">
+        <app-info-bulle terme="metier">Métiers</app-info-bulle>
+        <span class="compte">{{ metiers().length }} · par avenir</span>
+      </h2>
+      @if (metiers().length) {
+        <div class="grid-metiers">
+          @for (m of metiers(); track m.id) {
+            <app-metier-card [metier]="m" [resume]="false" />
+          }
+        </div>
+      } @else {
+        <p class="hint">Aucun métier commun renseigné pour cette combinaison.</p>
+      }
+
+      @if (c.prerequis.length) {
+        <details class="repli">
+          <summary>Prérequis</summary>
+          <ul class="repli-corps plain-list">
+            @for (item of c.prerequis; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </details>
+      }
+
+      @if (c.ueCritiques.length) {
+        <details class="repli">
+          <summary>
+            <app-info-bulle terme="ue-prioriser">UE à prioriser</app-info-bulle>
+            <span class="compte">{{ c.ueCritiques.length }}</span>
+          </summary>
+          <ol class="repli-corps liste-lignes">
+            @for (code of c.ueCritiques; track code) {
+              <li><app-ue-nom [code]="code" /></li>
+            }
+          </ol>
+        </details>
+      }
+
+      <app-formations-liees [options]="c.optionsSupcom" [doublesDiplomes]="doublesDiplomes()" />
+
+      <details class="repli">
+        <summary><app-info-bulle terme="parcours">Parcours conseillé</app-info-bulle></summary>
+        <div class="repli-corps">
+          <app-roadmap [steps]="parcours()" />
+        </div>
+      </details>
     </section>
   } @else {
     <section class="page">

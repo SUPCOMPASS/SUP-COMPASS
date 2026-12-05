@@ -74,6 +74,11 @@ export class Profil {
     return this.data.domaines.get(id)?.nom ?? id;
   }
 
+  /** Nom du résultat enregistré (domaine ou combinaison). */
+  protected nomResultat(id: string): string {
+    return this.data.domaines.get(id)?.nom ?? this.data.combinaisons.get(id)?.nom ?? id;
+  }
+
   protected async changePassword(event: Event): Promise<void> {
     event.preventDefault();
     if (this.newPassword() !== this.confirmPassword()) {

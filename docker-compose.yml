@@ -1,0 +1,26 @@
+# Base PostgreSQL de développement (lancée par `npm run dev`).
+# Port 5433 sur la machine, pour ne jamais entrer en conflit avec un PostgreSQL installé localement (5432).
+# Les données sont gardées dans le volume `pgdata` entre deux lancements (`npm run db:down` ne les efface pas).
+name: supcompass
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: supcompass
+      POSTGRES_USER: supcompass
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-supcompass_dev}
+    ports:
+      - '5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Crée aussi la base des tests automatiques (supcompass_test) au premier lancement.
+      - ./database/docker:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U supcompass -d supcompass']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

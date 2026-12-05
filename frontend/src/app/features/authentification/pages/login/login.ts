@@ -3,7 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
 
 export type AuthMode = 'login' | 'register' | 'forgot';
-type FieldErrors = { nom?: string; email?: string; password?: string };
+type FieldErrors = { prenom?: string; nom?: string; email?: string; password?: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -22,7 +22,8 @@ export class Login {
   /** Page à rejoindre après connexion (?returnUrl=…). */
   readonly returnUrl = input<string>();
 
-  protected readonly fullName = signal('');
+  protected readonly prenom = signal('');
+  protected readonly nom = signal('');
   protected readonly email = signal('');
   protected readonly password = signal('');
   protected readonly errors = signal<FieldErrors>({});
@@ -42,13 +43,13 @@ export class Login {
           await this.router.navigateByUrl(this.destination());
           break;
         case 'register':
-          await this.auth.register(this.fullName(), this.email(), this.password());
+          await this.auth.register(this.prenom(), this.nom(), this.email(), this.password());
           await this.router.navigateByUrl(this.destination());
           break;
         case 'forgot':
           await this.auth.requestReset(this.email());
           this.status.set({
-            text: `Un lien de réinitialisation a été envoyé à ${this.email()}.`,
+            text: `Si un compte existe pour ${this.email()}, un lien de réinitialisation lui sera envoyé.`,
             error: false,
           });
           break;
@@ -66,8 +67,10 @@ export class Login {
   /** Validation côté client avec messages par champ. */
   private validate(): boolean {
     const errors: FieldErrors = {};
-    if (this.mode() === 'register' && !this.fullName().trim())
-      errors.nom = 'Indique ton nom complet.';
+    if (this.mode() === 'register') {
+      if (!this.prenom().trim()) errors.prenom = 'Indique ton prénom.';
+      if (!this.nom().trim()) errors.nom = 'Indique ton nom.';
+    }
     if (!EMAIL_RE.test(this.email())) errors.email = 'Saisis une adresse e-mail valide.';
     if (this.mode() !== 'forgot' && this.password().length < 8) {
       errors.password = 'Le mot de passe doit contenir au moins 8 caractères.';

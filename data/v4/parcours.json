@@ -1,0 +1,4059 @@
+[
+ {
+  "id": "ia-1a",
+  "cibleType": "domaine",
+  "cibleId": "ia",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Optimisation et Signal, Algorithmique et programmation, Bases de données et système",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "MDI02-01",
+   "INF01-01",
+   "INF02-01"
+  ]
+ },
+ {
+  "id": "ia-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "ia",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (MACS, IMA, MITRO, MODS, DSAI, SPAI); IMT Atlantique (Healthcare engineering, Computer science and networks); Télécom SudParis (Data Science); EURECOM (MI-DS, MRT-ICS); Université de Passau (Intelligent Technical Systems); Université de Trente (Intelligent optimization for data science, Deep learning, Big data); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-2a",
+  "cibleType": "domaine",
+  "cibleId": "ia",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données, Ingénierie des services ; Big Data et IA",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01",
+   "INF04-01"
+  ]
+ },
+ {
+  "id": "ia-3a",
+  "cibleType": "domaine",
+  "cibleId": "ia",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : AIM (Applications des Informations Multimodales) ou SIA (Smart Image Applications)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06"
+  ]
+ },
+ {
+  "id": "ia-apres",
+  "cibleType": "domaine",
+  "cibleId": "ia",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur machine learning, Ingénieur MLOps / LLMOps, Ingénieur IA générative / LLM, Ingénieur agents IA"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-1a",
+  "cibleType": "domaine",
+  "cibleId": "cy",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Algorithmique et programmation, Réseaux IP",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : Cyber Security Club, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "INF01-01",
+   "RES02-01"
+  ]
+ },
+ {
+  "id": "cy-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "cy",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (CYBER, MITRO, ACCQ); IMT Atlantique (Computer science and networks); Télécom SudParis (Computer Science); EURECOM (SSIC, MI-SEC); Université de Passau (IT Security and Reliability); Université de Trente (Sécurité); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-2a",
+  "cibleType": "domaine",
+  "cibleId": "cy",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Sécurité ; Économie et régulation du Digital",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INFSCS04-03"
+  ]
+ },
+ {
+  "id": "cy-3a",
+  "cibleType": "domaine",
+  "cibleId": "cy",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : CySed (Cyber Security and Defense)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "INF05-05",
+   "RES05-05",
+   "INF05-06",
+   "INF05-07",
+   "SCS05-05"
+  ]
+ },
+ {
+  "id": "cy-apres",
+  "cibleType": "domaine",
+  "cibleId": "cy",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur détection (SIEM, SOAR), Analyste réponse à incident & forensique, Ingénieur AppSec / DevSecOps, Ingénieur sécurité réseaux"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-1a",
+  "cibleType": "domaine",
+  "cibleId": "cl",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Bases de données et système, Algorithmique et programmation, Réseaux IP",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : AWS SUP'COM, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "INF02-01",
+   "INF01-01",
+   "RES02-01"
+  ]
+ },
+ {
+  "id": "cl-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "cl",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (GIN, SLR); IMT Atlantique (Computer science and networks); Télécom SudParis (Computer Science); Université de Trente (Big data); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-2a",
+  "cibleType": "domaine",
+  "cibleId": "cl",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Ingénierie des services ; Big Data et IA, Conception et Développement avancés, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INF04-01",
+   "INF03-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "cl-3a",
+  "cibleType": "domaine",
+  "cibleId": "cl",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06",
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "cl-apres",
+  "cibleType": "domaine",
+  "cibleId": "cl",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur cloud, Ingénieur datacenter & infrastructure, Ingénieur HPC / infrastructures GPU, Ingénieur DevOps"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "gl-1a",
+  "cibleType": "domaine",
+  "cibleId": "gl",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Bases de données et système, Algorithmique et programmation",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, GDSC SUP'COM, SJE – Junior Entreprise"
+  ],
+  "ueCodes": [
+   "INF02-01",
+   "INF01-01"
+  ]
+ },
+ {
+  "id": "gl-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "gl",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (IGR, SLR); IMT Atlantique (Computer science and networks); Télécom SudParis (Computer Science); Université de Passau (Information and Communication Systems, Programming and Software Systems); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "gl-2a",
+  "cibleType": "domaine",
+  "cibleId": "gl",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Conception et Développement avancés, Ingénierie des services ; Big Data et IA",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INF03-01",
+   "INF04-01"
+  ]
+ },
+ {
+  "id": "gl-3a",
+  "cibleType": "domaine",
+  "cibleId": "gl",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06"
+  ]
+ },
+ {
+  "id": "gl-apres",
+  "cibleType": "domaine",
+  "cibleId": "gl",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Architecte logiciel / tech lead, Ingénieur monétique et paiement, Ingénieur logiciels bancaires (core banking), Ingénieur intégration & API"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rt-1a",
+  "cibleType": "domaine",
+  "cibleId": "rt",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Réseaux IP, Fondements des réseaux, Mathématiques et Probabilités, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : Connected Networks Lab, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "RES02-01",
+   "RES01-01",
+   "MDI01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "rt-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "rt",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (GIN, TELECOM, RIO); IMT Atlantique (Computer science and networks, Electrical engineering); Télécom SudParis (Electrical Engineering); EURECOM (MRT-ICS, MRT-IOT); CentraleSupélec (SAR); Université de Passau (Information and Communication Systems); Université de Trente (Communications et réseaux); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rt-2a",
+  "cibleType": "domaine",
+  "cibleId": "rt",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Réseaux sans fil et Mobiles, Systèmes de communication haut-débit, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "RES03-01",
+   "ELC03-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "rt-3a",
+  "cibleType": "domaine",
+  "cibleId": "rt",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "rt-apres",
+  "cibleType": "domaine",
+  "cibleId": "rt",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur RAN 5G / Open RAN, Ingénieur cœur de réseau (4G/5G, IMS), Ingénieur réseaux IP et routage, Ingénieur FTTH / fibre optique"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rf-1a",
+  "cibleType": "domaine",
+  "cibleId": "rf",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Circuits et Systèmes électroniques et hyperfréquences, Technologies de traitement embarqué de l'information, Mathématiques et Probabilités",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : IEEE SUP'COM (société AP-S/MTT)"
+  ],
+  "ueCodes": [
+   "ELC01-01",
+   "ELC02-01",
+   "MDI01-01"
+  ]
+ },
+ {
+  "id": "rf-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "rf",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (TELECOM); IMT Atlantique (Electrical engineering); Télécom SudParis (Electrical Engineering); EURECOM (MRT-ICS); CentraleSupélec (SAR); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rf-2a",
+  "cibleType": "domaine",
+  "cibleId": "rf",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Systèmes de communication haut-débit, Réseaux sans fil et Mobiles",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "ELC03-01",
+   "RES03-01"
+  ]
+ },
+ {
+  "id": "rf-3a",
+  "cibleType": "domaine",
+  "cibleId": "rf",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "rf-apres",
+  "cibleType": "domaine",
+  "cibleId": "rf",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur RF / hyperfréquences, Ingénieur antennes, Ingénieur test et mesures RF, Ingénieur radar"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "em-1a",
+  "cibleType": "domaine",
+  "cibleId": "em",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Technologies de traitement embarqué de l'information, Circuits et Systèmes électroniques et hyperfréquences, Algorithmique et programmation, Bases de données et système",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : FabLab / IoT Lab, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "ELC02-01",
+   "ELC01-01",
+   "INF01-01",
+   "INF02-01"
+  ]
+ },
+ {
+  "id": "em-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "em",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (SE); IMT Atlantique (Electrical engineering); Télécom SudParis (Electrical Engineering); Université de Passau (Intelligent Technical Systems); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "em-2a",
+  "cibleType": "domaine",
+  "cibleId": "em",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : tronc commun",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "em-3a",
+  "cibleType": "domaine",
+  "cibleId": "em",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "em-apres",
+  "cibleType": "domaine",
+  "cibleId": "em",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur logiciel embarqué, Ingénieur Linux embarqué, Ingénieur logiciel automobile (AUTOSAR), Ingénieur systèmes critiques (avionique, ferroviaire)"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "iot-1a",
+  "cibleType": "domaine",
+  "cibleId": "iot",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Technologies de traitement embarqué de l'information",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : AWS SUP'COM, IEEE SUP'COM, IoT & Embedded Systems Lab"
+  ],
+  "ueCodes": [
+   "ELC02-01"
+  ]
+ },
+ {
+  "id": "iot-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "iot",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (SE, RIO); IMT Atlantique (Healthcare engineering, Energy, nuclear and environmental engineering, Electrical engineering); EURECOM (MRT-IOT); Université de Passau (Intelligent Technical Systems); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "iot-2a",
+  "cibleType": "domaine",
+  "cibleId": "iot",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "iot-3a",
+  "cibleType": "domaine",
+  "cibleId": "iot",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06",
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "iot-apres",
+  "cibleType": "domaine",
+  "cibleId": "iot",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur IoT, Architecte IoT, Ingénieur Edge AI / TinyML, Ingénieur industrie 4.0"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "sm-1a",
+  "cibleType": "domaine",
+  "cibleId": "sm",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : GDSC SUP'COM, IEEE SUP'COM (Signal Processing Society)"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "sm-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "sm",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (IGR, IMA, SPAI); IMT Atlantique (Healthcare engineering); Université de Trente (Digital signal processing, Deep learning)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "sm-2a",
+  "cibleType": "domaine",
+  "cibleId": "sm",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : tronc commun",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "sm-3a",
+  "cibleType": "domaine",
+  "cibleId": "sm",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SIA (Smart Image Applications) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06"
+  ]
+ },
+ {
+  "id": "sm-apres",
+  "cibleType": "domaine",
+  "cibleId": "sm",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur vision par ordinateur, Ingénieur imagerie médicale, Ingénieur traitement du signal (DSP), Ingénieur géomatique / télédétection"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "mq-1a",
+  "cibleType": "domaine",
+  "cibleId": "mq",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "mq-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "mq",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (MACS, MITRO, MODS, ACCQ, DSAI); IMT Atlantique (Energy, nuclear and environmental engineering, Industrial engineering and organizations); Télécom SudParis (Data Science); Université de Trente (Intelligent optimization for data science)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "mq-2a",
+  "cibleType": "domaine",
+  "cibleId": "mq",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01"
+  ]
+ },
+ {
+  "id": "mq-3a",
+  "cibleType": "domaine",
+  "cibleId": "mq",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SIA (Smart Image Applications)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07"
+  ]
+ },
+ {
+  "id": "mq-apres",
+  "cibleType": "domaine",
+  "cibleId": "mq",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur algorithmes et logiciel quantiques, Cryptographe / migration post-quantique, Ingénieur supply chain analytique, Actuaire / data actuaire"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "mi-1a",
+  "cibleType": "domaine",
+  "cibleId": "mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Entreprenariat : Management des affaires, Management et projets sociétaux",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : Leading SUP'COM, SJE – SUP'COM Junior Entreprise, TEAM SUP'COM"
+  ],
+  "ueCodes": [
+   "SCS01-01",
+   "SCS02-01"
+  ]
+ },
+ {
+  "id": "mi-debut2a",
+  "cibleType": "domaine",
+  "cibleId": "mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (MODS); IMT Atlantique (Industrial engineering and organizations); Université de Trente (Management)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "mi-2a",
+  "cibleType": "domaine",
+  "cibleId": "mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Entrepreneuriat et Finance, Sécurité ; Économie et régulation du Digital, Challenge et Projet",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "SCS03-01",
+   "INFSCS04-03",
+   "PRJ04"
+  ]
+ },
+ {
+  "id": "mi-3a",
+  "cibleType": "domaine",
+  "cibleId": "mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique) ou SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01",
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "mi-apres",
+  "cibleType": "domaine",
+  "cibleId": "mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Chef de projet IT / télécom, Product manager / product owner, Ingénieur avant-vente / solutions, Ingénieur commercial / key account manager"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-cy-1a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-cy",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Algorithmique et programmation, Mathématiques et Probabilités, Bases de données et système, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, Cyber Security Club"
+  ],
+  "ueCodes": [
+   "INF01-01",
+   "MDI01-01",
+   "INF02-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "ia-cy-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-cy",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (MITRO, MACS, CYBER, IMA, MODS, ACCQ, DSAI, SPAI); IMT Atlantique (Computer science and networks, Healthcare engineering); Université de Rennes (ICS); Télécom SudParis (Computer Science, Data Science); EURECOM (SSIC, MI-DS, MI-SEC, MRT-ICS); Université de Passau (Intelligent Technical Systems, IT Security and Reliability); Université de Trente (Intelligent optimization for data science, Deep learning, Big data, Sécurité)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-cy-2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-cy",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données, Sécurité ; Économie et régulation du Digital, Ingénierie des services ; Big Data et IA",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01",
+   "INFSCS04-03",
+   "INF04-01"
+  ]
+ },
+ {
+  "id": "ia-cy-3a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-cy",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : CySed (Cyber Security and Defense) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06",
+   "INF05-05",
+   "RES05-05",
+   "INF05-06",
+   "INF05-07",
+   "SCS05-05"
+  ]
+ },
+ {
+  "id": "ia-cy-apres",
+  "cibleType": "combinaison",
+  "cibleId": "ia-cy",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Spécialiste IA de confiance (AI Act, éthique), Data steward / gouvernance des données, Analyste renseignement sur la menace (CTI), Ingénieur biométrie"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-cl-1a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-cl",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Bases de données et système, Mathématiques et Probabilités, Algorithmique et programmation, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "INF02-01",
+   "MDI01-01",
+   "INF01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "ia-cl-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-cl",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : IMT Atlantique (Computer science and networks, Healthcare engineering); Université de Trente (Big data, Intelligent optimization for data science, Deep learning); Télécom Paris (GIN, MACS, SLR, IMA, MITRO, MODS, DSAI, SPAI); Télécom SudParis (Computer Science, Data Science); EURECOM (MI-DS, MRT-ICS); Université de Passau (Intelligent Technical Systems); Université de Rennes (ICS); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-cl-2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-cl",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données, Ingénierie des services ; Big Data et IA, Conception et Développement avancés, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01",
+   "INF04-01",
+   "INF03-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "ia-cl-3a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-cl",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : AIM (Applications des Informations Multimodales) ou MIT (Management de l'Innovation Technologique)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06",
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "ia-cl-apres",
+  "cibleType": "combinaison",
+  "cibleId": "ia-cl",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur machine learning, Ingénieur MLOps / LLMOps, Ingénieur HPC / infrastructures GPU, Data engineer"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-gl-1a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-gl",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Bases de données et système, Algorithmique et programmation, Mathématiques et Probabilités, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "INF02-01",
+   "INF01-01",
+   "MDI01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "ia-gl-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-gl",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : IMT Atlantique (Computer science and networks, Healthcare engineering); Télécom Paris (IGR, MACS, SLR, IMA, MITRO, MODS, DSAI, SPAI); Télécom SudParis (Computer Science, Data Science); EURECOM (MI-DS, MRT-ICS); Université de Passau (Information and Communication Systems, Programming and Software Systems, Intelligent Technical Systems); Université de Trente (Intelligent optimization for data science, Deep learning, Big data); Université de Rennes (ICS); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-gl-2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-gl",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Conception et Développement avancés, Eléments des sciences de données, Ingénierie des services ; Big Data et IA",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INF03-01",
+   "MDI03-01",
+   "INF04-01"
+  ]
+ },
+ {
+  "id": "ia-gl-3a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-gl",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : AIM (Applications des Informations Multimodales) ou SIA (Smart Image Applications)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06"
+  ]
+ },
+ {
+  "id": "ia-gl-apres",
+  "cibleType": "combinaison",
+  "cibleId": "ia-gl",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur agents IA, Ingénieur BI (informatique décisionnelle)"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-em-1a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-em",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Technologies de traitement embarqué de l'information, Algorithmique et programmation, Bases de données et système",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, FabLab / IoT Lab"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "ELC02-01",
+   "INF01-01",
+   "INF02-01"
+  ]
+ },
+ {
+  "id": "ia-em-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-em",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Université de Passau (Intelligent Technical Systems); Télécom Paris (MACS, IMA, MITRO, MODS, SE, DSAI, SPAI); IMT Atlantique (Healthcare engineering, Computer science and networks, Electrical engineering); Télécom SudParis (Electrical Engineering, Data Science); EURECOM (MI-DS, MRT-ICS); Université de Trente (Intelligent optimization for data science, Deep learning, Big data); Université de Rennes (ICS); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-em-2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-em",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données, Ingénierie des services ; Big Data et IA",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01",
+   "INF04-01"
+  ]
+ },
+ {
+  "id": "ia-em-3a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-em",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : AIM (Applications des Informations Multimodales) ou SIA (Smart Image Applications)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06"
+  ]
+ },
+ {
+  "id": "ia-em-apres",
+  "cibleType": "combinaison",
+  "cibleId": "ia-em",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur ADAS / véhicule autonome, Ingénieur Edge AI / TinyML, Ingénieur robotique"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-iot-1a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-iot",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Optimisation et Signal, Technologies de traitement embarqué de l'information, Algorithmique et programmation",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "MDI02-01",
+   "ELC02-01",
+   "INF01-01"
+  ]
+ },
+ {
+  "id": "ia-iot-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-iot",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : IMT Atlantique (Healthcare engineering, Energy, nuclear and environmental engineering, Computer science and networks, Electrical engineering); Université de Passau (Intelligent Technical Systems); Télécom Paris (MACS, IMA, MITRO, MODS, SE, RIO, DSAI, SPAI); Télécom SudParis (Data Science); EURECOM (MI-DS, MRT-ICS, MRT-IOT); Université de Trente (Intelligent optimization for data science, Deep learning, Big data); Université de Rennes (ICS); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-iot-2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-iot",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données, Ingénierie des services ; Big Data et IA, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01",
+   "INF04-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "ia-iot-3a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-iot",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : AIM (Applications des Informations Multimodales) ou SIA (Smart Image Applications)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06"
+  ]
+ },
+ {
+  "id": "ia-iot-apres",
+  "cibleType": "combinaison",
+  "cibleId": "ia-iot",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur Edge AI / TinyML, Ingénieur industrie 4.0, Ingénieur robotique"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-sm-1a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-sm",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Optimisation et Signal, Algorithmique et programmation, Bases de données et système",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "MDI02-01",
+   "INF01-01",
+   "INF02-01"
+  ]
+ },
+ {
+  "id": "ia-sm-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-sm",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (IMA, SPAI, IGR, MACS, MITRO, MODS, DSAI); IMT Atlantique (Healthcare engineering, Computer science and networks); Université de Trente (Deep learning, Digital signal processing, Intelligent optimization for data science, Big data); Télécom SudParis (Data Science); EURECOM (MI-DS, MRT-ICS); Université de Passau (Intelligent Technical Systems); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-sm-2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-sm",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données, Ingénierie des services ; Big Data et IA",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01",
+   "INF04-01"
+  ]
+ },
+ {
+  "id": "ia-sm-3a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-sm",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SIA (Smart Image Applications) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06"
+  ]
+ },
+ {
+  "id": "ia-sm-apres",
+  "cibleType": "combinaison",
+  "cibleId": "ia-sm",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur ADAS / véhicule autonome, Ingénieur vision par ordinateur, Ingénieur imagerie médicale, Ingénieur géomatique / télédétection"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-mq-1a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-mq",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Optimisation et Signal, Algorithmique et programmation, Bases de données et système",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "MDI02-01",
+   "INF01-01",
+   "INF02-01"
+  ]
+ },
+ {
+  "id": "ia-mq-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-mq",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (MACS, MITRO, MODS, DSAI, IMA, ACCQ, SPAI); Télécom SudParis (Data Science); Université de Trente (Intelligent optimization for data science, Deep learning, Big data); IMT Atlantique (Healthcare engineering, Energy, nuclear and environmental engineering, Computer science and networks, Industrial engineering and organizations); EURECOM (MI-DS, MRT-ICS); Université de Passau (Intelligent Technical Systems); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-mq-2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-mq",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données, Ingénierie des services ; Big Data et IA",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01",
+   "INF04-01"
+  ]
+ },
+ {
+  "id": "ia-mq-3a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-mq",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : AIM (Applications des Informations Multimodales) ou SIA (Smart Image Applications)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06"
+  ]
+ },
+ {
+  "id": "ia-mq-apres",
+  "cibleType": "combinaison",
+  "cibleId": "ia-mq",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Chercheur en IA, Ingénieur HPC / infrastructures GPU, Ingénieur algorithmes et logiciel quantiques, Data scientist"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-mi-1a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Entreprenariat : Management des affaires, Management et projets sociétaux, Mathématiques et Probabilités, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "SCS01-01",
+   "SCS02-01",
+   "MDI01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "ia-mi-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (MODS, MACS, IMA, MITRO, DSAI, SPAI); IMT Atlantique (Healthcare engineering, Computer science and networks, Industrial engineering and organizations); Télécom SudParis (Data Science); EURECOM (MI-DS, MRT-ICS); Université de Passau (Intelligent Technical Systems); Université de Trente (Intelligent optimization for data science, Deep learning, Big data, Management); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "ia-mi-2a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Entrepreneuriat et Finance, Eléments des sciences de données, Ingénierie des services ; Big Data et IA, Sécurité ; Économie et régulation du Digital",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "SCS03-01",
+   "MDI03-01",
+   "INF04-01",
+   "INFSCS04-03"
+  ]
+ },
+ {
+  "id": "ia-mi-3a",
+  "cibleType": "combinaison",
+  "cibleId": "ia-mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06",
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "ia-mi-apres",
+  "cibleType": "combinaison",
+  "cibleId": "ia-mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Spécialiste IA de confiance (AI Act, éthique), Architecte IA / solutions IA, Ingénieur supply chain analytique"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-cl-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-cl",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Algorithmique et programmation, Réseaux IP, Bases de données et système",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : AWS SUP'COM, Cyber Security Club, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "INF01-01",
+   "RES02-01",
+   "INF02-01"
+  ]
+ },
+ {
+  "id": "cy-cl-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-cl",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : IMT Atlantique (Computer science and networks); Télécom SudParis (Computer Science); Télécom Paris (GIN, SLR, CYBER, MITRO, ACCQ); EURECOM (SSIC, MI-SEC); Université de Passau (IT Security and Reliability); Université de Trente (Big data, Sécurité); Université de Rennes (ICS); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-cl-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-cl",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Ingénierie des services ; Big Data et IA, Sécurité ; Économie et régulation du Digital, Conception et Développement avancés, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INF04-01",
+   "INFSCS04-03",
+   "INF03-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "cy-cl-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-cl",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : CySed (Cyber Security and Defense) ou MIT (Management de l'Innovation Technologique)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "INF05-05",
+   "RES05-05",
+   "INF05-06",
+   "INF05-07",
+   "SCS05-05",
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "cy-cl-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cy-cl",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur détection (SIEM, SOAR), Ingénieur AppSec / DevSecOps, Ingénieur sécurité cloud"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-gl-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-gl",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Algorithmique et programmation, Bases de données et système, Réseaux IP",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, Cyber Security Club, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "INF01-01",
+   "INF02-01",
+   "RES02-01"
+  ]
+ },
+ {
+  "id": "cy-gl-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-gl",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : IMT Atlantique (Computer science and networks); Télécom SudParis (Computer Science); Télécom Paris (IGR, SLR, CYBER, MITRO, ACCQ); EURECOM (SSIC, MI-SEC); Université de Passau (Information and Communication Systems, Programming and Software Systems, IT Security and Reliability); Université de Trente (Sécurité); Université de Rennes (ICS); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-gl-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-gl",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Conception et Développement avancés, Sécurité ; Économie et régulation du Digital, Ingénierie des services ; Big Data et IA",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INF03-01",
+   "INFSCS04-03",
+   "INF04-01"
+  ]
+ },
+ {
+  "id": "cy-gl-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-gl",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : CySed (Cyber Security and Defense)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "INF05-05",
+   "RES05-05",
+   "INF05-06",
+   "INF05-07",
+   "SCS05-05"
+  ]
+ },
+ {
+  "id": "cy-gl-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cy-gl",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur AppSec / DevSecOps, Ingénieur monétique et paiement, Ingénieur blockchain"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-rt-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-rt",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Réseaux IP, Fondements des réseaux, Mathématiques et Probabilités, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : Connected Networks Lab, Cyber Security Club, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "RES02-01",
+   "RES01-01",
+   "MDI01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "cy-rt-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-rt",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : IMT Atlantique (Computer science and networks, Electrical engineering); Université de Rennes (ICS); Télécom Paris (GIN, TELECOM, CYBER, MITRO, ACCQ, RIO); Télécom SudParis (Computer Science, Electrical Engineering); EURECOM (SSIC, MI-SEC, MRT-ICS, MRT-IOT); CentraleSupélec (SAR); Université de Passau (Information and Communication Systems, IT Security and Reliability); Université de Trente (Communications et réseaux, Sécurité)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-rt-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-rt",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Réseaux sans fil et Mobiles, Systèmes de communication haut-débit, Sécurité ; Économie et régulation du Digital, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "RES03-01",
+   "ELC03-01",
+   "INFSCS04-03",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "cy-rt-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-rt",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : CySed (Cyber Security and Defense)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "INF05-05",
+   "RES05-05",
+   "INF05-06",
+   "INF05-07",
+   "SCS05-05"
+  ]
+ },
+ {
+  "id": "cy-rt-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cy-rt",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur sécurité réseaux"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-em-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-em",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Algorithmique et programmation, Technologies de traitement embarqué de l'information, Circuits et Systèmes électroniques et hyperfréquences, Bases de données et système",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : Cyber Security Club, FabLab / IoT Lab, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "INF01-01",
+   "ELC02-01",
+   "ELC01-01",
+   "INF02-01"
+  ]
+ },
+ {
+  "id": "cy-em-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-em",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (CYBER, MITRO, SE, ACCQ); IMT Atlantique (Computer science and networks, Electrical engineering); Télécom SudParis (Computer Science, Electrical Engineering); EURECOM (SSIC, MI-SEC); Université de Passau (Intelligent Technical Systems, IT Security and Reliability); Université de Trente (Sécurité); Université de Rennes (ICS); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-em-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-em",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Sécurité ; Économie et régulation du Digital",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INFSCS04-03"
+  ]
+ },
+ {
+  "id": "cy-em-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-em",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : CySed (Cyber Security and Defense)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "INF05-05",
+   "RES05-05",
+   "INF05-06",
+   "INF05-07",
+   "SCS05-05"
+  ]
+ },
+ {
+  "id": "cy-em-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cy-em",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Analyste reverse engineering / malware, Ingénieur sécurité IoT & embarqué"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-iot-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-iot",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Technologies de traitement embarqué de l'information, Algorithmique et programmation, Réseaux IP",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : AWS SUP'COM, Cyber Security Club, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "ELC02-01",
+   "INF01-01",
+   "RES02-01"
+  ]
+ },
+ {
+  "id": "cy-iot-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-iot",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (CYBER, MITRO, SE, ACCQ, RIO); IMT Atlantique (Healthcare engineering, Energy, nuclear and environmental engineering, Computer science and networks, Electrical engineering); Télécom SudParis (Computer Science); EURECOM (SSIC, MI-SEC, MRT-IOT); Université de Passau (Intelligent Technical Systems, IT Security and Reliability); Université de Trente (Sécurité); Université de Rennes (ICS); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-iot-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-iot",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Sécurité ; Économie et régulation du Digital, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INFSCS04-03",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "cy-iot-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-iot",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : CySed (Cyber Security and Defense) ou SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "INF05-05",
+   "RES05-05",
+   "INF05-06",
+   "INF05-07",
+   "SCS05-05",
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "cy-iot-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cy-iot",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur cybersécurité industrielle (OT), Ingénieur sécurité IoT & embarqué"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-mq-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-mq",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Algorithmique et programmation, Optimisation et Signal, Réseaux IP",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, Cyber Security Club, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "INF01-01",
+   "MDI02-01",
+   "RES02-01"
+  ]
+ },
+ {
+  "id": "cy-mq-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-mq",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (MITRO, ACCQ, MACS, CYBER, MODS, DSAI); IMT Atlantique (Energy, nuclear and environmental engineering, Computer science and networks, Industrial engineering and organizations); Télécom SudParis (Computer Science, Data Science); EURECOM (SSIC, MI-SEC); Université de Passau (IT Security and Reliability); Université de Trente (Intelligent optimization for data science, Sécurité); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-mq-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-mq",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données, Sécurité ; Économie et régulation du Digital",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01",
+   "INFSCS04-03"
+  ]
+ },
+ {
+  "id": "cy-mq-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-mq",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : CySed (Cyber Security and Defense)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "INF05-05",
+   "RES05-05",
+   "INF05-06",
+   "INF05-07",
+   "SCS05-05"
+  ]
+ },
+ {
+  "id": "cy-mq-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cy-mq",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Cryptographe / migration post-quantique, Ingénieur cryptographie appliquée, Ingénieur communications quantiques (QKD), Ingénieur blockchain"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-mi-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Entreprenariat : Management des affaires, Management et projets sociétaux, Algorithmique et programmation, Réseaux IP",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : Cyber Security Club, IEEE SUP'COM, Leading SUP'COM"
+  ],
+  "ueCodes": [
+   "SCS01-01",
+   "SCS02-01",
+   "INF01-01",
+   "RES02-01"
+  ]
+ },
+ {
+  "id": "cy-mi-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (CYBER, MITRO, MODS, ACCQ); IMT Atlantique (Computer science and networks, Industrial engineering and organizations); Télécom SudParis (Computer Science); EURECOM (SSIC, MI-SEC); Université de Passau (IT Security and Reliability); Université de Trente (Sécurité, Management); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cy-mi-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Entrepreneuriat et Finance, Sécurité ; Économie et régulation du Digital, Challenge et Projet",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "SCS03-01",
+   "INFSCS04-03",
+   "PRJ04"
+  ]
+ },
+ {
+  "id": "cy-mi-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cy-mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : CySed (Cyber Security and Defense) ou MIT (Management de l'Innovation Technologique)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "INF05-05",
+   "RES05-05",
+   "INF05-06",
+   "INF05-07",
+   "SCS05-05",
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "cy-mi-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cy-mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Spécialiste IA de confiance (AI Act, éthique), Responsable de la sécurité (RSSI / CISO), Consultant GRC (ISO 27001, NIS2), Auditeur sécurité"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-gl-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-gl",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Bases de données et système, Algorithmique et programmation, Réseaux IP",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "INF02-01",
+   "INF01-01",
+   "RES02-01"
+  ]
+ },
+ {
+  "id": "cl-gl-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-gl",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (SLR, GIN, IGR); IMT Atlantique (Computer science and networks); Télécom SudParis (Computer Science); ESIGELEC (ILTN); Université de Passau (Information and Communication Systems, Programming and Software Systems); Université de Trente (Big data)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-gl-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-gl",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Conception et Développement avancés, Ingénierie des services ; Big Data et IA, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INF03-01",
+   "INF04-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "cl-gl-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-gl",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : AIM (Applications des Informations Multimodales) ou MIT (Management de l'Innovation Technologique)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06",
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "cl-gl-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cl-gl",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur AppSec / DevSecOps, Ingénieur DevOps, Ingénieur plateforme / Kubernetes, Architecte logiciel / tech lead"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-rt-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-rt",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Réseaux IP, Fondements des réseaux, Mathématiques et Probabilités, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : AWS SUP'COM, Connected Networks Lab, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "RES02-01",
+   "RES01-01",
+   "MDI01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "cl-rt-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-rt",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (GIN, SLR, TELECOM, RIO); IMT Atlantique (Computer science and networks, Electrical engineering); Télécom SudParis (Computer Science, Electrical Engineering); EURECOM (MRT-ICS, MRT-IOT); CentraleSupélec (SAR); Université de Passau (Information and Communication Systems); Université de Trente (Big data, Communications et réseaux); Université de Rennes (ICS); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-rt-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-rt",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Réseaux sans fil et Mobiles, Systèmes de communication haut-débit, IoT et Cloud ; Mobile and Networking, Ingénierie des services ; Big Data et IA",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "RES03-01",
+   "ELC03-01",
+   "RES04-01",
+   "INF04-01"
+  ]
+ },
+ {
+  "id": "cl-rt-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-rt",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "cl-rt-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cl-rt",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur datacenter & infrastructure, Ingénieur RAN 5G / Open RAN, Ingénieur cœur de réseau (4G/5G, IMS), Ingénieur réseaux IP et routage"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-iot-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-iot",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Technologies de traitement embarqué de l'information, Bases de données et système, Algorithmique et programmation, Réseaux IP",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : AWS SUP'COM, GDSC SUP'COM, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "ELC02-01",
+   "INF02-01",
+   "INF01-01",
+   "RES02-01"
+  ]
+ },
+ {
+  "id": "cl-iot-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-iot",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (GIN, SLR, SE, RIO); IMT Atlantique (Healthcare engineering, Energy, nuclear and environmental engineering, Computer science and networks, Electrical engineering); Télécom SudParis (Computer Science); EURECOM (MRT-IOT); Université de Passau (Intelligent Technical Systems); Université de Trente (Big data); ESIGELEC (ILTN, SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-iot-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-iot",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Ingénierie des services ; Big Data et IA, IoT et Cloud ; Mobile and Networking, Conception et Développement avancés",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INF04-01",
+   "RES04-01",
+   "INF03-01"
+  ]
+ },
+ {
+  "id": "cl-iot-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-iot",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06",
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "cl-iot-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cl-iot",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Architecte IoT, Ingénieur jumeau numérique"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-mq-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-mq",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Algorithmique et programmation, Optimisation et Signal, Bases de données et système",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, GDSC SUP'COM"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "INF01-01",
+   "MDI02-01",
+   "INF02-01"
+  ]
+ },
+ {
+  "id": "cl-mq-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-mq",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (GIN, MACS, SLR, MITRO, MODS, ACCQ, DSAI); IMT Atlantique (Energy, nuclear and environmental engineering, Computer science and networks, Industrial engineering and organizations); Télécom SudParis (Computer Science, Data Science); Université de Trente (Intelligent optimization for data science, Big data); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-mq-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-mq",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données, Ingénierie des services ; Big Data et IA, Conception et Développement avancés, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01",
+   "INF04-01",
+   "INF03-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "cl-mq-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-mq",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "cl-mq-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cl-mq",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur HPC / infrastructures GPU, Ingénieur jumeau numérique, Ingénieur calcul scientifique et simulation"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-mi-1a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Entreprenariat : Management des affaires, Management et projets sociétaux, Bases de données et système, Algorithmique et programmation",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : AWS SUP'COM, GDSC SUP'COM, Leading SUP'COM"
+  ],
+  "ueCodes": [
+   "SCS01-01",
+   "SCS02-01",
+   "INF02-01",
+   "INF01-01"
+  ]
+ },
+ {
+  "id": "cl-mi-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (GIN, SLR, MODS); IMT Atlantique (Computer science and networks, Industrial engineering and organizations); Télécom SudParis (Computer Science); Université de Trente (Big data, Management); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "cl-mi-2a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Entrepreneuriat et Finance, Ingénierie des services ; Big Data et IA, Sécurité ; Économie et régulation du Digital, Challenge et Projet",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "SCS03-01",
+   "INF04-01",
+   "INFSCS04-03",
+   "PRJ04"
+  ]
+ },
+ {
+  "id": "cl-mi-3a",
+  "cibleType": "combinaison",
+  "cibleId": "cl-mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06",
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "cl-mi-apres",
+  "cibleType": "combinaison",
+  "cibleId": "cl-mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Architecte IA / solutions IA, Architecte cloud, Spécialiste FinOps"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "gl-sm-1a",
+  "cibleType": "combinaison",
+  "cibleId": "gl-sm",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Bases de données et système, Algorithmique et programmation, Mathématiques et Probabilités, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, GDSC SUP'COM, IEEE SUP'COM (Signal Processing Society)"
+  ],
+  "ueCodes": [
+   "INF02-01",
+   "INF01-01",
+   "MDI01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "gl-sm-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "gl-sm",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (IGR, SLR, IMA, SPAI); IMT Atlantique (Healthcare engineering, Computer science and networks); Télécom SudParis (Computer Science); Université de Passau (Information and Communication Systems, Programming and Software Systems); Université de Trente (Digital signal processing, Deep learning); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "gl-sm-2a",
+  "cibleType": "combinaison",
+  "cibleId": "gl-sm",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Conception et Développement avancés, Ingénierie des services ; Big Data et IA",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INF03-01",
+   "INF04-01"
+  ]
+ },
+ {
+  "id": "gl-sm-3a",
+  "cibleType": "combinaison",
+  "cibleId": "gl-sm",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SIA (Smart Image Applications) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06"
+  ]
+ },
+ {
+  "id": "gl-sm-apres",
+  "cibleType": "combinaison",
+  "cibleId": "gl-sm",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Développeur réalité étendue (XR), Développeur 3D temps réel / jeux vidéo"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "gl-mi-1a",
+  "cibleType": "combinaison",
+  "cibleId": "gl-mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Management et projets sociétaux, Bases de données et système, Entreprenariat : Management des affaires, Algorithmique et programmation",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, GDSC SUP'COM, Leading SUP'COM"
+  ],
+  "ueCodes": [
+   "SCS02-01",
+   "INF02-01",
+   "SCS01-01",
+   "INF01-01"
+  ]
+ },
+ {
+  "id": "gl-mi-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "gl-mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (IGR, SLR, MODS); IMT Atlantique (Computer science and networks, Industrial engineering and organizations); Télécom SudParis (Computer Science); Université de Passau (Information and Communication Systems, Programming and Software Systems); Université de Trente (Management); ESIGELEC (ILTN)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "gl-mi-2a",
+  "cibleType": "combinaison",
+  "cibleId": "gl-mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Conception et Développement avancés, Entrepreneuriat et Finance, Ingénierie des services ; Big Data et IA, Sécurité ; Économie et régulation du Digital",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "INF03-01",
+   "SCS03-01",
+   "INF04-01",
+   "INFSCS04-03"
+  ]
+ },
+ {
+  "id": "gl-mi-3a",
+  "cibleType": "combinaison",
+  "cibleId": "gl-mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06",
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "gl-mi-apres",
+  "cibleType": "combinaison",
+  "cibleId": "gl-mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Consultant technique ERP / CRM"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rt-rf-1a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-rf",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Réseaux IP, Fondements des réseaux, Mathématiques et Probabilités, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : Connected Networks Lab, IEEE SUP'COM, IEEE SUP'COM (société AP-S/MTT)"
+  ],
+  "ueCodes": [
+   "RES02-01",
+   "RES01-01",
+   "MDI01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "rt-rf-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-rf",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (TELECOM, GIN, RIO); IMT Atlantique (Electrical engineering, Computer science and networks); Télécom SudParis (Electrical Engineering); EURECOM (MRT-ICS, MRT-IOT); CentraleSupélec (SAR); Université de Rennes (ICS); Université de Passau (Information and Communication Systems); Université de Trente (Communications et réseaux)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rt-rf-2a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-rf",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Systèmes de communication haut-débit, Réseaux sans fil et Mobiles, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "ELC03-01",
+   "RES03-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "rt-rf-3a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-rf",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "rt-rf-apres",
+  "cibleType": "combinaison",
+  "cibleId": "rt-rf",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur RAN 5G / Open RAN, Ingénieur FTTH / fibre optique, Ingénieur télécommunications par satellite, Ingénieur traitement du signal (DSP)"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rt-iot-1a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-iot",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Réseaux IP, Fondements des réseaux, Technologies de traitement embarqué de l'information, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : AWS SUP'COM, Connected Networks Lab, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "RES02-01",
+   "RES01-01",
+   "ELC02-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "rt-iot-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-iot",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (RIO, GIN, TELECOM, SE); IMT Atlantique (Electrical engineering, Healthcare engineering, Energy, nuclear and environmental engineering, Computer science and networks); EURECOM (MRT-IOT, MRT-ICS); Télécom SudParis (Electrical Engineering); CentraleSupélec (SAR); Université de Passau (Information and Communication Systems, Intelligent Technical Systems); Université de Trente (Communications et réseaux); Université de Rennes (ICS); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rt-iot-2a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-iot",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Réseaux sans fil et Mobiles, Systèmes de communication haut-débit, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "RES03-01",
+   "ELC03-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "rt-iot-3a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-iot",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "rt-iot-apres",
+  "cibleType": "combinaison",
+  "cibleId": "rt-iot",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur IoT, Ingénieur smart grid, Ingénieur smart city"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rt-sm-1a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-sm",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Optimisation et Signal, Réseaux IP, Fondements des réseaux",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : Connected Networks Lab, GDSC SUP'COM, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "MDI02-01",
+   "RES02-01",
+   "RES01-01"
+  ]
+ },
+ {
+  "id": "rt-sm-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-sm",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (GIN, IGR, TELECOM, IMA, RIO, SPAI); IMT Atlantique (Healthcare engineering, Computer science and networks, Electrical engineering); Télécom SudParis (Electrical Engineering); EURECOM (MRT-ICS, MRT-IOT); CentraleSupélec (SAR); Université de Passau (Information and Communication Systems); Université de Trente (Digital signal processing, Deep learning, Communications et réseaux); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rt-sm-2a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-sm",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Systèmes de communication haut-débit, Réseaux sans fil et Mobiles, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "ELC03-01",
+   "RES03-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "rt-sm-3a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-sm",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SIA (Smart Image Applications) ou AIM (Applications des Informations Multimodales)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06"
+  ]
+ },
+ {
+  "id": "rt-sm-apres",
+  "cibleType": "combinaison",
+  "cibleId": "rt-sm",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur traitement du signal (DSP), Ingénieur broadcast (radio, télévision)"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rt-mi-1a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Réseaux IP, Fondements des réseaux, Entreprenariat : Management des affaires, Management et projets sociétaux",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : Connected Networks Lab, IEEE SUP'COM, Leading SUP'COM"
+  ],
+  "ueCodes": [
+   "RES02-01",
+   "RES01-01",
+   "SCS01-01",
+   "SCS02-01"
+  ]
+ },
+ {
+  "id": "rt-mi-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (GIN, TELECOM, MODS, RIO); IMT Atlantique (Computer science and networks, Industrial engineering and organizations, Electrical engineering); Télécom SudParis (Electrical Engineering); EURECOM (MRT-ICS, MRT-IOT); CentraleSupélec (SAR); Université de Passau (Information and Communication Systems); Université de Trente (Communications et réseaux, Management); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rt-mi-2a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Entrepreneuriat et Finance, Réseaux sans fil et Mobiles, Systèmes de communication haut-débit, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "SCS03-01",
+   "RES03-01",
+   "ELC03-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "rt-mi-3a",
+  "cibleType": "combinaison",
+  "cibleId": "rt-mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique) ou SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01",
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "rt-mi-apres",
+  "cibleType": "combinaison",
+  "cibleId": "rt-mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur avant-vente télécom, Ingénieur régulation et spectre"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rf-em-1a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-em",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Circuits et Systèmes électroniques et hyperfréquences, Technologies de traitement embarqué de l'information, Algorithmique et programmation, Mathématiques et Probabilités",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : FabLab / IoT Lab, IEEE SUP'COM, IEEE SUP'COM (société AP-S/MTT)"
+  ],
+  "ueCodes": [
+   "ELC01-01",
+   "ELC02-01",
+   "INF01-01",
+   "MDI01-01"
+  ]
+ },
+ {
+  "id": "rf-em-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-em",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : IMT Atlantique (Electrical engineering); Télécom SudParis (Electrical Engineering); Télécom Paris (TELECOM, SE); EURECOM (MRT-ICS); CentraleSupélec (SAR); Université de Passau (Intelligent Technical Systems); Université de Rennes (ICS); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rf-em-2a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-em",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Systèmes de communication haut-débit, Réseaux sans fil et Mobiles",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "ELC03-01",
+   "RES03-01"
+  ]
+ },
+ {
+  "id": "rf-em-3a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-em",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "rf-em-apres",
+  "cibleType": "combinaison",
+  "cibleId": "rf-em",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur RF / hyperfréquences, Ingénieur FPGA, Ingénieur drones, Concepteur de circuits intégrés RF (RFIC)"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rf-sm-1a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-sm",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Optimisation et Signal, Circuits et Systèmes électroniques et hyperfréquences, Technologies de traitement embarqué de l'information",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : GDSC SUP'COM, IEEE SUP'COM (Signal Processing Society), IEEE SUP'COM (société AP-S/MTT)"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "MDI02-01",
+   "ELC01-01",
+   "ELC02-01"
+  ]
+ },
+ {
+  "id": "rf-sm-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-sm",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (IGR, TELECOM, IMA, SPAI); IMT Atlantique (Healthcare engineering, Electrical engineering); Télécom SudParis (Electrical Engineering); EURECOM (MRT-ICS); CentraleSupélec (SAR); Université de Trente (Digital signal processing, Deep learning); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rf-sm-2a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-sm",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Systèmes de communication haut-débit, Réseaux sans fil et Mobiles",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "ELC03-01",
+   "RES03-01"
+  ]
+ },
+ {
+  "id": "rf-sm-3a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-sm",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SIA (Smart Image Applications) ou SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "rf-sm-apres",
+  "cibleType": "combinaison",
+  "cibleId": "rf-sm",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur radar, Ingénieur traitement du signal (DSP), Ingénieur GNSS / navigation"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rf-mi-1a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Entreprenariat : Management des affaires, Management et projets sociétaux, Circuits et Systèmes électroniques et hyperfréquences, Technologies de traitement embarqué de l'information",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : IEEE SUP'COM (société AP-S/MTT), Leading SUP'COM, SJE – SUP'COM Junior Entreprise"
+  ],
+  "ueCodes": [
+   "SCS01-01",
+   "SCS02-01",
+   "ELC01-01",
+   "ELC02-01"
+  ]
+ },
+ {
+  "id": "rf-mi-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (TELECOM, MODS); IMT Atlantique (Industrial engineering and organizations, Electrical engineering); Télécom SudParis (Electrical Engineering); EURECOM (MRT-ICS); CentraleSupélec (SAR); Université de Trente (Management); Université de Rennes (ICS)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "rf-mi-2a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Entrepreneuriat et Finance, Systèmes de communication haut-débit, Sécurité ; Économie et régulation du Digital, Challenge et Projet",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "SCS03-01",
+   "ELC03-01",
+   "INFSCS04-03",
+   "PRJ04"
+  ]
+ },
+ {
+  "id": "rf-mi-3a",
+  "cibleType": "combinaison",
+  "cibleId": "rf-mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants) ou MIT (Management de l'Innovation Technologique)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01",
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "rf-mi-apres",
+  "cibleType": "combinaison",
+  "cibleId": "rf-mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur régulation et spectre"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "em-iot-1a",
+  "cibleType": "combinaison",
+  "cibleId": "em-iot",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Technologies de traitement embarqué de l'information, Circuits et Systèmes électroniques et hyperfréquences, Algorithmique et programmation, Bases de données et système",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : AWS SUP'COM, FabLab / IoT Lab, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "ELC02-01",
+   "ELC01-01",
+   "INF01-01",
+   "INF02-01"
+  ]
+ },
+ {
+  "id": "em-iot-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "em-iot",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (SE, RIO); IMT Atlantique (Electrical engineering, Healthcare engineering, Energy, nuclear and environmental engineering); Université de Passau (Intelligent Technical Systems); ESIGELEC (SEE); Télécom SudParis (Electrical Engineering); EURECOM (MRT-IOT)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "em-iot-2a",
+  "cibleType": "combinaison",
+  "cibleId": "em-iot",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "em-iot-3a",
+  "cibleType": "combinaison",
+  "cibleId": "em-iot",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "em-iot-apres",
+  "cibleType": "combinaison",
+  "cibleId": "em-iot",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur logiciel embarqué, Ingénieur électronique de puissance (véhicule électrique), Ingénieur IoT, Ingénieur Edge AI / TinyML"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "em-mi-1a",
+  "cibleType": "combinaison",
+  "cibleId": "em-mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Entreprenariat : Management des affaires, Management et projets sociétaux, Technologies de traitement embarqué de l'information, Circuits et Systèmes électroniques et hyperfréquences",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : FabLab / IoT Lab, IEEE SUP'COM, Leading SUP'COM"
+  ],
+  "ueCodes": [
+   "SCS01-01",
+   "SCS02-01",
+   "ELC02-01",
+   "ELC01-01"
+  ]
+ },
+ {
+  "id": "em-mi-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "em-mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (MODS, SE); IMT Atlantique (Industrial engineering and organizations, Electrical engineering); Télécom SudParis (Electrical Engineering); Université de Passau (Intelligent Technical Systems); Université de Trente (Management); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "em-mi-2a",
+  "cibleType": "combinaison",
+  "cibleId": "em-mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Entrepreneuriat et Finance, Sécurité ; Économie et régulation du Digital, Challenge et Projet",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "SCS03-01",
+   "INFSCS04-03",
+   "PRJ04"
+  ]
+ },
+ {
+  "id": "em-mi-3a",
+  "cibleType": "combinaison",
+  "cibleId": "em-mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique) ou SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01",
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "em-mi-apres",
+  "cibleType": "combinaison",
+  "cibleId": "em-mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Chef de projet IT / télécom, Ingénieur avant-vente / solutions, Product manager / product owner"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "iot-mq-1a",
+  "cibleType": "combinaison",
+  "cibleId": "iot-mq",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Technologies de traitement embarqué de l'information, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, AWS SUP'COM, IEEE SUP'COM"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "ELC02-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "iot-mq-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "iot-mq",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : IMT Atlantique (Energy, nuclear and environmental engineering, Healthcare engineering, Industrial engineering and organizations, Electrical engineering); Télécom Paris (MACS, MITRO, MODS, SE, ACCQ, RIO, DSAI); Télécom SudParis (Data Science); EURECOM (MRT-IOT); Université de Passau (Intelligent Technical Systems); Université de Trente (Intelligent optimization for data science); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "iot-mq-2a",
+  "cibleType": "combinaison",
+  "cibleId": "iot-mq",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Eléments des sciences de données, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "MDI03-01",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "iot-mq-3a",
+  "cibleType": "combinaison",
+  "cibleId": "iot-mq",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "iot-mq-apres",
+  "cibleType": "combinaison",
+  "cibleId": "iot-mq",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur jumeau numérique"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "iot-mi-1a",
+  "cibleType": "combinaison",
+  "cibleId": "iot-mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Entreprenariat : Management des affaires, Management et projets sociétaux, Technologies de traitement embarqué de l'information",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : AWS SUP'COM, IEEE SUP'COM, IoT & Embedded Systems Lab"
+  ],
+  "ueCodes": [
+   "SCS01-01",
+   "SCS02-01",
+   "ELC02-01"
+  ]
+ },
+ {
+  "id": "iot-mi-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "iot-mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (MODS, SE, RIO); IMT Atlantique (Healthcare engineering, Energy, nuclear and environmental engineering, Industrial engineering and organizations, Electrical engineering); EURECOM (MRT-IOT); Université de Passau (Intelligent Technical Systems); Université de Trente (Management); ESIGELEC (SEE)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "iot-mi-2a",
+  "cibleType": "combinaison",
+  "cibleId": "iot-mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Entrepreneuriat et Finance, Sécurité ; Économie et régulation du Digital, Challenge et Projet, IoT et Cloud ; Mobile and Networking",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "SCS03-01",
+   "INFSCS04-03",
+   "PRJ04",
+   "RES04-01"
+  ]
+ },
+ {
+  "id": "iot-mi-3a",
+  "cibleType": "combinaison",
+  "cibleId": "iot-mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique) ou SysTIC (Systèmes de Traitement Intelligent et Communicants)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01",
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01"
+  ]
+ },
+ {
+  "id": "iot-mi-apres",
+  "cibleType": "combinaison",
+  "cibleId": "iot-mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Chef de projet IT / télécom, Ingénieur avant-vente / solutions, Product manager / product owner"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "sm-mi-1a",
+  "cibleType": "combinaison",
+  "cibleId": "sm-mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Entreprenariat : Management des affaires, Management et projets sociétaux, Mathématiques et Probabilités, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : GDSC SUP'COM, IEEE SUP'COM (Signal Processing Society), Leading SUP'COM"
+  ],
+  "ueCodes": [
+   "SCS01-01",
+   "SCS02-01",
+   "MDI01-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "sm-mi-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "sm-mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (IGR, IMA, MODS, SPAI); IMT Atlantique (Healthcare engineering, Industrial engineering and organizations); Université de Trente (Digital signal processing, Deep learning, Management)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "sm-mi-2a",
+  "cibleType": "combinaison",
+  "cibleId": "sm-mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Entrepreneuriat et Finance, Sécurité ; Économie et régulation du Digital, Challenge et Projet",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "SCS03-01",
+   "INFSCS04-03",
+   "PRJ04"
+  ]
+ },
+ {
+  "id": "sm-mi-3a",
+  "cibleType": "combinaison",
+  "cibleId": "sm-mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : SIA (Smart Image Applications) ou MIT (Management de l'Innovation Technologique)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "sm-mi-apres",
+  "cibleType": "combinaison",
+  "cibleId": "sm-mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Chef de projet IT / télécom, Ingénieur avant-vente / solutions, Product manager / product owner"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "mq-mi-1a",
+  "cibleType": "combinaison",
+  "cibleId": "mq-mi",
+  "ordre": 0,
+  "moment": "1A",
+  "titre": "Fondations",
+  "contenu": [
+   "Viser la meilleure moyenne possible : elle compte pour les doubles diplômes (conditions dans la rubrique Double diplôme)",
+   "UE à réussir en priorité : Mathématiques et Probabilités, Entreprenariat : Management des affaires, Management et projets sociétaux, Optimisation et Signal",
+   "Anglais et français : moyennes regardées par tous les partenaires",
+   "Club : ACM SUP'COM, IEEE SUP'COM, Leading SUP'COM"
+  ],
+  "ueCodes": [
+   "MDI01-01",
+   "SCS01-01",
+   "SCS02-01",
+   "MDI02-01"
+  ]
+ },
+ {
+  "id": "mq-mi-debut2a",
+  "cibleType": "combinaison",
+  "cibleId": "mq-mi",
+  "ordre": 1,
+  "moment": "Début 2A",
+  "titre": "Choix : double diplôme ou parcours SUP'COM",
+  "contenu": [
+   "Candidatures aux doubles diplômes au début de la 2A (dates dans la rubrique Double diplôme)",
+   "Doubles diplômes liés : Télécom Paris (MODS, MACS, MITRO, ACCQ, DSAI); IMT Atlantique (Industrial engineering and organizations, Energy, nuclear and environmental engineering); Télécom SudParis (Data Science); Université de Trente (Intelligent optimization for data science, Management)",
+   "Réussir sans rattrapage : c'est regardé par les partenaires"
+  ],
+  "ueCodes": []
+ },
+ {
+  "id": "mq-mi-2a",
+  "cibleType": "combinaison",
+  "cibleId": "mq-mi",
+  "ordre": 2,
+  "moment": "2A",
+  "titre": "Orientation",
+  "contenu": [
+   "UE à réussir en priorité : Entrepreneuriat et Finance, Eléments des sciences de données, Sécurité ; Économie et régulation du Digital, Challenge et Projet",
+   "UEC du S4 et P2M sur un sujet du domaine",
+   "Stage ingénieur ciblé",
+   "Certification d'anglais (TOEIC) : niveau demandé dans la rubrique Double diplôme"
+  ],
+  "ueCodes": [
+   "SCS03-01",
+   "MDI03-01",
+   "INFSCS04-03",
+   "PRJ04"
+  ]
+ },
+ {
+  "id": "mq-mi-3a",
+  "cibleType": "combinaison",
+  "cibleId": "mq-mi",
+  "ordre": 3,
+  "moment": "3A",
+  "titre": "Spécialisation",
+  "contenu": [
+   "Option conseillée : MIT (Management de l'Innovation Technologique)",
+   "Projet tutoré (S5)",
+   "PFE de 4 à 6 mois dans le domaine",
+   "Ou 2 ans en double diplôme"
+  ],
+  "ueCodes": [
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01"
+  ]
+ },
+ {
+  "id": "mq-mi-apres",
+  "cibleType": "combinaison",
+  "cibleId": "mq-mi",
+  "ordre": 4,
+  "moment": "Après",
+  "titre": "Premiers postes",
+  "contenu": [
+   "Métiers les plus porteurs : Ingénieur supply chain analytique, Analyste stratégie et marchés du numérique"
+  ],
+  "ueCodes": []
+ }
+]

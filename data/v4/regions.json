@@ -1,0 +1,18 @@
+[
+ {
+  "id": "tn",
+  "nom": "Tunisie"
+ },
+ {
+  "id": "eu",
+  "nom": "Europe"
+ },
+ {
+  "id": "na",
+  "nom": "Amérique du Nord"
+ },
+ {
+  "id": "gcc",
+  "nom": "Pays du Golfe"
+ }
+]

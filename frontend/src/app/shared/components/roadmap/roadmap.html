@@ -2,16 +2,24 @@
   <ol class="timeline">
     @for (step of steps(); track step.id) {
       <li class="card">
-        <span class="year" aria-hidden="true">{{ step.annee }}</span>
+        <span class="year" aria-hidden="true">{{ step.moment }}</span>
         <div>
           <h3>
-            <span class="sr-only">{{ step.annee }} : </span>{{ step.titre }}
+            <span class="sr-only">{{ step.moment }} : </span>{{ step.titre }}
           </h3>
           <ul class="plain-list">
             @for (item of step.contenu; track item) {
               <li>{{ item }}</li>
             }
           </ul>
+          @if (step.ueCodes.length) {
+            <p class="ues">
+              <app-info-bulle terme="ue">UE</app-info-bulle> :
+              @for (code of step.ueCodes; track code; let last = $last) {
+                <app-ue-nom [code]="code" />{{ last ? '' : ' · ' }}
+              }
+            </p>
+          }
         </div>
       </li>
     }

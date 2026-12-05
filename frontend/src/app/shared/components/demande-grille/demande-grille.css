@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  overflow-x: auto;
+}
+.grille {
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.grille th,
+.grille td {
+  padding: 4px 6px;
+  text-align: left;
+  white-space: nowrap;
+}
+.grille thead th {
+  color: var(--mute);
+  font-weight: 600;
+}
+.grille tbody th {
+  color: var(--navy);
+  font-weight: 600;
+}

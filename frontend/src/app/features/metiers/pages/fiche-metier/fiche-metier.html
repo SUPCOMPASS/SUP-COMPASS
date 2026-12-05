@@ -1,0 +1,113 @@
+@if (data.status() === 'ready') {
+  @if (metier(); as m) {
+    <section class="page">
+      <app-page-header
+        [heading]="m.nom"
+        [subtitle]="m.resume"
+        [crumbs]="[{ label: 'Métiers', link: '/metiers' }, { label: m.nom }]"
+      />
+
+      <div class="card synthese">
+        <div class="stack">
+          <div class="badges-row">
+            <app-niveau-badge indicateur="avenir" [niveau]="m.niveaux.avenir" />
+            <app-niveau-badge indicateur="risque" [niveau]="m.niveaux.risque" />
+            <app-niveau-badge indicateur="exposition" [niveau]="m.niveaux.exposition" />
+          </div>
+          <p class="infos">
+            <app-info-bulle terme="acces">Accès</app-info-bulle> : {{ acces() }}
+            @if (sousDomaine(); as s) {
+              · <app-info-bulle terme="sous-domaine">Sous-domaine</app-info-bulle> : {{ s.nom }}
+            }
+          </p>
+          <p class="infos">
+            <app-info-bulle terme="domaine">Domaines</app-info-bulle> :
+            @for (d of domaines(); track d.id; let last = $last) {
+              <a [routerLink]="['/domaines/domaine', d.id]">{{ d.nom }}</a>{{ last ? '' : ' · ' }}
+            }
+          </p>
+        </div>
+        <app-demande-grille [demande]="m.niveaux.demande" />
+      </div>
+
+      <details class="repli" open>
+        <summary>Missions</summary>
+        <ul class="repli-corps plain-list">
+          @for (x of m.missions; track x) {
+            <li>{{ x }}</li>
+          }
+        </ul>
+      </details>
+
+      <details class="repli">
+        <summary>Compétences</summary>
+        <ul class="repli-corps tags-row liste-tags">
+          @for (x of m.competences; track x) {
+            <li class="tag">{{ x }}</li>
+          }
+        </ul>
+      </details>
+
+      @if (m.uesCles.length) {
+        <details class="repli">
+          <summary>
+            <app-info-bulle terme="ue">UE</app-info-bulle> utiles à SUP’COM
+            <span class="compte">{{ m.uesCles.length }}</span>
+          </summary>
+          <ul class="repli-corps plain-list">
+            @for (u of m.uesCles; track u.code) {
+              <li><app-ue-nom [code]="u.code" /></li>
+            }
+          </ul>
+        </details>
+      }
+
+      @if (m.optionsConseillees.length) {
+        <details class="repli">
+          <summary><app-info-bulle terme="option">Options conseillées</app-info-bulle></summary>
+          <ul class="repli-corps tags-row liste-tags">
+            @for (o of m.optionsConseillees; track o) {
+              <li class="tag">{{ data.nomOption(o) }}</li>
+            }
+          </ul>
+        </details>
+      }
+
+      <details class="repli">
+        <summary>Où travailler</summary>
+        <div class="repli-corps">
+          @if (secteurs().length) {
+            <p>
+              <app-info-bulle terme="secteur">Secteurs</app-info-bulle> :
+              {{ secteurs().join(' · ') }}
+            </p>
+          }
+          <ul class="plain-list">
+            @for (x of m.employeursTypes; track x) {
+              <li>{{ x }}</li>
+            }
+          </ul>
+        </div>
+      </details>
+    </section>
+  } @else {
+    <section class="page">
+      <app-empty-state
+        heading="Métier introuvable"
+        message="Cette fiche n’existe pas ou a été supprimée."
+        actionLabel="Voir tous les métiers"
+        actionLink="/metiers"
+      />
+    </section>
+  }
+} @else {
+  <section class="page">
+    <app-async-state
+      [status]="data.status()"
+      [error]="data.error()"
+      (retry)="data.load()"
+      label="Chargement de la fiche…"
+      [lines]="6"
+    />
+  </section>
+}

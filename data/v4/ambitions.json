@@ -1,0 +1,68 @@
+[
+ {
+  "id": "amb-ia",
+  "domaineId": "ia",
+  "label": "Données & intelligence artificielle",
+  "court": "Faire parler les données et créer des IA qui prédisent ou décident."
+ },
+ {
+  "id": "amb-cy",
+  "domaineId": "cy",
+  "label": "Cybersécurité",
+  "court": "Protéger des systèmes, trouver et corriger leurs failles."
+ },
+ {
+  "id": "amb-cl",
+  "domaineId": "cl",
+  "label": "Cloud & infrastructures",
+  "court": "Faire tourner et automatiser les serveurs et services utilisés par des millions de personnes."
+ },
+ {
+  "id": "amb-gl",
+  "domaineId": "gl",
+  "label": "Applications & logiciels",
+  "court": "Concevoir et coder des applications web, mobiles ou métier."
+ },
+ {
+  "id": "amb-rt",
+  "domaineId": "rt",
+  "label": "Réseaux & télécoms (5G, fibre)",
+  "court": "Connecter un pays : réseaux mobiles, fibre, Internet."
+ },
+ {
+  "id": "amb-rf",
+  "domaineId": "rf",
+  "label": "Ondes, satellites & optique",
+  "court": "Antennes, radars, satellites et lumière."
+ },
+ {
+  "id": "amb-em",
+  "domaineId": "em",
+  "label": "Électronique & embarqué",
+  "court": "Les cartes et puces qui font marcher voitures, avions et appareils."
+ },
+ {
+  "id": "amb-iot",
+  "domaineId": "iot",
+  "label": "Robots & objets connectés",
+  "court": "Robots, drones, usines et villes intelligentes."
+ },
+ {
+  "id": "amb-sm",
+  "domaineId": "sm",
+  "label": "Images, sons & multimédia",
+  "court": "Vision par ordinateur, imagerie médicale, vidéo, 3D."
+ },
+ {
+  "id": "amb-mq",
+  "domaineId": "mq",
+  "label": "Maths appliquées & quantique",
+  "court": "Modéliser, optimiser, calculer ; cryptographie et quantique."
+ },
+ {
+  "id": "amb-mi",
+  "domaineId": "mi",
+  "label": "Projets, produit & entreprise",
+  "court": "Mener une équipe, lancer un produit ou une startup."
+ }
+]

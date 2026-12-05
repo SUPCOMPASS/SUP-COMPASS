@@ -7,22 +7,15 @@
   gap: 20px;
   align-items: start;
 }
-.preview-card .tag {
-  margin-bottom: 10px;
-}
-.preview-card .hint {
-  font-size: 14px;
-  margin: 12px 0 16px;
-}
 svg {
   width: 100%;
   height: auto;
   display: block;
 }
-.col-title {
-  font-size: 12px;
-  fill: var(--mute);
-  font-weight: 500;
+.legend {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--mute);
 }
 
 .node {
@@ -30,7 +23,7 @@ svg {
   transition: opacity 0.2s ease;
   outline: none;
 }
-.node rect {
+.node rect:not(.couleur) {
   fill: var(--bg);
   stroke: var(--blue);
   stroke-width: 2;
@@ -38,28 +31,25 @@ svg {
     fill 0.2s ease,
     stroke 0.2s ease;
 }
+.node.passerelle rect:not(.couleur) {
+  stroke-dasharray: 5 4;
+}
 .node text {
   fill: var(--navy);
   font-family: 'Poppins', system-ui, sans-serif;
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: 13px;
   pointer-events: none;
 }
-.node:hover rect,
-.node:focus-visible rect {
+.node:hover rect:not(.couleur),
+.node:focus-visible rect:not(.couleur) {
   fill: var(--tint);
 }
-.node:focus-visible rect {
+.node:focus-visible rect:not(.couleur) {
   stroke: var(--org);
   stroke-width: 3.5;
 }
-.node.type-c rect {
-  fill: var(--tint);
-}
-.node.type-m rect {
-  stroke: var(--org);
-}
-.node.on rect {
+.node.on rect:not(.couleur) {
   fill: var(--navy);
   stroke: var(--navy);
 }
@@ -67,35 +57,69 @@ svg {
   fill: #fff;
 }
 .node.dim {
-  opacity: 0.28;
+  opacity: 0.3;
 }
 
-.edge {
+.lien {
   fill: none;
   stroke: var(--blue);
-  stroke-width: 2;
+  stroke-width: 1.8;
+  opacity: 0.55;
   transition:
     opacity 0.2s ease,
-    stroke 0.2s ease,
-    stroke-width 0.2s ease;
+    stroke 0.2s ease;
 }
-.edge.dim {
-  opacity: 0.15;
+.lien.passerelle {
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.45;
 }
-.edge.on {
+.lien.on {
   stroke: var(--org);
   stroke-width: 3;
+  opacity: 1;
+}
+.lien.passerelle.on {
+  stroke-width: 1.8;
+}
+.lien.dim {
+  opacity: 0.12;
 }
 
-@media (max-width: 760px) {
+.preview-titre {
+  margin: 10px 0 6px;
+  font-size: 20px;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.combis-titre {
+  margin: 18px 0 6px;
+  font-size: 15px;
+}
+.combis {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.8;
+}
+.tous-metiers {
+  margin: 18px 0 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
   .map-layout {
     grid-template-columns: 1fr;
   }
-  /* La carte garde une taille lisible et défile horizontalement sur petit écran */
-  .map-card {
-    overflow-x: auto;
-  }
-  .map-card svg {
-    min-width: 620px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .lien,
+  .node rect {
+    transition: none;
   }
 }

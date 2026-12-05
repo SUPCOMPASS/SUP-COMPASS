@@ -11,6 +11,17 @@
   --tint: #e8f0f9;
   --danger: #b42318;
   --radius: 16px;
+  /* Couleurs des niveaux (table couleur_niveau) : pastille + fond clair, texte toujours foncé. */
+  --niv-vert: #16a34a;
+  --niv-vert-fond: #e8f6ed;
+  --niv-vert-bord: #b7e2c5;
+  --niv-orange: #f59e0b;
+  --niv-orange-fond: #fef5e4;
+  --niv-orange-bord: #f6d9a1;
+  --niv-rouge: #dc2626;
+  --niv-rouge-fond: #fdeceb;
+  --niv-rouge-bord: #f3bcb8;
+  --niv-gris: #9ca3af;
 }
 * {
   box-sizing: border-box;
@@ -293,5 +304,64 @@ textarea {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Blocs repliés (détails des fiches) */
+details.repli {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  margin-top: 10px;
+}
+details.repli > summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font:
+    600 16px/1.4 'Poppins',
+    sans-serif;
+  color: var(--navy);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+details.repli > summary::-webkit-details-marker {
+  display: none;
+}
+details.repli > summary::before {
+  content: '▸';
+  color: var(--org);
+  transition: transform 0.15s ease;
+}
+details.repli[open] > summary::before {
+  transform: rotate(90deg);
+}
+details.repli > summary:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+details.repli > .repli-corps {
+  padding: 0 16px 16px;
+}
+.compte {
+  color: var(--mute);
+  font-weight: 500;
+  font-size: 14px;
+}
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.grid-metiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  details.repli > summary::before {
+    transition: none;
   }
 }

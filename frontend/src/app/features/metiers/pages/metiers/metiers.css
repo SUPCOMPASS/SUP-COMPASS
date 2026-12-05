@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+.filtres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+.filtres .field {
+  margin: 0;
+}
+.resultats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.groupe {
+  margin-bottom: 26px;
+}
+.groupe-titre {
+  font-size: 20px;
+  margin: 0 0 6px;
+  padding-left: 10px;
+  border-left: 5px solid var(--blue);
+}
+.sous-titre {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--mute);
+  margin: 14px 0 8px;
+}

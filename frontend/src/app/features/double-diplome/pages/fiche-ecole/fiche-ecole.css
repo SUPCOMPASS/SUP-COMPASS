@@ -23,3 +23,18 @@ dd {
 .maj {
   margin-top: 24px;
 }
+
+.domaines {
+  margin: 4px 0 16px;
+}
+.programmes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 420px) {
+  .programmes {
+    grid-template-columns: 1fr;
+  }
+}

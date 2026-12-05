@@ -1,0 +1,2708 @@
+[
+ {
+  "id": "ia-cy",
+  "nom": "IA + Cyber",
+  "resume": "Détecter les attaques avec l'IA et sécuriser les systèmes d'IA.",
+  "domaines": [
+   "ia",
+   "cy"
+  ],
+  "metiers": [
+   "ia-gouvernance",
+   "ia-confiance",
+   "cy-cti",
+   "sm-biometrie"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 1
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 3,
+    "fort": 0
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INF01-01",
+   "MDI03-01",
+   "MDI01-01",
+   "INF02-01",
+   "INFSCS04-03"
+  ],
+  "optionsSupcom": [
+   "CySed",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "eurecom-dd-master",
+   "uni-passau-dd",
+   "unitn-dd",
+   "univ-rennes-dd"
+  ],
+  "filieres": [
+   "telecom-paris-dd:MITRO",
+   "imt-atlantique-dd:Computer science and networks",
+   "univ-rennes-dd:ICS"
+  ],
+  "prerequis": [
+   "Probabilités et statistiques",
+   "Algèbre linéaire",
+   "Réseaux IP",
+   "Systèmes d'exploitation (Linux)"
+  ]
+ },
+ {
+  "id": "ia-cl",
+  "nom": "IA + Cloud (MLOps)",
+  "resume": "Mettre les modèles d'IA en production à grande échelle.",
+  "domaines": [
+   "ia",
+   "cl"
+  ],
+  "metiers": [
+   "ia-ml-engineer",
+   "ia-data-engineer",
+   "ia-mlops",
+   "ia-architecte",
+   "cl-hpc"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 5,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 2
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 5
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INF04-01",
+   "MDI03-01",
+   "INF02-01",
+   "INF01-01",
+   "MDI01-01"
+  ],
+  "optionsSupcom": [
+   "AIM",
+   "MIT"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "imt-atlantique-dd:Computer science and networks",
+   "unitn-dd:Big data",
+   "esigelec-mnd:BDTN",
+   "inp-toulouse-mnd:Infrastructure du Big Data et IoT"
+  ],
+  "prerequis": [
+   "Probabilités et statistiques",
+   "Algèbre linéaire",
+   "Linux et programmation système",
+   "Réseaux IP"
+  ]
+ },
+ {
+  "id": "ia-gl",
+  "nom": "IA & Data + Génie logiciel & Développement",
+  "resume": "Métiers à cheval sur les deux domaines.",
+  "domaines": [
+   "ia",
+   "gl"
+  ],
+  "metiers": [
+   "ia-bi",
+   "ia-agents"
+  ],
+  "nommee": false,
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "fort",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INF02-01",
+   "INF01-01",
+   "INF04-01",
+   "MDI03-01",
+   "INF03-01"
+  ],
+  "optionsSupcom": [
+   "AIM",
+   "SIA"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "uni-passau-dd"
+  ],
+  "filieres": [
+   "telecom-paris-mnd:Enseignements : bases de données, entrepreneuriat et innovation numérique, fondements des algorithmes, imagerie médicale, traitement des images, machine learning, programmation avancée, statistiques",
+   "imt-atlantique-dd:Computer science and networks",
+   "offenburg-mnd:Database systems, data mining lab"
+  ],
+  "prerequis": [
+   "Probabilités et statistiques",
+   "Algèbre linéaire",
+   "Algorithmique et programmation",
+   "Bases de données et système"
+  ]
+ },
+ {
+  "id": "ia-em",
+  "nom": "IA & Data + Électronique & Systèmes embarqués",
+  "resume": "Métiers à cheval sur les deux domaines.",
+  "domaines": [
+   "ia",
+   "em"
+  ],
+  "metiers": [
+   "em-adas",
+   "iot-edge-ai",
+   "iot-robotique"
+  ],
+  "nommee": false,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INF01-01",
+   "MDI03-01",
+   "INF02-01",
+   "MDI01-01",
+   "ELC02-01"
+  ],
+  "optionsSupcom": [
+   "AIM",
+   "SIA"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "uni-passau-dd"
+  ],
+  "filieres": [
+   "uni-passau-dd:Intelligent Technical Systems",
+   "ensta-paris-mnd:Robotique"
+  ],
+  "prerequis": [
+   "Probabilités et statistiques",
+   "Algèbre linéaire",
+   "Électronique analogique et numérique",
+   "Langage C"
+  ]
+ },
+ {
+  "id": "ia-iot",
+  "nom": "IA + Objets et robots",
+  "resume": "IA embarquée, robotique, industrie 4.0.",
+  "domaines": [
+   "ia",
+   "iot"
+  ],
+  "metiers": [
+   "iot-edge-ai",
+   "iot-industrie",
+   "iot-robotique"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "MDI03-01",
+   "MDI02-01",
+   "MDI01-01",
+   "ELC02-01",
+   "INF04-01"
+  ],
+  "optionsSupcom": [
+   "AIM",
+   "SIA"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "eurecom-dd-master",
+   "uni-passau-dd"
+  ],
+  "filieres": [
+   "imt-atlantique-dd:Healthcare engineering",
+   "uni-passau-dd:Intelligent Technical Systems",
+   "ensta-paris-mnd:Robotique",
+   "inp-toulouse-mnd:Infrastructure du Big Data et IoT"
+  ],
+  "prerequis": [
+   "Probabilités et statistiques",
+   "Algèbre linéaire",
+   "Technologies de traitement embarqué",
+   "Réseaux IP"
+  ]
+ },
+ {
+  "id": "ia-sm",
+  "nom": "IA + Image et signal",
+  "resume": "Vision, imagerie médicale, parole.",
+  "domaines": [
+   "ia",
+   "sm"
+  ],
+  "metiers": [
+   "em-adas",
+   "sm-vision",
+   "sm-medical",
+   "sm-geomatique",
+   "sm-biometrie",
+   "sm-audio"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 6,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 2,
+    "moyen": 4,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 2,
+    "fort": 1
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   "MDI01-01",
+   "MDI02-01",
+   "MDI03-01",
+   "INF04-01",
+   "INF01-01"
+  ],
+  "optionsSupcom": [
+   "SIA",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "telecom-paris-dd:IMA",
+   "telecom-paris-dd:SPAI",
+   "telecom-paris-mnd:Enseignements : bases de données, entrepreneuriat et innovation numérique, fondements des algorithmes, imagerie médicale, traitement des images, machine learning, programmation avancée, statistiques",
+   "imt-atlantique-dd:Healthcare engineering",
+   "unitn-dd:Deep learning / computer vision",
+   "unitn-mnd:Human machine dialogue, advanced computer vision, data mining, sensing and radar technologies, deep learning"
+  ],
+  "prerequis": [
+   "Probabilités et statistiques",
+   "Algèbre linéaire",
+   "Optimisation et signal",
+   "Mathématiques et probabilités"
+  ]
+ },
+ {
+  "id": "ia-mq",
+  "nom": "IA + Mathématiques",
+  "resume": "Les fondements statistiques et l'optimisation derrière l'IA ; voie recherche.",
+  "domaines": [
+   "ia",
+   "mq"
+  ],
+  "metiers": [
+   "ia-data-scientist",
+   "ia-chercheur",
+   "cl-hpc",
+   "mq-ro",
+   "mq-supply",
+   "mq-stochastique",
+   "mq-quant",
+   "mq-risques",
+   "mq-quantique"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 9,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 8,
+    "fort": 1
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 5,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 4,
+    "fort": 5
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "fort",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   "MDI03-01",
+   "MDI01-01",
+   "MDI02-01",
+   "INF01-01",
+   "INF04-01"
+  ],
+  "optionsSupcom": [
+   "AIM",
+   "SIA"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "telecom-paris-dd:MACS",
+   "telecom-paris-dd:MITRO",
+   "telecom-paris-dd:MODS",
+   "telecom-paris-dd:DSAI",
+   "telecom-paris-mnd:Enseignements : bases de données, entrepreneuriat et innovation numérique, fondements des algorithmes, imagerie médicale, traitement des images, machine learning, programmation avancée, statistiques",
+   "telecom-sudparis-dd:Data Science",
+   "unitn-dd:Intelligent optimization for data science",
+   "ensta-paris-mnd:Sciences de l'optimisation et des données",
+   "unipd-mnd:Machine learning, human data analytics, neural networks and deep learning, scientific computing with Python, reinforcement learning",
+   "bilkent-mnd:Dynamic and social network analysis, machine learning, statistical learning, neural networks, linear system theory"
+  ],
+  "prerequis": [
+   "Probabilités et statistiques",
+   "Algèbre linéaire",
+   "Mathématiques pour les TIC",
+   "Probabilités et processus aléatoires"
+  ]
+ },
+ {
+  "id": "ia-mi",
+  "nom": "IA & Data + Management",
+  "resume": "Une base technique avec gestion de projet, produit, conseil ou entrepreneuriat.",
+  "domaines": [
+   "ia",
+   "mi"
+  ],
+  "metiers": [
+   "ia-architecte",
+   "ia-confiance",
+   "mq-supply"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 1
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "SCS03-01",
+   "MDI03-01",
+   "SCS01-01",
+   "SCS02-01",
+   "MDI01-01"
+  ],
+  "optionsSupcom": [
+   "MIT",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "telecom-paris-dd:MODS",
+   "telecom-paris-mnd:Enseignements : bases de données, entrepreneuriat et innovation numérique, fondements des algorithmes, imagerie médicale, traitement des images, machine learning, programmation avancée, statistiques"
+  ],
+  "prerequis": [
+   "Probabilités et statistiques",
+   "Algèbre linéaire",
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux"
+  ]
+ },
+ {
+  "id": "cy-cl",
+  "nom": "Cyber + Cloud (DevSecOps)",
+  "resume": "Sécuriser le cloud et la chaîne de déploiement.",
+  "domaines": [
+   "cy",
+   "cl"
+  ],
+  "metiers": [
+   "cy-detection",
+   "cy-appsec",
+   "cy-cloud"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INF01-01",
+   "RES02-01",
+   "INF02-01",
+   "INF04-01",
+   "INFSCS04-03"
+  ],
+  "optionsSupcom": [
+   "CySed",
+   "MIT"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "imt-atlantique-dd:Computer science and networks",
+   "telecom-sudparis-dd:Computer Science"
+  ],
+  "prerequis": [
+   "Réseaux IP",
+   "Systèmes d'exploitation (Linux)",
+   "Linux et programmation système",
+   "Réseaux IP"
+  ]
+ },
+ {
+  "id": "cy-gl",
+  "nom": "Cybersécurité + Génie logiciel & Développement",
+  "resume": "Métiers à cheval sur les deux domaines.",
+  "domaines": [
+   "cy",
+   "gl"
+  ],
+  "metiers": [
+   "cy-appsec",
+   "cy-blockchain",
+   "gl-monetique"
+  ],
+  "nommee": false,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INF01-01",
+   "INF02-01",
+   "INF03-01",
+   "INFSCS04-03",
+   "INF04-01"
+  ],
+  "optionsSupcom": [
+   "CySed",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "uni-passau-dd"
+  ],
+  "filieres": [
+   "imt-atlantique-dd:Computer science and networks",
+   "telecom-sudparis-dd:Computer Science"
+  ],
+  "prerequis": [
+   "Réseaux IP",
+   "Systèmes d'exploitation (Linux)",
+   "Algorithmique et programmation",
+   "Bases de données et système"
+  ]
+ },
+ {
+  "id": "cy-rt",
+  "nom": "Cyber + Réseaux",
+  "resume": "Sécurité des réseaux d'opérateurs et d'entreprises.",
+  "domaines": [
+   "cy",
+   "rt"
+  ],
+  "metiers": [
+   "cy-reseau"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 1,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "RES02-01",
+   "RES03-01",
+   "RES01-01",
+   "ELC03-01",
+   "INFSCS04-03"
+  ],
+  "optionsSupcom": [
+   "CySed",
+   "SysTIC"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "eurecom-dd-master",
+   "uni-passau-dd",
+   "unitn-dd",
+   "univ-rennes-dd"
+  ],
+  "filieres": [
+   "imt-atlantique-dd:Computer science and networks",
+   "univ-rennes-dd:ICS"
+  ],
+  "prerequis": [
+   "Réseaux IP",
+   "Systèmes d'exploitation (Linux)",
+   "Fondements des réseaux",
+   "Réseaux IP"
+  ]
+ },
+ {
+  "id": "cy-em",
+  "nom": "Cybersécurité + Électronique & Systèmes embarqués",
+  "resume": "Métiers à cheval sur les deux domaines.",
+  "domaines": [
+   "cy",
+   "em"
+  ],
+  "metiers": [
+   "cy-reverse",
+   "cy-embarque"
+  ],
+  "nommee": false,
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INF01-01",
+   "ELC02-01",
+   "INF02-01",
+   "INFSCS04-03",
+   "ELC01-01"
+  ],
+  "optionsSupcom": [
+   "CySed",
+   "SysTIC"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "uni-passau-dd"
+  ],
+  "filieres": [],
+  "prerequis": [
+   "Réseaux IP",
+   "Systèmes d'exploitation (Linux)",
+   "Électronique analogique et numérique",
+   "Langage C"
+  ]
+ },
+ {
+  "id": "cy-iot",
+  "nom": "Cyber + IoT et industrie",
+  "resume": "Sécurité des objets connectés et des systèmes industriels.",
+  "domaines": [
+   "cy",
+   "iot"
+  ],
+  "metiers": [
+   "cy-ot",
+   "cy-embarque"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "ELC02-01",
+   "INFSCS04-03",
+   "INF01-01",
+   "RES01-01",
+   "RES02-01"
+  ],
+  "optionsSupcom": [
+   "CySed",
+   "SysTIC"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "eurecom-dd-master",
+   "uni-passau-dd"
+  ],
+  "filieres": [
+   "esigelec-mnd:CERT"
+  ],
+  "prerequis": [
+   "Réseaux IP",
+   "Systèmes d'exploitation (Linux)",
+   "Technologies de traitement embarqué",
+   "Réseaux IP"
+  ]
+ },
+ {
+  "id": "cy-mq",
+  "nom": "Cyber + Cryptographie mathématique",
+  "resume": "Cryptographie, post-quantique, blockchain.",
+  "domaines": [
+   "cy",
+   "mq"
+  ],
+  "metiers": [
+   "cy-crypto",
+   "cy-blockchain",
+   "mq-qkd",
+   "mq-pqc"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 3,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 1,
+    "fort": 0
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INFSCS04-03",
+   "MDI01-01",
+   "INF01-01",
+   "MDI03-01",
+   "MDI02-01"
+  ],
+  "optionsSupcom": [
+   "CySed",
+   "MIT"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "telecom-paris-dd:MITRO",
+   "telecom-paris-dd:ACCQ"
+  ],
+  "prerequis": [
+   "Réseaux IP",
+   "Systèmes d'exploitation (Linux)",
+   "Mathématiques pour les TIC",
+   "Probabilités et processus aléatoires"
+  ]
+ },
+ {
+  "id": "cy-mi",
+  "nom": "Cybersécurité + Management",
+  "resume": "Une base technique avec gestion de projet, produit, conseil ou entrepreneuriat.",
+  "domaines": [
+   "cy",
+   "mi"
+  ],
+  "metiers": [
+   "ia-confiance",
+   "cy-grc",
+   "cy-auditeur",
+   "cy-dpo",
+   "cy-rssi"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 5,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 4,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 3,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 4
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INFSCS04-03",
+   "SCS03-01",
+   "SCS01-01",
+   "SCS02-01",
+   "INF01-01"
+  ],
+  "optionsSupcom": [
+   "CySed",
+   "MIT"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "unitn-dd"
+  ],
+  "filieres": [],
+  "prerequis": [
+   "Réseaux IP",
+   "Systèmes d'exploitation (Linux)",
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux"
+  ]
+ },
+ {
+  "id": "cl-gl",
+  "nom": "Logiciel + Cloud",
+  "resume": "Plateformes, DevOps, applications à grande échelle.",
+  "domaines": [
+   "cl",
+   "gl"
+  ],
+  "metiers": [
+   "cy-appsec",
+   "cl-devops",
+   "cl-platform",
+   "gl-automatisation",
+   "gl-architecte",
+   "gl-integration"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 6,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 6,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 4,
+    "moyen": 1,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 4
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INF02-01",
+   "INF03-01",
+   "INF01-01",
+   "INF04-01",
+   "RES02-01"
+  ],
+  "optionsSupcom": [
+   "AIM",
+   "MIT"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "esigelec-dd-master"
+  ],
+  "filieres": [
+   "telecom-paris-dd:SLR",
+   "imt-atlantique-dd:Computer science and networks",
+   "telecom-sudparis-dd:Computer Science",
+   "esigelec-dd-master:ILTN",
+   "esigelec-mnd:ISN",
+   "inp-grenoble-mnd:Algorithmique répartie, distributed data, software testing"
+  ],
+  "prerequis": [
+   "Linux et programmation système",
+   "Réseaux IP",
+   "Algorithmique et programmation",
+   "Bases de données et système"
+  ]
+ },
+ {
+  "id": "cl-rt",
+  "nom": "Réseaux + Cloud",
+  "resume": "Datacenters, automatisation réseau, virtualisation des fonctions.",
+  "domaines": [
+   "cl",
+   "rt"
+  ],
+  "metiers": [
+   "cl-datacenter",
+   "rt-ran",
+   "rt-coeur",
+   "rt-ip",
+   "rt-netdevops",
+   "rt-sdn",
+   "rt-architecte"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 7,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 7,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 7,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 6
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "RES02-01",
+   "RES01-01",
+   "RES04-01",
+   "RES03-01",
+   "ELC03-01"
+  ],
+  "optionsSupcom": [
+   "MIT",
+   "SysTIC"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "telecom-paris-dd:GIN",
+   "imt-atlantique-dd:Computer science and networks",
+   "cnam-mnd:Infrastructures technologiques et nouveaux systèmes, network projects"
+  ],
+  "prerequis": [
+   "Linux et programmation système",
+   "Réseaux IP",
+   "Fondements des réseaux",
+   "Réseaux IP"
+  ]
+ },
+ {
+  "id": "cl-iot",
+  "nom": "Cloud & DevOps + IoT, Robotique & Systèmes cyber-physiques",
+  "resume": "Métiers à cheval sur les deux domaines.",
+  "domaines": [
+   "cl",
+   "iot"
+  ],
+  "metiers": [
+   "iot-architecte",
+   "iot-jumeau"
+  ],
+  "nommee": false,
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "RES04-01",
+   "INF04-01",
+   "ELC02-01",
+   "RES01-01",
+   "INF02-01"
+  ],
+  "optionsSupcom": [
+   "SysTIC",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "esigelec-dd-master"
+  ],
+  "filieres": [
+   "inp-toulouse-mnd:Infrastructure du Big Data et IoT"
+  ],
+  "prerequis": [
+   "Linux et programmation système",
+   "Réseaux IP",
+   "Technologies de traitement embarqué",
+   "Réseaux IP"
+  ]
+ },
+ {
+  "id": "cl-mq",
+  "nom": "Cloud + Calcul intensif",
+  "resume": "HPC, GPU, simulation.",
+  "domaines": [
+   "cl",
+   "mq"
+  ],
+  "metiers": [
+   "cl-hpc",
+   "iot-jumeau",
+   "mq-calcul"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 2,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "MDI03-01",
+   "MDI01-01",
+   "INF04-01",
+   "INF01-01",
+   "MDI02-01"
+  ],
+  "optionsSupcom": [
+   "MIT",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "hepia-mnd:Advanced cloud, cloud services and systems, parallel and distributed computing"
+  ],
+  "prerequis": [
+   "Linux et programmation système",
+   "Réseaux IP",
+   "Mathématiques pour les TIC",
+   "Probabilités et processus aléatoires"
+  ]
+ },
+ {
+  "id": "cl-mi",
+  "nom": "Cloud & DevOps + Management",
+  "resume": "Une base technique avec gestion de projet, produit, conseil ou entrepreneuriat.",
+  "domaines": [
+   "cl",
+   "mi"
+  ],
+  "metiers": [
+   "ia-architecte",
+   "cl-architecte",
+   "cl-finops"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "fort",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 2
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "SCS03-01",
+   "INF04-01",
+   "SCS01-01",
+   "SCS02-01",
+   "RES01-01"
+  ],
+  "optionsSupcom": [
+   "MIT",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "unitn-dd"
+  ],
+  "filieres": [],
+  "prerequis": [
+   "Linux et programmation système",
+   "Réseaux IP",
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux"
+  ]
+ },
+ {
+  "id": "gl-sm",
+  "nom": "Génie logiciel & Développement + Signal, Image & Multimédia",
+  "resume": "Métiers à cheval sur les deux domaines.",
+  "domaines": [
+   "gl",
+   "sm"
+  ],
+  "metiers": [
+   "sm-xr",
+   "sm-3d"
+  ],
+  "nommee": false,
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "fort",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 2
+   },
+   "risque": "fort",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 2
+   },
+   "avenir": "faible",
+   "avenirRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INF03-01",
+   "INF02-01",
+   "INF01-01",
+   "MDI01-01",
+   "MDI02-01"
+  ],
+  "optionsSupcom": [
+   "SIA",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd"
+  ],
+  "filieres": [
+   "telecom-paris-dd:IGR",
+   "telecom-paris-mnd:Enseignements : bases de données, entrepreneuriat et innovation numérique, fondements des algorithmes, imagerie médicale, traitement des images, machine learning, programmation avancée, statistiques"
+  ],
+  "prerequis": [
+   "Algorithmique et programmation",
+   "Bases de données et système",
+   "Optimisation et signal",
+   "Mathématiques et probabilités"
+  ]
+ },
+ {
+  "id": "gl-mi",
+  "nom": "Génie logiciel & Développement + Management",
+  "resume": "Une base technique avec gestion de projet, produit, conseil ou entrepreneuriat.",
+  "domaines": [
+   "gl",
+   "mi"
+  ],
+  "metiers": [
+   "gl-erp"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 1,
+   "exposition": "fort",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 1
+   },
+   "risque": "fort",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 1
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 0
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "INF03-01",
+   "SCS02-01",
+   "SCS03-01",
+   "INF02-01",
+   "SCS01-01"
+  ],
+  "optionsSupcom": [
+   "MIT",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd"
+  ],
+  "filieres": [
+   "telecom-paris-mnd:Enseignements : bases de données, entrepreneuriat et innovation numérique, fondements des algorithmes, imagerie médicale, traitement des images, machine learning, programmation avancée, statistiques"
+  ],
+  "prerequis": [
+   "Algorithmique et programmation",
+   "Bases de données et système",
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux"
+  ]
+ },
+ {
+  "id": "rt-rf",
+  "nom": "Radio + Réseaux",
+  "resume": "5G/6G, satellite, fibre.",
+  "domaines": [
+   "rt",
+   "rf"
+  ],
+  "metiers": [
+   "rt-radio",
+   "rt-optim",
+   "rt-ran",
+   "rt-fibre",
+   "rt-regulation",
+   "rf-satellite",
+   "rf-optique",
+   "sm-signal"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 8,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 7,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 5,
+    "moyen": 2,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 5
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "ELC03-01",
+   "RES03-01",
+   "MDI01-01",
+   "RES02-01",
+   "MDI02-01"
+  ],
+  "optionsSupcom": [
+   "SysTIC",
+   "CySed"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd",
+   "eurecom-dd-master",
+   "centralesupelec-dd",
+   "univ-rennes-dd"
+  ],
+  "filieres": [
+   "telecom-paris-dd:TELECOM",
+   "imt-atlantique-dd:Electrical engineering / robotics, electronics, automation, telecommunication and embedded systems",
+   "telecom-sudparis-dd:Electrical Engineering",
+   "eurecom-dd-master:MRT-ICS",
+   "centralesupelec-dd:SAR",
+   "univ-rennes-dd:ICS",
+   "inp-toulouse-mnd:Télécom sans fil et objets connectés"
+  ],
+  "prerequis": [
+   "Fondements des réseaux",
+   "Réseaux IP",
+   "Électromagnétisme",
+   "Circuits et systèmes électroniques et hyperfréquences"
+  ]
+ },
+ {
+  "id": "rt-iot",
+  "nom": "Réseaux & Télécoms + IoT, Robotique & Systèmes cyber-physiques",
+  "resume": "Métiers à cheval sur les deux domaines.",
+  "domaines": [
+   "rt",
+   "iot"
+  ],
+  "metiers": [
+   "iot-ingenieur",
+   "iot-smartgrid",
+   "iot-smartcity"
+  ],
+  "nommee": false,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 2,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "RES03-01",
+   "RES01-01",
+   "RES02-01",
+   "RES04-01",
+   "ELC02-01"
+  ],
+  "optionsSupcom": [
+   "SysTIC",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "eurecom-dd-master",
+   "uni-passau-dd"
+  ],
+  "filieres": [
+   "telecom-paris-dd:RIO",
+   "imt-atlantique-dd:Electrical engineering / robotics, electronics, automation, telecommunication and embedded systems",
+   "eurecom-dd-master:MRT-IOT",
+   "inp-toulouse-mnd:Télécom sans fil et objets connectés",
+   "offenburg-mnd:Mobile communications, computer networks, information theory and coding",
+   "inp-grenoble-mnd:Architecture de services et IoT, WLAN and IoT"
+  ],
+  "prerequis": [
+   "Fondements des réseaux",
+   "Réseaux IP",
+   "Technologies de traitement embarqué",
+   "Réseaux IP"
+  ]
+ },
+ {
+  "id": "rt-sm",
+  "nom": "Réseaux & Télécoms + Signal, Image & Multimédia",
+  "resume": "Métiers à cheval sur les deux domaines.",
+  "domaines": [
+   "rt",
+   "sm"
+  ],
+  "metiers": [
+   "sm-signal",
+   "sm-broadcast"
+  ],
+  "nommee": false,
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 1
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   "MDI01-01",
+   "MDI02-01",
+   "ELC03-01",
+   "RES02-01",
+   "RES03-01"
+  ],
+  "optionsSupcom": [
+   "SIA",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "unitn-dd"
+  ],
+  "filieres": [],
+  "prerequis": [
+   "Fondements des réseaux",
+   "Réseaux IP",
+   "Optimisation et signal",
+   "Mathématiques et probabilités"
+  ]
+ },
+ {
+  "id": "rt-mi",
+  "nom": "Réseaux & Télécoms + Management",
+  "resume": "Une base technique avec gestion de projet, produit, conseil ou entrepreneuriat.",
+  "domaines": [
+   "rt",
+   "mi"
+  ],
+  "metiers": [
+   "rt-avant-vente",
+   "rt-regulation"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "RES01-01",
+   "RES02-01",
+   "SCS03-01",
+   "RES03-01",
+   "ELC03-01"
+  ],
+  "optionsSupcom": [
+   "MIT",
+   "SysTIC"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "esigelec-mnd:IA-IR"
+  ],
+  "prerequis": [
+   "Fondements des réseaux",
+   "Réseaux IP",
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux"
+  ]
+ },
+ {
+  "id": "rf-em",
+  "nom": "Électronique + Radiofréquences",
+  "resume": "Circuits RF, FPGA, CEM.",
+  "domaines": [
+   "rf",
+   "em"
+  ],
+  "metiers": [
+   "rf-ingenieur",
+   "rf-rfic",
+   "rf-cem",
+   "em-fpga",
+   "iot-drones"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 5,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 4,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 5,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "fort",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   "ELC01-01",
+   "ELC02-01",
+   "ELC03-01",
+   "RES04-01",
+   "INF01-01"
+  ],
+  "optionsSupcom": [
+   "SysTIC",
+   "SIA"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "telecom-sudparis-dd"
+  ],
+  "filieres": [
+   "imt-atlantique-dd:Electrical engineering / robotics, electronics, automation, telecommunication and embedded systems",
+   "telecom-sudparis-dd:Electrical Engineering"
+  ],
+  "prerequis": [
+   "Électromagnétisme",
+   "Circuits et systèmes électroniques et hyperfréquences",
+   "Électronique analogique et numérique",
+   "Langage C"
+  ]
+ },
+ {
+  "id": "rf-sm",
+  "nom": "Radio + Signal",
+  "resume": "Radar, navigation, traitement du signal.",
+  "domaines": [
+   "rf",
+   "sm"
+  ],
+  "metiers": [
+   "rf-radar",
+   "rf-gnss",
+   "sm-signal"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   "MDI01-01",
+   "ELC03-01",
+   "MDI02-01",
+   "ELC01-01",
+   "ELC02-01"
+  ],
+  "optionsSupcom": [
+   "SIA",
+   "SysTIC"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd"
+  ],
+  "filieres": [
+   "unitn-mnd:Human machine dialogue, advanced computer vision, data mining, sensing and radar technologies, deep learning"
+  ],
+  "prerequis": [
+   "Électromagnétisme",
+   "Circuits et systèmes électroniques et hyperfréquences",
+   "Optimisation et signal",
+   "Mathématiques et probabilités"
+  ]
+ },
+ {
+  "id": "rf-mi",
+  "nom": "Radiofréquences, Optique & Spatial + Management",
+  "resume": "Une base technique avec gestion de projet, produit, conseil ou entrepreneuriat.",
+  "domaines": [
+   "rf",
+   "mi"
+  ],
+  "metiers": [
+   "rt-regulation"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 1,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 0
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   "SCS03-01",
+   "ELC03-01",
+   "SCS01-01",
+   "SCS02-01",
+   "ELC01-01"
+  ],
+  "optionsSupcom": [
+   "SysTIC",
+   "MIT"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd"
+  ],
+  "filieres": [],
+  "prerequis": [
+   "Électromagnétisme",
+   "Circuits et systèmes électroniques et hyperfréquences",
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux"
+  ]
+ },
+ {
+  "id": "em-iot",
+  "nom": "Embarqué + IoT",
+  "resume": "Objets connectés, edge, robots.",
+  "domaines": [
+   "em",
+   "iot"
+  ],
+  "metiers": [
+   "cy-embarque",
+   "em-logiciel",
+   "em-ve",
+   "iot-ingenieur",
+   "iot-edge-ai",
+   "iot-scada",
+   "iot-robotique",
+   "iot-drones"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 8,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 7,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 8,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 7
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "ELC02-01",
+   "ELC01-01",
+   "RES04-01",
+   "INF01-01",
+   "INF02-01"
+  ],
+  "optionsSupcom": [
+   "SysTIC",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "uni-passau-dd",
+   "esigelec-dd-master"
+  ],
+  "filieres": [
+   "telecom-paris-dd:SE",
+   "imt-atlantique-dd:Electrical engineering / robotics, electronics, automation, telecommunication and embedded systems",
+   "uni-passau-dd:Intelligent Technical Systems",
+   "esigelec-dd-master:SEE",
+   "ensta-paris-mnd:Robotique",
+   "cnam-mnd:Internet of things, embedded systems applications"
+  ],
+  "prerequis": [
+   "Électronique analogique et numérique",
+   "Langage C",
+   "Technologies de traitement embarqué",
+   "Réseaux IP"
+  ]
+ },
+ {
+  "id": "em-mi",
+  "nom": "Électronique & Systèmes embarqués + Management",
+  "resume": "Une base technique avec gestion de projet, produit, conseil ou entrepreneuriat.",
+  "domaines": [
+   "em",
+   "mi"
+  ],
+  "metiers": [
+   "mi-chef-projet",
+   "mi-avant-vente",
+   "mi-product"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "SCS03-01",
+   "SCS01-01",
+   "SCS02-01",
+   "ELC02-01",
+   "ELC01-01"
+  ],
+  "optionsSupcom": [
+   "MIT",
+   "SysTIC"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd"
+  ],
+  "filieres": [],
+  "prerequis": [
+   "Électronique analogique et numérique",
+   "Langage C",
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux"
+  ]
+ },
+ {
+  "id": "iot-mq",
+  "nom": "IoT + Modélisation",
+  "resume": "Jumeaux numériques, simulation.",
+  "domaines": [
+   "iot",
+   "mq"
+  ],
+  "metiers": [
+   "iot-jumeau"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 1,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "ELC02-01",
+   "MDI02-01",
+   "MDI01-01",
+   "MDI03-01",
+   "RES04-01"
+  ],
+  "optionsSupcom": [
+   "SysTIC",
+   "AIM"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd"
+  ],
+  "filieres": [
+   "imt-atlantique-dd:Energy, nuclear and environmental engineering",
+   "offenburg-mnd:Mobile communications, computer networks, information theory and coding"
+  ],
+  "prerequis": [
+   "Technologies de traitement embarqué",
+   "Réseaux IP",
+   "Mathématiques pour les TIC",
+   "Probabilités et processus aléatoires"
+  ]
+ },
+ {
+  "id": "iot-mi",
+  "nom": "IoT, Robotique & Systèmes cyber-physiques + Management",
+  "resume": "Une base technique avec gestion de projet, produit, conseil ou entrepreneuriat.",
+  "domaines": [
+   "iot",
+   "mi"
+  ],
+  "metiers": [
+   "mi-chef-projet",
+   "mi-avant-vente",
+   "mi-product"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "SCS03-01",
+   "SCS01-01",
+   "SCS02-01",
+   "ELC02-01",
+   "INFSCS04-03"
+  ],
+  "optionsSupcom": [
+   "MIT",
+   "SysTIC"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd"
+  ],
+  "filieres": [],
+  "prerequis": [
+   "Technologies de traitement embarqué",
+   "Réseaux IP",
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux"
+  ]
+ },
+ {
+  "id": "sm-mi",
+  "nom": "Signal, Image & Multimédia + Management",
+  "resume": "Une base technique avec gestion de projet, produit, conseil ou entrepreneuriat.",
+  "domaines": [
+   "sm",
+   "mi"
+  ],
+  "metiers": [
+   "mi-chef-projet",
+   "mi-avant-vente",
+   "mi-product"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "SCS03-01",
+   "SCS01-01",
+   "SCS02-01",
+   "MDI01-01",
+   "MDI02-01"
+  ],
+  "optionsSupcom": [
+   "SIA",
+   "MIT"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "telecom-paris-mnd:Enseignements : bases de données, entrepreneuriat et innovation numérique, fondements des algorithmes, imagerie médicale, traitement des images, machine learning, programmation avancée, statistiques"
+  ],
+  "prerequis": [
+   "Optimisation et signal",
+   "Mathématiques et probabilités",
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux"
+  ]
+ },
+ {
+  "id": "mq-mi",
+  "nom": "Mathématiques appliquées, Modélisation & Quantique + Management",
+  "resume": "Une base technique avec gestion de projet, produit, conseil ou entrepreneuriat.",
+  "domaines": [
+   "mq",
+   "mi"
+  ],
+  "metiers": [
+   "mq-supply",
+   "mi-strategie"
+  ],
+  "nommee": true,
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   "SCS03-01",
+   "MDI01-01",
+   "SCS01-01",
+   "SCS02-01",
+   "MDI03-01"
+  ],
+  "optionsSupcom": [
+   "MIT",
+   "SIA"
+  ],
+  "doublesDiplomes": [
+   "telecom-paris-dd",
+   "imt-atlantique-dd",
+   "unitn-dd"
+  ],
+  "filieres": [
+   "telecom-paris-dd:MODS",
+   "telecom-paris-mnd:Enseignements : bases de données, entrepreneuriat et innovation numérique, fondements des algorithmes, imagerie médicale, traitement des images, machine learning, programmation avancée, statistiques",
+   "imt-atlantique-dd:Industrial engineering and organizations"
+  ],
+  "prerequis": [
+   "Mathématiques pour les TIC",
+   "Probabilités et processus aléatoires",
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux"
+  ]
+ }
+]

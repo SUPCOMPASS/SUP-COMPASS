@@ -1,22 +1,27 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, firstValueFrom } from 'rxjs';
+import { Observable, TimeoutError, firstValueFrom, timeout } from 'rxjs';
 import { API_URL } from '../config/api.config';
 
 type Params = Record<string, string | number | boolean>;
 
-/** Erreur d'API avec un message lisible par l'utilisateur et le code HTTP. */
+/** Au-delà, la requête est abandonnée et la page propose « Réessayer ». */
+const DELAI_MS = 10_000;
+
+/** Erreur d'API : message lisible, code HTTP, code d'erreur de l'API et détails par champ. */
 export class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    readonly code = '',
+    readonly details: { champ: string; message: string }[] = [],
   ) {
     super(message);
   }
 }
 
 /**
- * Point d'accès unique à l'API REST (mock API json-server pour l'instant).
+ * Point d'accès unique à l'API REST (backend Express).
  * Renvoie des promesses pour s'utiliser simplement avec async / await dans les services.
  */
 @Injectable({ providedIn: 'root' })
@@ -54,25 +59,33 @@ export class ApiService {
 
   private async send<T>(request: Observable<T>): Promise<T> {
     try {
-      return await firstValueFrom(request);
+      return await firstValueFrom(request.pipe(timeout(DELAI_MS)));
     } catch (error) {
       throw toApiError(error);
     }
   }
 }
 
-/** Traduit une erreur HTTP en message compréhensible. */
+/** Traduit une erreur HTTP en message compréhensible. L'API répond { erreur, message, details? }. */
 export function toApiError(error: unknown): ApiError {
+  if (error instanceof TimeoutError) {
+    return new ApiError('Le serveur met trop de temps à répondre.', 0, 'DELAI_DEPASSE');
+  }
   if (!(error instanceof HttpErrorResponse)) {
     return new ApiError(error instanceof Error ? error.message : 'Une erreur est survenue.', 0);
   }
   if (error.status === 0) {
     return new ApiError(
-      'Le serveur ne répond pas. Vérifie que le mock API est lancé (npm start dans mock-api/).',
+      'Le serveur ne répond pas. Vérifie ta connexion, ou que l’API est lancée (npm run dev).',
       0,
+      'SERVEUR_INJOIGNABLE',
     );
   }
-  const message =
-    typeof error.error?.error === 'string' ? error.error.error : `Erreur ${error.status}.`;
-  return new ApiError(message, error.status);
+  const corps = error.error as {
+    erreur?: string;
+    message?: string;
+    details?: ApiError['details'];
+  } | null;
+  const message = typeof corps?.message === 'string' ? corps.message : `Erreur ${error.status}.`;
+  return new ApiError(message, error.status, corps?.erreur ?? '', corps?.details ?? []);
 }

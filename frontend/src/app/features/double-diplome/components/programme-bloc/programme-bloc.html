@@ -1,0 +1,158 @@
+@let p = programme();
+<article class="card programme">
+  <p class="type">
+    @if (estDD()) {
+      <app-info-bulle terme="double-diplome">Double diplôme</app-info-bulle>
+    } @else {
+      <app-info-bulle terme="mobilite">Mobilité</app-info-bulle>
+    }
+  </p>
+  <h2 class="card-title">{{ p.intitule }}</h2>
+
+  <dl class="essentiel">
+    <dt>Diplôme obtenu</dt>
+    <dd>{{ valeur(p.diplomeObtenu) }}</dd>
+    <dt>Entrée</dt>
+    <dd>{{ valeur(p.entree) }}</dd>
+    <dt>Durée</dt>
+    <dd>{{ valeur(p.dureeTexte) }}</dd>
+    <dt>Langue</dt>
+    <dd>{{ valeur(p.langue) }}</dd>
+    <dt>Places</dt>
+    <dd>{{ valeur(p.places) }}</dd>
+    <dt>Date limite</dt>
+    <dd>{{ valeur(deadline()) }}</dd>
+  </dl>
+
+  @if (domaines().length) {
+    <p class="domaines">
+      Prépare à :
+      @for (d of domaines(); track d.id; let last = $last) {
+        <a [routerLink]="['/domaines/domaine', d.id]">{{ d.nom }}</a>{{ last ? '' : ' · ' }}
+      }
+    </p>
+  }
+
+  @if (p.aCompleter.length) {
+    <p class="a-completer" role="note">
+      Informations encore à compléter : {{ p.aCompleter.join(', ') }}. Vérifie sur le site officiel.
+    </p>
+  }
+
+  @if (p.filieres.length) {
+    <details class="repli">
+      <summary>
+        <app-info-bulle terme="filiere">Filières</app-info-bulle>
+        <span class="compte">{{ p.filieres.length }}</span>
+      </summary>
+      <ul class="repli-corps filieres">
+        @for (f of p.filieres; track f.id) {
+          <li>
+            <span class="filiere-nom">{{ f.nom }}</span>
+            @if (f.code && f.code !== f.nom) {
+              <span class="tag">{{ f.code }}</span>
+            }
+            @if (f.groupe) {
+              <span class="hint">{{ f.groupe }}</span>
+            }
+            @if (f.description) {
+              <span class="hint description">{{ f.description }}</span>
+            }
+            @if (f.domaines.length) {
+              <span class="tags-row">
+                @for (d of f.domaines; track d) {
+                  <a class="tag" [routerLink]="['/domaines/domaine', d]">{{ nomDomaine(d) }}</a>
+                }
+              </span>
+            }
+          </li>
+        }
+      </ul>
+    </details>
+  }
+
+  @if (p.eligibilite.length || p.etapes.length || p.documents.length) {
+    <details class="repli">
+      <summary>Candidater</summary>
+      <div class="repli-corps">
+        @if (p.eligibilite.length) {
+          <h3 class="sous-titre">Conditions</h3>
+          <ul class="plain-list">
+            @for (x of p.eligibilite; track x) {
+              <li>{{ x }}</li>
+            }
+          </ul>
+        }
+        @if (p.etapes.length) {
+          <h3 class="sous-titre">Étapes</h3>
+          <ol class="plain-list">
+            @for (x of p.etapes; track x) {
+              <li>{{ x }}</li>
+            }
+          </ol>
+        }
+        @if (p.calendrier.length) {
+          <h3 class="sous-titre">Calendrier</h3>
+          <ul class="plain-list">
+            @for (c of p.calendrier; track c.etape) {
+              <li>{{ date(c.date) }} : {{ c.etape }}</li>
+            }
+          </ul>
+        }
+        @if (p.documents.length) {
+          <h3 class="sous-titre">Documents</h3>
+          <ul class="plain-list">
+            @for (x of p.documents; track x) {
+              <li>{{ x }}</li>
+            }
+          </ul>
+        }
+      </div>
+    </details>
+  }
+
+  @if (p.fraisScolarite || p.bourses.length || p.logement) {
+    <details class="repli">
+      <summary>Coût, bourses et logement</summary>
+      <div class="repli-corps">
+        <p><strong>Frais de scolarité :</strong> {{ valeur(p.fraisScolarite) }}</p>
+        @if (p.bourses.length) {
+          <ul class="plain-list">
+            @for (b of p.bourses; track b.type) {
+              <li>
+                <strong>{{ b.type }}</strong> : {{ b.detail }}
+              </li>
+            }
+          </ul>
+        }
+        @if (p.logement) {
+          <p><strong>Logement :</strong> {{ p.logement }}</p>
+        }
+      </div>
+    </details>
+  }
+
+  @if (p.notes.length || p.liens.length) {
+    <details class="repli">
+      <summary>Bon à savoir</summary>
+      <div class="repli-corps">
+        <ul class="plain-list">
+          @for (x of p.notes; track x) {
+            <li>{{ x }}</li>
+          }
+        </ul>
+        @if (p.liens.length) {
+          <ul class="plain-list">
+            @for (l of p.liens; track l.url) {
+              <li>
+                <a [href]="l.url" target="_blank" rel="noopener noreferrer"
+                  >{{ l.titre }}<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span> ↗</a
+                >
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </details>
+  }
+</article>

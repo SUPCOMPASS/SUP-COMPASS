@@ -1,0 +1,152 @@
+[
+ {
+  "id": "sia",
+  "sigle": "SIA",
+  "nom": "Smart Image Applications",
+  "ues": [
+   "MDI05-04",
+   "MDI05-05",
+   "MDI05-06",
+   "INF05-10",
+   "SCS05-07",
+   "PRJ05"
+  ],
+  "adequation": {
+   "ia": 42,
+   "cy": 0,
+   "cl": 2,
+   "gl": 11,
+   "rt": 0,
+   "rf": 0,
+   "em": 0,
+   "iot": 4,
+   "sm": 69,
+   "mq": 7,
+   "mi": 18
+  },
+  "domainesPrincipaux": [
+   "sm",
+   "ia"
+  ]
+ },
+ {
+  "id": "aim",
+  "sigle": "AIM",
+  "nom": "Applications des Informations Multimodales",
+  "ues": [
+   "MDI05-03",
+   "INF05-08",
+   "INF05-09",
+   "RES05-06",
+   "SCS05-06",
+   "PRJ05"
+  ],
+  "adequation": {
+   "ia": 51,
+   "cy": 0,
+   "cl": 20,
+   "gl": 16,
+   "rt": 0,
+   "rf": 0,
+   "em": 0,
+   "iot": 16,
+   "sm": 31,
+   "mq": 4,
+   "mi": 18
+  },
+  "domainesPrincipaux": [
+   "ia",
+   "sm"
+  ]
+ },
+ {
+  "id": "cysed",
+  "sigle": "CySed",
+  "nom": "Cyber Security and Defense",
+  "ues": [
+   "INF05-05",
+   "RES05-05",
+   "INF05-06",
+   "INF05-07",
+   "SCS05-05",
+   "PRJ05"
+  ],
+  "adequation": {
+   "ia": 4,
+   "cy": 98,
+   "cl": 9,
+   "gl": 2,
+   "rt": 11,
+   "rf": 0,
+   "em": 0,
+   "iot": 4,
+   "sm": 0,
+   "mq": 2,
+   "mi": 13
+  },
+  "domainesPrincipaux": [
+   "cy"
+  ]
+ },
+ {
+  "id": "mit",
+  "sigle": "MIT",
+  "nom": "Management de l'Innovation Technologique",
+  "ues": [
+   "MAN05-01",
+   "SCS05-02",
+   "MAN05-02",
+   "MDI05-01",
+   "INF05-01",
+   "PRJ05"
+  ],
+  "adequation": {
+   "ia": 35,
+   "cy": 7,
+   "cl": 29,
+   "gl": 4,
+   "rt": 0,
+   "rf": 0,
+   "em": 0,
+   "iot": 7,
+   "sm": 0,
+   "mq": 4,
+   "mi": 51
+  },
+  "domainesPrincipaux": [
+   "mi",
+   "ia",
+   "cl"
+  ]
+ },
+ {
+  "id": "systic",
+  "sigle": "SysTIC",
+  "nom": "Systèmes de Traitement Intelligent et Communicants",
+  "ues": [
+   "ELC05-01",
+   "ELC05-02",
+   "ELC05-03",
+   "ELC05-04",
+   "SCS05-01",
+   "PRJ05"
+  ],
+  "adequation": {
+   "ia": 9,
+   "cy": 0,
+   "cl": 2,
+   "gl": 0,
+   "rt": 22,
+   "rf": 36,
+   "em": 22,
+   "iot": 36,
+   "sm": 0,
+   "mq": 4,
+   "mi": 20
+  },
+  "domainesPrincipaux": [
+   "rf",
+   "iot"
+  ]
+ }
+]

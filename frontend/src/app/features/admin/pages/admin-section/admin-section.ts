@@ -1,12 +1,20 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Collection } from '../../../../core/services/collection';
-import { DataService, Ressource } from '../../../../core/services/data.service';
+import { DataService, RessourceAdmin } from '../../../../core/services/data.service';
 import { AsyncState } from '../../../../shared/components/async-state/async-state';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 
 type Row = { id: string } & Record<string, unknown>;
 type FieldKind = 'text' | 'textarea' | 'number' | 'list' | 'lines' | 'numbers' | 'select';
-type Field = { key: string; label: string; kind: FieldKind; options?: string[]; hint?: string };
+type Field = {
+  key: string;
+  label: string;
+  kind: FieldKind;
+  options?: string[];
+  hint?: string;
+  /** Champ facultatif : vide → null. */
+  optional?: boolean;
+};
 
 type SectionConfig = {
   titre: string;
@@ -15,7 +23,28 @@ type SectionConfig = {
   fields: Field[];
   /** Calcule l'identifiant d'un nouvel élément. */
   idFrom: (values: Record<string, string>) => string;
+  /** Valeurs des champs non affichés dans le formulaire, pour une création. */
+  nouveau?: (data: DataService) => Record<string, unknown>;
 };
+
+/** Lit une valeur, éventuellement imbriquée (« niveaux.avenir »). */
+function lire(row: Record<string, unknown>, key: string): unknown {
+  return key
+    .split('.')
+    .reduce<unknown>((v, k) => (v as Record<string, unknown> | undefined)?.[k], row);
+}
+
+/** Écrit une valeur, éventuellement imbriquée, sans modifier l'objet d'origine. */
+function ecrire(
+  row: Record<string, unknown>,
+  key: string,
+  value: unknown,
+): Record<string, unknown> {
+  const [tete, ...reste] = key.split('.') as [string, ...string[]];
+  if (!reste.length) return { ...row, [tete]: value };
+  const enfant = (row[tete] as Record<string, unknown> | undefined) ?? {};
+  return { ...row, [tete]: ecrire(enfant, reste.join('.'), value) };
+}
 
 const slug = (text: string) =>
   text
@@ -25,24 +54,52 @@ const slug = (text: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-const CONFIGS: Record<string, SectionConfig> = {
+const NIVEAUX = ['faible', 'moyen', 'fort'];
+const LIGNES = 'Un élément par ligne';
+
+const CONFIGS: Record<RessourceAdmin, SectionConfig> = {
   domaines: {
     titre: 'Domaines',
     singulier: 'domaine',
     colonnes: ['nom', 'resume'],
-    idFrom: (v) => slug(v['nom']),
+    // Identifiant court (8 caractères au maximum), ex. « ia », « cy ».
+    idFrom: (v) => slug(v['nom']).slice(0, 8).replace(/-$/, ''),
+    nouveau: (data) => ({
+      icone: 'compass',
+      couleur: '#1E3A8A',
+      statut: 'nouveau',
+      type: 'technique',
+      ordre: data.domaines.items().length + 1,
+      outils: [],
+      certifications: [],
+      clubs: [],
+      profilAmbitions: Array<number>(11).fill(0),
+    }),
     fields: [
       { key: 'nom', label: 'Nom', kind: 'text' },
       { key: 'resume', label: 'Résumé', kind: 'text' },
-      { key: 'description', label: 'Description', kind: 'textarea' },
+      { key: 'couleur', label: 'Couleur', kind: 'text', hint: 'Format #RRGGBB' },
+      { key: 'type', label: 'Type', kind: 'select', options: ['technique', 'passerelle'] },
+      { key: 'enBref', label: 'En bref', kind: 'lines', hint: 'Une phrase par ligne' },
+      {
+        key: 'tuVasAimerSi',
+        label: 'Tu vas aimer si…',
+        kind: 'lines',
+        hint: 'Une phrase par ligne',
+      },
       { key: 'prerequis', label: 'Prérequis', kind: 'list', hint: 'Séparés par des virgules' },
       { key: 'competences', label: 'Compétences', kind: 'list', hint: 'Séparées par des virgules' },
-      { key: 'debouches', label: 'Débouchés', kind: 'list', hint: 'Séparés par des virgules' },
       {
         key: 'profil',
-        label: 'Profil atlas',
+        label: 'Profil de compétences',
         kind: 'numbers',
-        hint: 'Une note de 0 à 5 par critère, séparées par des virgules',
+        hint: '8 notes de 0 à 5, séparées par des virgules (ordre des critères de l’Atlas)',
+      },
+      {
+        key: 'profilAmbitions',
+        label: 'Profil d’ambitions',
+        kind: 'numbers',
+        hint: '11 notes de 0 à 5, séparées par des virgules (ordre des ambitions)',
       },
     ],
   },
@@ -50,66 +107,149 @@ const CONFIGS: Record<string, SectionConfig> = {
     titre: 'Combinaisons',
     singulier: 'combinaison',
     colonnes: ['nom', 'domaines'],
-    idFrom: (v) => slug(v['nom']),
+    idFrom: (v) =>
+      slug(
+        v['domaines']
+          .split(',')
+          .map((d) => d.trim())
+          .join('-'),
+      ).slice(0, 20),
+    nouveau: () => ({ nommee: true }),
     fields: [
       { key: 'nom', label: 'Nom', kind: 'text' },
-      { key: 'domaines', label: 'Domaines (identifiants)', kind: 'list', hint: 'Ex. ia, cy' },
+      { key: 'domaines', label: 'Domaines (2 identifiants)', kind: 'list', hint: 'Ex. ia, cy' },
       { key: 'resume', label: 'Résumé', kind: 'text' },
       { key: 'prerequis', label: 'Prérequis', kind: 'list', hint: 'Séparés par des virgules' },
-      { key: 'debouches', label: 'Débouchés', kind: 'list', hint: 'Séparés par des virgules' },
+      {
+        key: 'metiers',
+        label: 'Métiers (identifiants)',
+        kind: 'list',
+        hint: 'Séparés par des virgules',
+      },
+    ],
+  },
+  metiers: {
+    titre: 'Métiers',
+    singulier: 'métier',
+    colonnes: ['nom', 'domainePrincipal', 'acces'],
+    idFrom: (v) => slug(`${v['domaines'].split(',')[0] ?? ''}-${v['nom']}`).slice(0, 40),
+    nouveau: () => ({
+      secteurs: [],
+      employeursTypes: [],
+      niveaux: {
+        demande: {
+          actuelle: { tn: 'moyen', eu: 'moyen', na: 'moyen', gcc: 'moyen' },
+          '2030': { tn: 'moyen', eu: 'moyen', na: 'moyen', gcc: 'moyen' },
+        },
+      },
+    }),
+    fields: [
+      { key: 'nom', label: 'Nom', kind: 'text' },
+      { key: 'resume', label: 'Résumé', kind: 'text' },
+      {
+        key: 'domaines',
+        label: 'Domaines (identifiants)',
+        kind: 'list',
+        hint: 'Le premier est le domaine principal. Ex. ia, cy',
+      },
+      { key: 'sousDomaine', label: 'Sous-domaine (identifiant)', kind: 'text' },
+      { key: 'isco', label: 'Code ISCO', kind: 'text', hint: '4 chiffres' },
+      {
+        key: 'acces',
+        label: 'Accès',
+        kind: 'select',
+        options: ['junior', 'expérimenté', 'doctorat'],
+      },
+      { key: 'niveaux.avenir', label: 'Avenir', kind: 'select', options: NIVEAUX },
+      { key: 'niveaux.risque', label: 'Risque', kind: 'select', options: NIVEAUX },
+      { key: 'niveaux.exposition', label: 'Exposition à l’IA', kind: 'select', options: NIVEAUX },
+      { key: 'missions', label: 'Missions', kind: 'lines', hint: LIGNES },
+      { key: 'competences', label: 'Compétences', kind: 'lines', hint: LIGNES },
     ],
   },
   parcours: {
     titre: 'Parcours',
     singulier: 'étape de parcours',
-    colonnes: ['cible', 'annee', 'titre'],
-    idFrom: (v) => `${slug(v['cible'])}-${v['annee'].toLowerCase()}`,
+    colonnes: ['cibleId', 'moment', 'titre'],
+    idFrom: (v) => `${slug(v['cibleId'])}-${slug(v['moment']).replace(/-/g, '')}`.slice(0, 24),
     fields: [
-      { key: 'cible', label: 'Domaine ou combinaison (identifiant)', kind: 'text' },
-      { key: 'annee', label: 'Année', kind: 'select', options: ['1A', '2A', '3A'] },
+      { key: 'cibleId', label: 'Domaine ou combinaison (identifiant)', kind: 'text' },
+      {
+        key: 'cibleType',
+        label: 'Type de cible',
+        kind: 'select',
+        options: ['domaine', 'combinaison'],
+      },
+      {
+        key: 'moment',
+        label: 'Moment',
+        kind: 'select',
+        options: ['1A', 'Début 2A', '2A', '3A', 'Après'],
+      },
+      { key: 'ordre', label: 'Ordre', kind: 'number' },
       { key: 'titre', label: 'Titre', kind: 'text' },
-      { key: 'contenu', label: 'Contenu', kind: 'lines', hint: 'Un élément par ligne' },
+      { key: 'contenu', label: 'Contenu', kind: 'lines', hint: LIGNES },
+      { key: 'ueCodes', label: 'UE conseillées (codes)', kind: 'list', hint: 'Ex. INF04-01' },
     ],
   },
   ecoles: {
     titre: 'Écoles',
     singulier: 'école',
-    colonnes: ['nom', 'pays', 'langue', 'deadline'],
-    idFrom: (v) => slug(v['nom']),
+    colonnes: ['nom', 'pays', 'types', 'rangMin', 'rangMax', 'deadline'],
+    idFrom: (v) => slug(v['nom']).slice(0, 30),
     fields: [
       { key: 'nom', label: 'Nom', kind: 'text' },
       { key: 'pays', label: 'Pays', kind: 'text' },
-      { key: 'langue', label: 'Langue', kind: 'text' },
-      { key: 'rangMin', label: 'Rang minimum', kind: 'number' },
-      { key: 'rangMax', label: 'Rang maximum', kind: 'number' },
-      { key: 'domaines', label: 'Domaines (identifiants)', kind: 'list', hint: 'Ex. ia, cy' },
-      { key: 'deadline', label: 'Date limite', kind: 'text' },
-      { key: 'programme', label: 'Programme', kind: 'text' },
-      { key: 'duree', label: 'Durée', kind: 'text' },
-      {
-        key: 'conditions',
-        label: 'Conditions d’admission',
-        kind: 'lines',
-        hint: 'Une condition par ligne',
-      },
-      { key: 'siteWeb', label: 'Site officiel', kind: 'text' },
+      { key: 'ville', label: 'Ville', kind: 'text', optional: true },
+      { key: 'rangMin', label: 'Rang minimum', kind: 'number', optional: true },
+      { key: 'rangMax', label: 'Rang maximum', kind: 'number', optional: true },
+      { key: 'deadline', label: 'Date limite', kind: 'text', optional: true },
+      { key: 'siteWeb', label: 'Site officiel', kind: 'text', optional: true, hint: 'https://…' },
     ],
   },
-  criteres: {
-    titre: 'Critères atlas',
-    singulier: 'critère',
-    colonnes: ['label', 'type'],
-    idFrom: (v) => slug(v['label']),
+  programmes: {
+    titre: 'Programmes',
+    singulier: 'programme',
+    colonnes: ['intitule', 'ecoleId', 'type'],
+    idFrom: (v) => `${slug(v['ecoleId'])}-${v['type'].toLowerCase()}`.slice(0, 40),
+    nouveau: () => ({ notes: [], aCompleter: [] }),
     fields: [
-      { key: 'label', label: 'Libellé', kind: 'text' },
-      { key: 'type', label: 'Type', kind: 'select', options: ['interet', 'disposition'] },
+      { key: 'ecoleId', label: 'École (identifiant)', kind: 'text' },
+      { key: 'type', label: 'Type', kind: 'select', options: ['DD', 'MND'] },
+      { key: 'intitule', label: 'Intitulé', kind: 'text' },
+      { key: 'diplomeObtenu', label: 'Diplôme obtenu', kind: 'text', optional: true },
+      { key: 'dureeTexte', label: 'Durée', kind: 'text', optional: true },
+      { key: 'langue', label: 'Langue', kind: 'text', optional: true },
+      { key: 'places', label: 'Places', kind: 'text', optional: true },
+      { key: 'fraisScolarite', label: 'Frais de scolarité', kind: 'text', optional: true },
+      { key: 'eligibilite', label: 'Éligibilité', kind: 'lines', hint: LIGNES },
+      { key: 'etapes', label: 'Étapes de candidature', kind: 'lines', hint: LIGNES },
+      { key: 'documents', label: 'Documents', kind: 'lines', hint: LIGNES },
+    ],
+  },
+  glossaire: {
+    titre: 'Glossaire',
+    singulier: 'terme',
+    colonnes: ['terme', 'categorie', 'court'],
+    idFrom: (v) => slug(v['terme']).slice(0, 40),
+    fields: [
+      { key: 'terme', label: 'Terme', kind: 'text' },
+      {
+        key: 'categorie',
+        label: 'Catégorie',
+        kind: 'select',
+        options: ['indicateur', 'region', 'structure', 'quiz', 'formation'],
+      },
+      { key: 'court', label: 'Infobulle (160 caractères au maximum)', kind: 'text' },
+      { key: 'detail', label: 'Détail', kind: 'textarea', optional: true },
     ],
   },
 };
 
 /**
  * Gestion générique (liste + ajout / modification / suppression) pilotée par la route `data.section`.
- * Chaque action appelle l'API (POST / PUT / DELETE) ; l'API vérifie que l'utilisateur est admin.
+ * Chaque action appelle l'API (/api/admin, POST / PUT / DELETE) ; l'API vérifie le rôle admin
+ * et valide les données (ses messages d'erreur s'affichent dans le formulaire).
  */
 @Component({
   selector: 'app-admin-section',
@@ -122,7 +262,7 @@ export class AdminSection {
 
   readonly section = input<string>('domaines');
 
-  protected readonly config = computed(() => CONFIGS[this.section()] ?? CONFIGS['domaines']);
+  protected readonly config = computed(() => CONFIGS[this.ressource()]);
   protected readonly rows = computed(() => this.collection().items());
 
   /** Élément en cours d'édition : id existant, 'new' pour une création, null si le formulaire est fermé. */
@@ -136,8 +276,8 @@ export class AdminSection {
   protected readonly listError = signal('');
   protected readonly notice = signal('');
 
-  private ressource(): Ressource {
-    return (this.section() in CONFIGS ? this.section() : 'domaines') as Ressource;
+  private ressource(): RessourceAdmin {
+    return (this.section() in CONFIGS ? this.section() : 'domaines') as RessourceAdmin;
   }
 
   private collection(): Collection<Row> {
@@ -146,8 +286,9 @@ export class AdminSection {
 
   /** Valeur d'une cellule du tableau (tableaux joints par des virgules). */
   protected cell(row: Row, key: string): string {
-    const value = row[key];
-    return Array.isArray(value) ? value.join(', ') : String(value ?? '');
+    const value = lire(row, key);
+    if (value === null || value === undefined) return '—';
+    return Array.isArray(value) ? value.join(', ') : String(value);
   }
 
   protected startNew(): void {
@@ -161,7 +302,7 @@ export class AdminSection {
     this.editing.set(row.id);
     const v: Record<string, string> = {};
     for (const f of this.config().fields) {
-      const raw = row[f.key];
+      const raw = lire(row, f.key);
       v[f.key] = Array.isArray(raw)
         ? raw.join(f.kind === 'lines' ? '\n' : ', ')
         : String(raw ?? '');
@@ -185,7 +326,12 @@ export class AdminSection {
     const v = this.values();
     const cfg = this.config();
     const vide = cfg.fields.find(
-      (f) => f.kind !== 'list' && f.kind !== 'lines' && f.kind !== 'numbers' && !v[f.key]?.trim(),
+      (f) =>
+        !f.optional &&
+        f.kind !== 'list' &&
+        f.kind !== 'lines' &&
+        f.kind !== 'numbers' &&
+        !v[f.key]?.trim(),
     );
     if (vide) {
       this.error.set(`Le champ « ${vide.label} » est obligatoire.`);
@@ -202,17 +348,17 @@ export class AdminSection {
       return;
     }
 
-    // On part de l'élément existant pour conserver les champs non éditables (ex. miseAJour d'une école).
-    const row: Row = { ...(this.collection().get(id) ?? {}), id };
-    for (const f of cfg.fields) row[f.key] = this.convert(f, v[f.key] ?? '');
-    if (this.section() === 'domaines') row['profil'] = this.padProfil(row['profil'] as number[]);
-    if (this.section() === 'ecoles') row['miseAJour'] = new Date().toISOString().slice(0, 10);
-
+    // On part de l'élément existant (ou des valeurs par défaut) pour garder les champs non affichés.
     const creation = this.editing() === 'new';
+    let row: Record<string, unknown> = creation
+      ? { ...(cfg.nouveau?.(this.data) ?? {}), id }
+      : { ...(this.collection().get(id) ?? {}), id };
+    for (const f of cfg.fields) row = ecrire(row, f.key, this.convert(f, v[f.key] ?? ''));
+    if (this.ressource() === 'domaines') row['profil'] = this.padProfil(row['profil'] as number[]);
     this.busy.set(true);
     this.error.set('');
     try {
-      await this.data.save(this.ressource(), row, creation);
+      await this.data.save(this.ressource(), row as Row, creation);
       this.cancel();
       this.notice.set(creation ? `« ${id} » a été ajouté.` : `« ${id} » a été modifié.`);
     } catch (e) {
@@ -227,7 +373,6 @@ export class AdminSection {
   }
 
   protected async confirmDelete(id: string): Promise<void> {
-    // Pour les domaines / combinaisons, l'API supprime aussi en cascade (parcours, métiers, liens des écoles).
     this.busy.set(true);
     this.listError.set('');
     try {
@@ -256,9 +401,12 @@ export class AdminSection {
   }
 
   private convert(field: Field, raw: string): unknown {
+    if (field.optional && !raw.trim()) return null;
     switch (field.kind) {
       case 'number':
         return Number(raw) || 0;
+      case 'text':
+        return field.key === 'places' && /^\d+$/.test(raw.trim()) ? Number(raw) : raw.trim();
       case 'list':
         return raw
           .split(',')

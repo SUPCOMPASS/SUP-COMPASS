@@ -2,7 +2,15 @@ import { Routes } from '@angular/router';
 import { adminGuard, authGuard } from './core/guards/auth.guard';
 
 const TITRE = "SUP'COMPASS";
-const ADMIN_SECTIONS = ['domaines', 'combinaisons', 'parcours', 'ecoles', 'criteres'] as const;
+const ADMIN_SECTIONS = [
+  'domaines',
+  'combinaisons',
+  'metiers',
+  'parcours',
+  'ecoles',
+  'programmes',
+  'glossaire',
+] as const;
 
 /** Pages chargées à la demande (lazy loading). Arborescence = sitemap de l'Objectif 2. */
 export const routes: Routes = [
@@ -33,6 +41,22 @@ export const routes: Routes = [
           import('./features/orientation/pages/fiche-combinaison/fiche-combinaison').then(
             (m) => m.FicheCombinaison,
           ),
+      },
+    ],
+  },
+  {
+    path: 'metiers',
+    children: [
+      {
+        path: '',
+        title: `Métiers | ${TITRE}`,
+        loadComponent: () =>
+          import('./features/metiers/pages/metiers/metiers').then((m) => m.Metiers),
+      },
+      {
+        path: ':id',
+        loadComponent: () =>
+          import('./features/metiers/pages/fiche-metier/fiche-metier').then((m) => m.FicheMetier),
       },
     ],
   },
@@ -100,14 +124,15 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin/pages/admin-section/admin-section').then((m) => m.AdminSection),
       })),
+      {
+        path: 'messages',
+        title: `Admin · messages | ${TITRE}`,
+        loadComponent: () =>
+          import('./features/admin/pages/admin-messages/admin-messages').then(
+            (m) => m.AdminMessages,
+          ),
+      },
     ],
-  },
-
-  // Démo de Mahmoud : CRUD des domaines sur le vrai backend Express/PostgreSQL (port 3000)
-  {
-    path: 'domaines-api',
-    title: `Domaines (API Express) | ${TITRE}`,
-    loadComponent: () => import('./features/domaines/domaines').then((m) => m.Domaines),
   },
 
   // Pied de page et pages système

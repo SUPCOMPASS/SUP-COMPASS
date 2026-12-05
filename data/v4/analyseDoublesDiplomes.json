@@ -1,0 +1,37 @@
+[
+ {
+  "theme": "Mathématiques appliquées, modélisation, calcul, quantique",
+  "filieres": "MACS, MITRO, ACCQ, DSAI (Télécom Paris) ; optimisation et données, finance quantitative, modélisation et simulation, maths santé/environnement (ENSTA) ; optimisation pour la data science (Trente) ; calcul scientifique (Padoue) ; théorie de l'information et codage (Offenburg)",
+  "decision": "Nouveau domaine « Mathématiques appliquées, Modélisation & Quantique » (mq). La finance quantitative en est un sous-domaine, pas un domaine : une seule filière partenaire (ENSTA) et MODS en partie."
+ },
+ {
+  "theme": "Management, économie, stratégie",
+  "filieres": "MODS (Télécom Paris), Industrial engineering and organizations (IMT Atlantique), Management (Trente), Ingénierie d'affaires (ESIGELEC), General business administration (Offenburg)",
+  "decision": "Confirmé comme profil passerelle : chez tous les partenaires c'est une filière d'ingénieur qui ajoute le management à une base technique. Il se combine toujours avec un domaine technique."
+ },
+ {
+  "theme": "Robotique",
+  "filieres": "Robotique (ENSTA), robotics (IMT Atlantique), Intelligent Technical Systems (Passau)",
+  "decision": "Rendue visible dans le nom du domaine IoT : « IoT, Robotique & Systèmes cyber-physiques »."
+ },
+ {
+  "theme": "Santé",
+  "filieres": "Healthcare engineering (IMT Atlantique), Mathématiques pour la santé (ENSTA), imagerie médicale (Télécom Paris mobilité, option SIA)",
+  "decision": "Secteur transversal (imagerie médicale, e-santé, modélisation), pas un domaine : les métiers se rangent dans Signal-Image, IoT et Maths."
+ },
+ {
+  "theme": "Énergie et environnement",
+  "filieres": "Energy, nuclear and environmental engineering (IMT Atlantique), maths pour l'environnement (ENSTA), Smart Grid (option SysTIC)",
+  "decision": "Secteur transversal (smart grid, modélisation). Le nucléaire est hors champ."
+ },
+ {
+  "theme": "3D, réalité étendue, interaction",
+  "filieres": "IGR (Télécom Paris), interactive media (Offenburg), Extended reality (option AIM)",
+  "decision": "Sous-domaine « Médias, 3D & XR » de Signal, Image & Multimédia."
+ },
+ {
+  "theme": "Systèmes distribués et calcul parallèle",
+  "filieres": "SLR, GIN (Télécom Paris), parallel and distributed computing (Hépia), algorithmique répartie (Grenoble INP)",
+  "decision": "Couvert par Cloud (HPC, plateformes) et Génie logiciel ; métier HPC ajouté."
+ }
+]

@@ -1,0 +1,158 @@
+[
+ {
+  "isco": "1120",
+  "libelle": "Directeurs généraux",
+  "muOIT": 0.38,
+  "verifie": true
+ },
+ {
+  "isco": "1223",
+  "libelle": "Directeurs de la recherche et du développement",
+  "muOIT": 0.4,
+  "verifie": false
+ },
+ {
+  "isco": "1330",
+  "libelle": "Directeurs des services TIC",
+  "muOIT": 0.44,
+  "verifie": true
+ },
+ {
+  "isco": "2111",
+  "libelle": "Physiciens",
+  "muOIT": 0.4,
+  "verifie": false
+ },
+ {
+  "isco": "2120",
+  "libelle": "Mathématiciens, actuaires et statisticiens",
+  "muOIT": 0.53,
+  "verifie": true
+ },
+ {
+  "isco": "2149",
+  "libelle": "Ingénieurs non classés ailleurs",
+  "muOIT": 0.42,
+  "verifie": false
+ },
+ {
+  "isco": "2151",
+  "libelle": "Ingénieurs électriciens",
+  "muOIT": 0.4,
+  "verifie": false
+ },
+ {
+  "isco": "2152",
+  "libelle": "Ingénieurs électroniciens",
+  "muOIT": 0.44,
+  "verifie": true
+ },
+ {
+  "isco": "2153",
+  "libelle": "Ingénieurs des télécommunications",
+  "muOIT": 0.47,
+  "verifie": true
+ },
+ {
+  "isco": "2165",
+  "libelle": "Cartographes et géomètres",
+  "muOIT": 0.48,
+  "verifie": false
+ },
+ {
+  "isco": "2413",
+  "libelle": "Analystes financiers",
+  "muOIT": 0.55,
+  "verifie": false
+ },
+ {
+  "isco": "2421",
+  "libelle": "Analystes de gestion et d'organisation",
+  "muOIT": 0.54,
+  "verifie": true
+ },
+ {
+  "isco": "2422",
+  "libelle": "Spécialistes des politiques d'administration",
+  "muOIT": 0.5,
+  "verifie": false
+ },
+ {
+  "isco": "2433",
+  "libelle": "Représentants techniques et commerciaux (TIC)",
+  "muOIT": 0.46,
+  "verifie": false
+ },
+ {
+  "isco": "2511",
+  "libelle": "Analystes de systèmes",
+  "muOIT": 0.55,
+  "verifie": false
+ },
+ {
+  "isco": "2512",
+  "libelle": "Concepteurs de logiciels",
+  "muOIT": 0.5,
+  "verifie": true
+ },
+ {
+  "isco": "2513",
+  "libelle": "Concepteurs web et multimédia",
+  "muOIT": 0.58,
+  "verifie": true
+ },
+ {
+  "isco": "2514",
+  "libelle": "Programmeurs d'applications",
+  "muOIT": 0.58,
+  "verifie": false
+ },
+ {
+  "isco": "2519",
+  "libelle": "Concepteurs et analystes de logiciels nca (dont test)",
+  "muOIT": 0.51,
+  "verifie": true
+ },
+ {
+  "isco": "2521",
+  "libelle": "Concepteurs et administrateurs de bases de données",
+  "muOIT": 0.57,
+  "verifie": true
+ },
+ {
+  "isco": "2522",
+  "libelle": "Administrateurs de systèmes",
+  "muOIT": 0.57,
+  "verifie": true
+ },
+ {
+  "isco": "2523",
+  "libelle": "Professionnels des réseaux informatiques",
+  "muOIT": 0.5,
+  "verifie": true
+ },
+ {
+  "isco": "2529",
+  "libelle": "Spécialistes des bases de données et réseaux nca (dont sécurité)",
+  "muOIT": 0.52,
+  "verifie": true
+ },
+ {
+  "isco": "2611",
+  "libelle": "Juristes",
+  "muOIT": 0.46,
+  "verifie": false
+ },
+ {
+  "isco": "2631",
+  "libelle": "Économistes",
+  "muOIT": 0.5,
+  "verifie": false
+ },
+ {
+  "isco": "3314",
+  "libelle": "Assistants statistiques et mathématiques",
+  "muOIT": 0.57,
+  "verifie": true
+ }
+]

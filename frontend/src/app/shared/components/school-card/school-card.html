@@ -4,8 +4,12 @@
   </h3>
   <div class="tags-row">
     <span class="tag">{{ ecole().pays }}</span>
-    <span class="tag">{{ ecole().langue }}</span>
-    <span class="tag tag-orange">Rang {{ ecole().rangMin }}–{{ ecole().rangMax }}</span>
+    @for (t of ecole().types; track t) {
+      <span class="tag">{{ libelleType(t) }}</span>
+    }
+    <span class="tag tag-orange"
+      >Rang {{ ecole().rangMin ?? '—' }}–{{ ecole().rangMax ?? '—' }}</span
+    >
   </div>
-  <p class="deadline">Date limite : {{ ecole().deadline }}</p>
+  <p class="deadline">Date limite : {{ ecole().deadline ?? '—' }}</p>
 </article>

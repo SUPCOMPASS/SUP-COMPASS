@@ -1,0 +1,42 @@
+<div class="head">
+  <h2>Messages reçus</h2>
+</div>
+
+@if (actionError()) {
+  <p class="feedback is-error" role="alert">{{ actionError() }}</p>
+}
+
+<app-async-state
+  [status]="status()"
+  [error]="error()"
+  (retry)="charger()"
+  label="Chargement des messages…"
+>
+  @if (messages().length) {
+    <ul class="messages">
+      @for (m of messages(); track m.id) {
+        <li class="card" [class.non-lu]="!m.lu">
+          <div class="meta">
+            <strong>{{ m.nom }}</strong>
+            <a [href]="'mailto:' + m.email">{{ m.email }}</a>
+            <span>{{ m.envoyeLe | date: 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <p class="texte">{{ m.message }}</p>
+          <div class="actions">
+            <button type="button" class="btn btn-outline btn-sm" (click)="basculerLu(m)">
+              {{ m.lu ? 'Marquer non lu' : 'Marquer lu' }}
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" (click)="supprimer(m)">
+              Supprimer<span class="sr-only"> le message de {{ m.nom }}</span>
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <app-empty-state
+      heading="Aucun message"
+      message="Les messages du formulaire de contact s’affichent ici."
+    />
+  }
+</app-async-state>

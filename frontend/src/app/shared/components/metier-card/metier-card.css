@@ -1,0 +1,28 @@
+.metier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+.mc-nom {
+  margin: 0;
+  font-size: 16px;
+}
+.mc-nom a {
+  color: var(--navy);
+  text-decoration: none;
+}
+.mc-nom a:hover,
+.mc-nom a:focus-visible {
+  text-decoration: underline;
+}
+.mc-resume {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+.mc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

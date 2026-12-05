@@ -49,7 +49,9 @@ SUPCOMPASS uses the following technologies:
 | Backend | Node.js | Server-side execution |
 | Framework | Express.js | REST API development |
 | Database | PostgreSQL | Persistent data storage |
-| Database Driver | pg / pg-pool | PostgreSQL connectivity |
+| Database Driver | pg | PostgreSQL connectivity |
+| Validation | zod | Request validation |
+| Dev database | Docker (postgres:16) | Isolated local PostgreSQL |
 | Configuration | dotenv | Environment variables |
 | Authentication | JWT / bcrypt | Authentication and password security |
 | Version Control | Git / GitHub | Collaboration and source code management |
@@ -57,24 +59,11 @@ SUPCOMPASS uses the following technologies:
 ### Development Tools
 
 - Visual Studio Code: Code editor.
-- pgAdmin 4: Database administration.
+- pgAdmin 4 (optional): Database administration (server `localhost`, port `5433`, user `supcompass`).
 - Postman: API testing.
 - Git: Version control.
 - GitHub: Repository hosting and collaboration.
 - Figma: Interface design and prototyping.
-
-### Backend Dependencies
-
-The backend dependencies are managed through `backend/package.json`.
-
-The principal database and configuration packages currently include:
-
-- `pg`: PostgreSQL client.
-- `pg-pool`: Database connection pooling.
-- `dotenv`: Environment configuration.
-- `@types/pg`: PostgreSQL TypeScript definitions.
-
-Other dependencies are managed through npm and the backend package files.
 
 ---
 
@@ -107,78 +96,78 @@ SUPCOMPASS follows a client-server architecture:
 ## 📂 Project Structure
 
 ```text
-SUPCOMPASS/
+SUP-COMPASS/
 │
-├── frontend/              # Angular application
+├── package.json           # One command for everything: npm run dev, npm test, db:* scripts
+├── docker-compose.yml     # PostgreSQL 16 for development (Docker, port 5433)
 │
-├── mock-api/              # Mock REST API (json-server) used by the frontend — Objectif 4
-│   ├── db.seed.json       # Initial data (domains, schools, demo accounts…)
-│   └── server.js          # json-server + simulated auth, access rules, cascade deletes
+├── frontend/              # Angular application (SSR + prerendering)
+│   └── src/app/core/      # ApiService, AuthService, DataService, ProfileService, models
 │
-├── backend/
+├── backend/               # Express + TypeScript REST API
 │   ├── src/
-│   │   ├── config/        # Database configuration
-│   │   ├── middleware/    # Request and error handling
-│   │   ├── modules/
-│   │   │   ├── admin/
-│   │   │   ├── auth/
-│   │   │   ├── users/
-│   │   │   ├── domaines/
-│   │   │   ├── metiers/
-│   │   │   ├── combinaisons/
-│   │   │   ├── parcours/
-│   │   │   ├── orientation/
-│   │   │   ├── ecoles/
-│   │   │   └── favoris/
-│   │   ├── types/
-│   │   ├── utils/
-│   │   └── server.ts
-│   │
-│   ├── package.json
-│   └── tsconfig.json
+│   │   ├── app.ts         # Express app: CORS, JSON, routes, error handler
+│   │   ├── server.ts      # HTTP server start / graceful shutdown
+│   │   ├── config/        # env.ts (validated .env), database.ts (pg pool)
+│   │   ├── db/            # cli.ts: db:migrate, db:seed, db:setup, db:reset
+│   │   ├── middleware/    # auth (JWT, admin role), valider (zod), erreurs (JSON errors)
+│   │   └── modules/
+│   │       ├── auth/      # register, login, account
+│   │       ├── contenu/   # public read routes + catalogue (rebuilt from the database)
+│   │       ├── moi/       # favorites and saved Atlas results of the logged-in user
+│   │       ├── messages/  # contact form
+│   │       └── admin/     # content CRUD (admin role)
+│   ├── test/              # API tests (node:test + supertest, on a separate test database)
+│   └── .env.example       # copy to .env
 │
 ├── database/
-│   ├── migrations/        # Database structure changes
-│   └── seeds/             # Initial database data
+│   ├── migrations/        # versioned schema changes (001, 002, 003…)
+│   ├── seeds/             # reference content (contenu_atlas_v4.sql) + complements.sql
+│   └── docker/            # creates the supcompass_test database in the container
 │
-├── documentation/         # Additional project documentation
-│
-├── .gitignore
-└── README.md
+├── data/v4/               # reference JSON (source data, used by the catalogue test)
+└── docs/                  # run & test guide (French)
 ```
 
-Each backend module is responsible for a specific business functionality. The administration module contains its own controllers, routes, services, and validators.
+### How it works (in short)
+
+```text
+ Browser ──HTTP──▶ Angular (port 4200) ──fetch /api/…──▶ Express (port 3000) ──SQL──▶ PostgreSQL (port 5433)
+                        ▲                                      │
+                        └──────────── JSON ◀───────────────────┘
+```
+
+1. **PostgreSQL** stores everything: site content (domains, jobs, schools, quiz…) **and** user data
+   (accounts, favorites, saved results, contact messages).
+2. **Express** reads the database and answers in JSON. Content is rebuilt once into a "catalogue" kept in memory
+   (5 min, and refreshed right after every admin change), so public pages are fast.
+3. **Angular** only talks to the API (`frontend/src/app/core/config/api.config.ts`). Every page shows a loading
+   skeleton, then the content, or an error message with a **Réessayer** (retry) button.
+4. **Login** returns a JWT token; the browser keeps it and sends it as `Authorization: Bearer <token>`.
+   The quiz and the Atlas work without an account; an account is only needed to save results and favorites.
 
 ---
 
 ## 🗄️ Database
 
-The project uses **PostgreSQL**.
+PostgreSQL 16. In development it runs in **Docker** (container `supcompass-db-1`, host port **5433**), so it never
+touches a PostgreSQL already installed on your machine (usually port 5432).
 
-Database name:
+| Kind | Where | Notes |
+|---|---|---|
+| Schema | `database/migrations/*.sql` | Applied in order and recorded in `schema_migrations` (name + checksum). An applied migration must never be edited: add a new file instead. |
+| Reference content | `database/seeds/contenu_atlas_v4.sql` + `complements.sql` | Replayable: reloading it **keeps** accounts, favorites, results, messages and the school ranks entered by the admin. |
+| Accounts | `backend/.env` | The admin account is created / updated from `ADMIN_*`. A demo student is created outside production only. |
 
-```text
-supcompass
-```
+Database commands (from the project root):
 
-The initial migration is:
-
-```text
-database/migrations/001_create_users.sql
-```
-
-It creates the initial `users` table with:
-
-- UUID identifier.
-- First and last name.
-- Unique email.
-- Hashed password.
-- User role (`student` or `admin`).
-- Creation and update timestamps.
-
-Database changes must be introduced through migration files.
-
-Use pgAdmin 4 or PostgreSQL tools to manage the database.
+| Command | Effect |
+|---|---|
+| `npm run db:up` / `npm run db:down` | Start / stop the PostgreSQL container |
+| `npm run db:migrate` | Apply the new migrations |
+| `npm run db:seed` | Migrate, then reload the reference content (user data is kept) |
+| `npm run db:setup` | Migrate, load the content only if the database is empty, create the accounts (run by `npm run dev`) |
+| `npm run db:reset` | **Development only**: erase everything and rebuild. Refused when `NODE_ENV=production`. |
 
 ---
 
@@ -186,152 +175,114 @@ Use pgAdmin 4 or PostgreSQL tools to manage the database.
 
 ### Prerequisites
 
-Install the following tools before starting:
-
-- Node.js and npm.
-- Angular CLI.
-- PostgreSQL.
-- pgAdmin 4 (recommended).
+- **Node.js 22+** and npm.
+- **Docker Desktop** (for the development database): <https://www.docker.com/products/docker-desktop/>.
+  On Windows, Docker Desktop needs WSL 2: in an administrator terminal run `wsl --install`, restart,
+  then install Docker Desktop and start it once (whale icon in the taskbar).
 - Git.
-- Visual Studio Code.
 
-### 1. Clone the Repository
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/SUPCOMPASS/SUP-COMPASS.git
-
 cd SUP-COMPASS
+npm install          # also installs backend/ and frontend/
 ```
 
-### 2. Configure the Database
-
-Create a PostgreSQL database named:
-
-```sql
-CREATE DATABASE supcompass;
-```
-
-Execute the initial migration:
-
-```text
-database/migrations/001_create_users.sql
-```
-
-Make sure PostgreSQL is running.
-
-### 3. Configure the Backend
+### 2. Configure the backend
 
 ```bash
-cd backend
-npm install
+cp backend/.env.example backend/.env
 ```
 
-Create a `.env` file using the provided example configuration:
+Then edit `backend/.env`:
 
-```env
-PORT=3000
+- `JWT_SECRET`: a long random string. Generate one with
+  `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`.
+- `ADMIN_EMAIL` / `ADMIN_PASSWORD` (12 characters minimum): the admin account.
 
-DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/supcompass
-
-JWT_SECRET=YOUR_RANDOM_SECRET
-
-JWT_EXPIRES_IN=1d
-```
-
-Replace the example credentials with your local configuration.
-
-**Never commit `.env` or expose database credentials and secret keys.**
-
-### 4. Configure the Frontend
-
-Open another terminal:
-
-```bash
-cd frontend
-npm install
-```
-
-### 5. Install the Mock API (Objectif 4)
-
-Until the Express/PostgreSQL backend is complete, the frontend reads and writes all its data
-through a **mock REST API** built with [json-server](https://github.com/typicode/json-server).
-
-```bash
-cd mock-api
-npm install
-```
+**Never commit `backend/.env`** (it is ignored by Git). Only `.env.example` is versioned.
 
 ---
 
 ## ▶️ Running the Application
 
-### Frontend + Mock API (current version — Objectif 4)
-
-Two terminals:
+Docker Desktop must be running. Then, from the project root:
 
 ```bash
-# Terminal 1 — mock API on http://localhost:3001
-cd mock-api
-npm start
-
-# Terminal 2 — Angular app on http://localhost:4200
-cd frontend
-npm start
+npm run dev
 ```
 
-Demo accounts:
+This single command starts the database container, applies the migrations, loads the content the first time,
+then starts the API (<http://localhost:3000/api>) and the site (<http://localhost:4200>). `Ctrl+C` stops both
+(the database container keeps running; `npm run db:down` stops it).
+
+Accounts:
 
 | Email | Password | Role |
 |---|---|---|
-| `etudiant@supcom.tn` | `etudiant1234` | user (favorites, saved atlas results) |
-| `admin@supcom.tn` | `admin1234` | admin (admin area: CRUD on all contents) |
+| `etudiant@supcom.tn` | `etudiant1234` | student (development only) |
+| value of `ADMIN_EMAIL` | value of `ADMIN_PASSWORD` in `backend/.env` | admin (admin area) |
 
-📋 Step-by-step run & test checklist (in French, for the evaluation): [`docs/GUIDE_EXECUTION_TESTS.md`](docs/GUIDE_EXECUTION_TESTS.md)
+📋 Step-by-step run & test checklist (in French): [`docs/GUIDE_EXECUTION_TESTS.md`](docs/GUIDE_EXECUTION_TESTS.md)
 
-Useful commands:
+### Other commands (project root)
 
-| Command (in `mock-api/`) | Description |
+| Command | Description |
 |---|---|
-| `npm start` | Start the mock API (port `3001`, ~400 ms simulated latency) |
-| `npm run reset` | Restore the initial data (`db.json` ← `db.seed.json`) |
-| `MOCK_DELAY=0 npm start` | Start without simulated latency |
+| `npm test` | API tests (backend, on the `supcompass_test` database) then frontend unit tests |
+| `npm run build` | Compile the backend and build the frontend for production |
+| `npm --prefix frontend run lint` | ESLint (TypeScript, Angular and template accessibility rules) |
+| `npm --prefix frontend run format:check` | Prettier check |
 
-If the mock API is not running, every page shows an error message with a **Retry** button.
+### API endpoints
 
-#### Mock API endpoints
+All routes start with `/api`. Errors are always JSON: `{ "erreur": "CODE", "message": "readable message" }`
+(+ `details: [{ champ, message }]` for validation errors). Codes: 400 invalid data, 401 not logged in,
+403 not allowed, 404 not found, 409 conflict, 503 database unavailable.
 
 | Route | Access | Description |
 |---|---|---|
-| `GET /criteres`, `/domaines`, `/combinaisons`, `/metiers`, `/parcours`, `/ecoles` (+ `/:id`) | Public | Site contents (json-server filters work, e.g. `/ecoles?pays=France`) |
-| `POST` / `PUT` / `PATCH` / `DELETE` on the routes above | Admin | Admin area. Deleting a domain or combination also deletes what depends on it |
-| `POST /auth/register`, `POST /auth/login` | Public | Returns `{ token, user }`; passwords are stored hashed (scrypt) |
-| `POST /auth/forgot` | Public | Simulated reset email (same answer whether the account exists or not) |
-| `GET /auth/me`, `PATCH /auth/password`, `POST /auth/logout`, `DELETE /auth/me` | Logged in | Session, password change, logout, account deletion |
-| `GET` / `POST` / `DELETE /favoris`, `/resultats` | Logged in | Favorites and saved atlas results — each user only sees their own |
-| `POST /messages` | Public | Contact form (`GET` is admin only) |
+| `GET /sante` | Public | API and database status |
+| `GET /domaines`, `/domaines/:id`, `/sous-domaines?domaine=` | Public | Domains and sub-domains |
+| `GET /combinaisons`, `/combinaisons/:id` | Public | Combinations of two domains |
+| `GET /metiers?domaine=&sousDomaine=&acces=&secteur=&tri=`, `/metiers/:id` | Public | Jobs (filters, sort by `nom`, `avenir`, `risque`, `exposition`) |
+| `GET /ecoles?type=&domaine=`, `/ecoles/:id`, `/programmes?ecole=&type=`, `/programmes/:id` | Public | Schools, double degrees (DD) and exchanges (MND) |
+| `GET /quiz`, `/criteres`, `/ambitions` | Public | Atlas quiz (statements, scale, ambitions) |
+| `GET /parcours?cible=`, `/ues`, `/ees`, `/options` | Public | Study plan and recommended paths |
+| `GET /glossaire`, `/regions`, `/secteurs`, `/parametres` | Public | Reference data |
+| `POST /messages` | Public | Contact form |
+| `POST /auth/inscription`, `POST /auth/connexion` | Public | Returns `{ token, user }` (passwords hashed with bcrypt) |
+| `POST /auth/mot-de-passe-oublie` | Public | Same neutral answer whether the account exists or not |
+| `GET /auth/moi`, `PATCH /auth/moi/mot-de-passe`, `DELETE /auth/moi` | Logged in | Account |
+| `GET` / `POST /moi/favoris`, `DELETE /moi/favoris/:domaineId` | Logged in | Favorite domains (each user only sees their own) |
+| `GET` / `POST /moi/resultats`, `DELETE /moi/resultats/:id` | Logged in | Saved Atlas results |
+| `POST` / `PUT /:id` / `DELETE /:id` on `/admin/ecoles`, `/admin/programmes`, `/admin/domaines`, `/admin/combinaisons`, `/admin/metiers`, `/admin/glossaire`, `/admin/parcours` | Admin | Content management (validated; deleting something still in use returns 409 with an explanation) |
+| `GET /admin/messages`, `PATCH /admin/messages/:id`, `DELETE /admin/messages/:id` | Admin | Contact messages |
 
-The token is sent in the `Authorization: Bearer <token>` header by an Angular HTTP interceptor.
-To switch to the real backend later, change `API_URL` in `frontend/src/app/core/config/api.config.ts`.
+### Production (hosting chosen later)
 
-### Frontend commands
+- Any hosted **PostgreSQL 16**: set `DATABASE_URL` (and `DATABASE_SSL=true` if the host requires it),
+  `NODE_ENV=production`, a new `JWT_SECRET`, `CORS_ORIGIN` = the site address, and the `ADMIN_*` values.
+- Deploy: `npm --prefix backend run build`, then `npm --prefix backend run db:migrate:prod` and
+  `npm --prefix backend run db:seed:prod` (content + admin account; no demo student in production),
+  then `npm --prefix backend start`.
+- Frontend: provide the production API address with `{ provide: API_URL, useValue: 'https://…/api' }`
+  in `frontend/src/app/app.config.ts`, then `npm --prefix frontend run build`.
 
-| Command (in `frontend/`) | Description |
-|---|---|
-| `npm start` | Development server (`http://localhost:4200`) |
-| `npm run build` | Production build (lazy-loaded pages, SSR + prerendering) |
-| `npm test` | Unit tests (Vitest) |
-| `npm run lint` | ESLint (TypeScript, Angular and template accessibility rules) |
-| `npm run format` / `npm run format:check` | Format / check the code with Prettier |
+### Frontend features
 
-### Frontend features (Objectif 4)
-
-- All sitemap pages: home, domains map, domain and combination pages (tabs), atlas (radar + sliders), quiz,
-  double degree list + school page, login / register / forgot password, profile, admin area, about, contact,
-  privacy, 404.
-- Reusable components (`shared/components`): navbar, footer, page header, tabs, cards, roadmap, empty state,
-  loader, async state (loading skeleton / error + retry).
+- All sitemap pages: home, domains map (11 blocks, one arrow per combination), domain and combination pages
+  (key facts first, details folded), job explorer and job pages, atlas (sliders + optional ambitions), quiz
+  (16 statements + optional ambitions), double degree list + school page (programmes, tracks, prepared domains),
+  login / register / forgot password, profile, admin area, about, contact, privacy, 404.
+- Levels only (strong / medium / weak) on jobs and domains, with a glossary tooltip on every term; only the
+  atlas shows a match percentage.
+- Reusable components (`shared/components`): navbar, footer, page header, level badge, glossary tooltip,
+  demand grid, job card, course name, cards, roadmap, empty state, loader, async state (loading skeleton /
+  error + retry).
 - Complete routing with lazy loading, route guards (logged-in user, admin) and page titles.
-- Dynamic data from the mock API: display, creation, update and deletion (admin area, favorites, saved results,
+- Dynamic data from the API: display, creation, update and deletion (admin area, favorites, saved results,
   contact messages).
 - UX: loading skeletons and spinners, error messages, light CSS transitions, responsive menu (mobile / tablet).
 - Accessibility: skip link, focus management after navigation, ARIA labels and live regions, keyboard-usable
@@ -339,19 +290,20 @@ To switch to the real backend later, change `API_URL` in `frontend/src/app/core/
 
 ### Technical choices
 
-- **Angular** (imposed for the projects that start development, and a good fit here): standalone components,
-  signals for state, built-in router with lazy loading and guards, SSR + prerendering for fast first display
-  and good SEO, TypeScript everywhere (shared with the Express backend).
-- **Mock API (json-server)** instead of hard-coded data: the frontend already talks HTTP/REST exactly as it will
-  with the real backend (same routes, `Authorization: Bearer` token, error codes 400/401/403/404/409).
-  This let the frontend be finished and tested while the Express/PostgreSQL backend is still being built.
-- **Switching to the real backend**: set `API_URL` in `frontend/src/app/core/config/api.config.ts` to
-  `http://localhost:3000/api` and implement the same routes in Express (`/domaines`, `/ecoles`, `/auth/login`…).
-  The pages do not change: they only use `DataService`, `AuthService` and `ProfileService`.
-  A first real-backend page already exists: `/domaines-api` (CRUD on PostgreSQL domains, port 3000).
-- **Quality**: ESLint (angular-eslint), Prettier, Vitest unit tests (services, matching algorithm, pages).
+- **Angular**: standalone components, signals for state, built-in router with lazy loading and guards,
+  SSR + prerendering for fast first display and good SEO, TypeScript everywhere (shared with the backend).
+- **Express 5 + TypeScript**: small and well known; async errors are handled natively. Input validation with
+  **zod** (French messages), passwords with **bcrypt**, sessions with **JWT**, gzip responses.
+- **PostgreSQL in Docker** for development: the same version as production, isolated from any local install,
+  started automatically by `npm run dev`.
+- **Versioned migrations + replayable seed**: the schema evolves safely, and the reference content can be
+  reloaded at any time without losing user data.
+- **Quality**: API tests (25, real database), Angular unit tests (Vitest), ESLint, Prettier.
 
-### Lighthouse (production build, with the mock API)
+### Lighthouse (production build)
+
+Measured on the previous version of the frontend (same pages, data served by a mock API); to be measured again
+with the real API.
 
 | Page | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
@@ -359,29 +311,6 @@ To switch to the real backend later, change `API_URL` in `frontend/src/app/core/
 | `/domaines/domaine/ia` | 96 | 100 | 100 | 100 |
 | `/double-diplome` | 88 | 100 | 100 | 100 |
 | `/atlas` | 88 | 100 | 100 | 100 |
-
-### Backend (Express + PostgreSQL — in progress)
-
-From the `backend` directory:
-
-```bash
-npm run dev
-```
-
-Backend address:
-
-```text
-http://localhost:3000
-```
-
-### Backend Commands
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Compile TypeScript |
-| `npm run typecheck` | Check TypeScript types |
-| `npm start` | Run compiled application |
 
 ---
 

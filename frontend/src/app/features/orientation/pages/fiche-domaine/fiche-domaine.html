@@ -31,92 +31,138 @@
         <p class="feedback is-error" role="alert">{{ favoriErreur() }}</p>
       }
 
-      <app-tabs [tabs]="tabs" [(active)]="activeTab" label="Sections de la fiche domaine" />
-
-      <div
-        role="tabpanel"
-        [id]="'panel-' + activeTab()"
-        [attr.aria-labelledby]="'tab-' + activeTab()"
-        tabindex="0"
-      >
-        @switch (activeTab()) {
-          @case ('presentation') {
-            <div class="two-cols">
-              <div class="card">
-                <h2 class="card-title">Description</h2>
-                <p>{{ d.description }}</p>
-              </div>
-              <div class="stack">
-                <div class="card">
-                  <h2 class="card-title">Prérequis</h2>
-                  <ul class="plain-list">
-                    @for (item of d.prerequis; track item) {
-                      <li>{{ item }}</li>
-                    }
-                  </ul>
-                </div>
-                <div class="card">
-                  <h2 class="card-title">Compétences</h2>
-                  <ul class="tags-row">
-                    @for (item of d.competences; track item) {
-                      <li class="tag">{{ item }}</li>
-                    }
-                  </ul>
-                </div>
-              </div>
-            </div>
+      <div class="card synthese">
+        <div>
+          @if (d.type === 'passerelle') {
+            <p class="passerelle">
+              <app-info-bulle terme="passerelle">Domaine passerelle</app-info-bulle> : il se combine
+              avec un domaine technique.
+            </p>
           }
-
-          @case ('roadmap') {
-            <app-roadmap [steps]="parcours()" />
-          }
-
-          @case ('debouches') {
-            <div class="two-cols">
-              <div class="card">
-                <h2 class="card-title">Débouchés</h2>
-                <ul class="tags-row">
-                  @for (item of d.debouches; track item) {
-                    <li class="tag tag-orange">{{ item }}</li>
-                  }
-                </ul>
-              </div>
-              <div class="card">
-                <h2 class="card-title">Combinaisons possibles</h2>
-                @if (combinaisons().length) {
-                  <ul class="plain-list">
-                    @for (c of combinaisons(); track c.id) {
-                      <li>
-                        <a [routerLink]="['/domaines/combo', c.id]">{{ c.nom }}</a> — {{ c.resume }}
-                      </li>
-                    }
-                  </ul>
-                } @else {
-                  <p class="hint">Aucune combinaison renseignée pour ce domaine.</p>
-                }
-              </div>
-            </div>
-          }
-
-          @case ('double-diplome') {
-            @if (ecoles().length) {
-              <h2 class="sr-only">Écoles partenaires pour ce domaine</h2>
-              <div class="grid-cards">
-                @for (ecole of ecoles(); track ecole.id) {
-                  <app-school-card [ecole]="ecole" />
-                }
-              </div>
-            } @else {
-              <app-empty-state
-                heading="Aucune école pour ce domaine"
-                message="Les écoles partenaires seront ajoutées bientôt."
-                actionLabel="Voir toutes les écoles"
-                actionLink="/double-diplome"
-              />
-            }
-          }
-        }
+          <div class="badges-row">
+            <app-niveau-badge indicateur="avenir" [niveau]="d.niveaux.avenir" />
+            <app-niveau-badge indicateur="risque" [niveau]="d.niveaux.risque" />
+            <app-niveau-badge indicateur="exposition" [niveau]="d.niveaux.exposition" />
+          </div>
+        </div>
+        <app-demande-grille [demande]="d.niveaux.demande" />
       </div>
+
+      <h2 class="section-titre">
+        <app-info-bulle terme="metier">Métiers</app-info-bulle>
+        <span class="compte">{{ metiers().length }} · par avenir</span>
+      </h2>
+      @if (metiers().length) {
+        <div class="grid-metiers">
+          @for (m of metiers(); track m.id) {
+            <app-metier-card [metier]="m" [resume]="false" />
+          }
+        </div>
+      } @else {
+        <p class="hint">Aucun métier renseigné pour ce domaine.</p>
+      }
+
+      <details class="repli">
+        <summary>Présentation</summary>
+        <div class="repli-corps two-cols">
+          <div>
+            <h3 class="sous-titre">En bref</h3>
+            <ul class="plain-list">
+              @for (item of d.enBref; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+            <h3 class="sous-titre">Tu vas aimer si…</h3>
+            <ul class="plain-list">
+              @for (item of d.tuVasAimerSi; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+          <div>
+            <h3 class="sous-titre">Prérequis</h3>
+            <ul class="plain-list">
+              @for (item of d.prerequis; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+            <h3 class="sous-titre">Compétences</h3>
+            <ul class="tags-row">
+              @for (item of d.competences; track item) {
+                <li class="tag">{{ item }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      @if (sousDomaines().length) {
+        <details class="repli">
+          <summary>
+            <app-info-bulle terme="sous-domaine">Sous-domaines</app-info-bulle>
+            <span class="compte">{{ sousDomaines().length }}</span>
+          </summary>
+          <ul class="repli-corps liste-lignes">
+            @for (s of sousDomaines(); track s.id) {
+              <li>
+                <span class="ligne-nom">{{ s.nom }}</span>
+                <span class="compte">{{ s.metiers.length }} métiers</span>
+                <span class="badges-row">
+                  <app-niveau-badge indicateur="avenir" [niveau]="s.niveaux.avenir" />
+                  <app-niveau-badge indicateur="risque" [niveau]="s.niveaux.risque" />
+                </span>
+              </li>
+            }
+          </ul>
+        </details>
+      }
+
+      @if (combinaisons().length) {
+        <details class="repli">
+          <summary>
+            Se combine avec
+            <span class="compte">{{ combinaisons().length }}</span>
+          </summary>
+          <ul class="repli-corps liste-lignes">
+            @for (c of combinaisons(); track c.id) {
+              <li>
+                <a class="ligne-nom" [routerLink]="['/domaines/combo', c.id]">{{ c.nom }}</a>
+                <span class="hint">{{ c.resume }}</span>
+              </li>
+            }
+          </ul>
+        </details>
+      }
+
+      @if (d.ueCritiques.length) {
+        <details class="repli">
+          <summary>
+            <app-info-bulle terme="ue-prioriser">UE à prioriser</app-info-bulle>
+            <span class="compte">{{ d.ueCritiques.length }}</span>
+          </summary>
+          <ol class="repli-corps liste-lignes">
+            @for (u of d.ueCritiques; track u.code) {
+              <li>
+                <app-ue-nom [code]="u.code" />
+                <span class="tag">{{ u.semestre }}</span>
+              </li>
+            }
+          </ol>
+        </details>
+      }
+
+      <app-formations-liees
+        [options]="d.optionsSupcom"
+        [doublesDiplomes]="d.doublesDiplomes"
+        [mobilites]="d.mobilites"
+      />
+
+      <details class="repli">
+        <summary><app-info-bulle terme="parcours">Parcours conseillé</app-info-bulle></summary>
+        <div class="repli-corps">
+          <app-roadmap [steps]="parcours()" />
+        </div>
+      </details>
     </section>
   } @else {
     <section class="page">

@@ -1,11 +1,11 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
-import { Favori, ResultatAtlas } from '../models/models';
+import { Favori, NouveauResultat, ResultatAtlas } from '../models/models';
 import { ApiService } from './api.service';
 import { AuthService } from './auth.service';
 import { LoadStatus } from './data.service';
 
 /**
- * Favoris et résultats d'atlas de l'utilisateur connecté, stockés par l'API (/favoris, /resultats).
+ * Favoris et résultats d'Atlas de l'utilisateur connecté, stockés par l'API (/moi/favoris, /moi/resultats).
  * L'API filtre elle-même par utilisateur grâce au jeton de session.
  */
 @Injectable({ providedIn: 'root' })
@@ -38,8 +38,8 @@ export class ProfileService {
     this.error.set('');
     try {
       const [favoris, resultats] = await Promise.all([
-        this.api.get<Favori[]>('/favoris'),
-        this.api.get<ResultatAtlas[]>('/resultats'),
+        this.api.get<Favori[]>('/moi/favoris'),
+        this.api.get<ResultatAtlas[]>('/moi/resultats'),
       ]);
       this._favoris.set(favoris);
       this._resultats.set(resultats);
@@ -57,11 +57,11 @@ export class ProfileService {
     try {
       if (existant) {
         this._favoris.set(avant.filter((f) => f !== existant));
-        await this.api.delete(`/favoris/${encodeURIComponent(existant.id)}`);
+        await this.api.delete(`/moi/favoris/${encodeURIComponent(domaineId)}`);
       } else {
         const temporaire: Favori = { id: `tmp-${domaineId}`, domaineId };
         this._favoris.set([...avant, temporaire]);
-        const cree = await this.api.post<Favori>('/favoris', { domaineId });
+        const cree = await this.api.post<Favori>('/moi/favoris', { domaineId });
         this._favoris.update((list) => list.map((f) => (f === temporaire ? cree : f)));
       }
     } catch (e) {
@@ -70,17 +70,13 @@ export class ProfileService {
     }
   }
 
-  async saveResultat(scores: number[], top: ResultatAtlas['top']): Promise<void> {
-    const cree = await this.api.post<ResultatAtlas>('/resultats', {
-      date: new Date().toISOString(),
-      scores,
-      top,
-    });
+  async saveResultat(resultat: NouveauResultat): Promise<void> {
+    const cree = await this.api.post<ResultatAtlas>('/moi/resultats', resultat);
     this._resultats.update((list) => [cree, ...list]);
   }
 
   async removeResultat(id: string): Promise<void> {
-    await this.api.delete(`/resultats/${encodeURIComponent(id)}`);
+    await this.api.delete(`/moi/resultats/${encodeURIComponent(id)}`);
     this._resultats.update((list) => list.filter((r) => r.id !== id));
   }
 

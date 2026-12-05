@@ -70,33 +70,83 @@
           Orange : toi. Pointillés : <strong>{{ topDomaine()?.nom }}</strong>.
         </p>
 
+        <h3 class="groupe-titre">
+          Mes <app-info-bulle terme="profil">compétences</app-info-bulle>
+        </h3>
         @for (critere of criteres(); track critere.id; let i = $index) {
           <div class="slider-group">
-            <label [for]="'critere-' + critere.id">
-              <span>{{ critere.label }}</span>
-              <span>{{ note(i) }}/5</span>
-            </label>
+            <div class="slider-head">
+              <app-info-bulle [terme]="'critere-' + critere.id">{{ critere.label }}</app-info-bulle>
+              <span>{{ formatNote(note(i)) }}/5</span>
+            </div>
             <input
-              [id]="'critere-' + critere.id"
               type="range"
               min="0"
               max="5"
+              step="0.5"
+              [attr.aria-label]="critere.label"
               [class.disposition]="critere.type === 'disposition'"
               [value]="note(i)"
-              [attr.aria-valuetext]="note(i) + ' sur 5'"
+              [attr.aria-valuetext]="formatNote(note(i)) + ' sur 5'"
               (input)="updateScore(i, $event)"
             />
           </div>
         }
 
         <p class="legend">Bleu : centres d’intérêt. Orange : dispositions.</p>
+
+        <details class="ambitions-bloc">
+          <summary>
+            Mes <app-info-bulle terme="ambitions">ambitions</app-info-bulle>
+            <span class="hint">(ce qui te passionne)</span>
+          </summary>
+          <label class="interrupteur">
+            <input
+              type="checkbox"
+              role="switch"
+              [checked]="prendreAmbitions()"
+              (change)="basculerAmbitions($event)"
+            />
+            <span>Prendre en compte mes ambitions</span>
+          </label>
+          <div class="ambitions-curseurs" [class.grise]="!prendreAmbitions()">
+            @for (a of ambitions(); track a.id; let i = $index) {
+              <div class="slider-group">
+                <div class="slider-head">
+                  <app-info-bulle [texte]="a.court">{{ a.label }}</app-info-bulle>
+                  <span>{{ formatNote(noteAmbition(i)) }}/5</span>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="5"
+                  step="1"
+                  [attr.aria-label]="'Ambition : ' + a.label"
+                  [disabled]="!prendreAmbitions()"
+                  [value]="noteAmbition(i)"
+                  [attr.aria-valuetext]="formatNote(noteAmbition(i)) + ' sur 5'"
+                  (input)="updateAmbition(i, $event)"
+                />
+              </div>
+            }
+          </div>
+          @if (!prendreAmbitions()) {
+            <p class="legend">Ambitions ignorées : elles ne comptent pas dans le calcul.</p>
+          }
+        </details>
+
         <button type="button" class="btn btn-outline btn-sm" (click)="reset()">
           Réinitialiser l’atlas
         </button>
       </div>
 
       <div class="card">
-        <h2 class="card-title">Domaines proches</h2>
+        <h2 class="card-title">Ton résultat</h2>
+        <app-orientation-resultat [orientation]="orientation()" />
+
+        <h3 class="groupe-titre">
+          <app-info-bulle terme="compatibilite">Compatibilité</app-info-bulle> avec chaque domaine
+        </h3>
 
         <ol class="ranking" aria-live="polite">
           @for (item of rankedDomaines(); track item.domaine.id; let i = $index) {

@@ -1,0 +1,1855 @@
+[
+ {
+  "id": "ia-donnees",
+  "domaineId": "ia",
+  "nom": "Données & décision",
+  "ordre": 0,
+  "metiers": [
+   "ia-data-analyst",
+   "ia-bi",
+   "ia-data-scientist",
+   "ia-gouvernance"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "fort",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 3
+   },
+   "risque": "fort",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 2
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "ia-ingenierie",
+  "domaineId": "ia",
+  "nom": "Ingénierie de l'IA",
+  "ordre": 1,
+  "metiers": [
+   "ia-ml-engineer",
+   "ia-data-engineer",
+   "ia-mlops",
+   "ia-llm",
+   "ia-agents",
+   "ia-architecte"
+  ],
+  "niveaux": {
+   "nbMetiers": 6,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 4,
+    "fort": 2
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 4,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 6
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "ia-recherche",
+  "domaineId": "ia",
+  "nom": "Recherche & IA de confiance",
+  "ordre": 2,
+  "metiers": [
+   "ia-chercheur",
+   "ia-confiance"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "cy-defense",
+  "domaineId": "cy",
+  "nom": "Détection & réponse",
+  "ordre": 0,
+  "metiers": [
+   "cy-soc",
+   "cy-detection",
+   "cy-ir",
+   "cy-cti"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 4,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 1,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "cy-offensive",
+  "domaineId": "cy",
+  "nom": "Sécurité offensive & applicative",
+  "ordre": 1,
+  "metiers": [
+   "cy-pentester",
+   "cy-redteam",
+   "cy-appsec",
+   "cy-reverse"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 4,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 1,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "cy-infra",
+  "domaineId": "cy",
+  "nom": "Sécurité des infrastructures",
+  "ordre": 2,
+  "metiers": [
+   "cy-reseau",
+   "cy-cloud",
+   "cy-iam",
+   "cy-ot",
+   "cy-embarque",
+   "cy-architecte"
+  ],
+  "niveaux": {
+   "nbMetiers": 6,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 6,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 5,
+    "moyen": 1,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 5
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "cy-grc",
+  "domaineId": "cy",
+  "nom": "Gouvernance, risque & conformité",
+  "ordre": 3,
+  "metiers": [
+   "cy-grc",
+   "cy-auditeur",
+   "cy-dpo",
+   "cy-rssi"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 3,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 3,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "cy-crypto",
+  "domaineId": "cy",
+  "nom": "Cryptographie & confiance numérique",
+  "ordre": 4,
+  "metiers": [
+   "cy-crypto",
+   "cy-pki",
+   "cy-blockchain"
+  ],
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 0
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "cl-infra",
+  "domaineId": "cl",
+  "nom": "Infrastructure cloud & datacenter",
+  "ordre": 0,
+  "metiers": [
+   "cl-ingenieur",
+   "cl-architecte",
+   "cl-datacenter",
+   "cl-systemes",
+   "cl-hpc"
+  ],
+  "niveaux": {
+   "nbMetiers": 5,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 2
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 1,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 4
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "cl-ops",
+  "domaineId": "cl",
+  "nom": "DevOps & plateformes",
+  "ordre": 1,
+  "metiers": [
+   "cl-devops",
+   "cl-sre",
+   "cl-platform",
+   "cl-finops"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 4,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 1,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "gl-dev",
+  "domaineId": "gl",
+  "nom": "Développement d'applications",
+  "ordre": 0,
+  "metiers": [
+   "gl-fullstack",
+   "gl-frontend",
+   "gl-backend",
+   "gl-mobile"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "fort",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 3
+   },
+   "risque": "fort",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 4
+   },
+   "avenir": "faible",
+   "avenirRepartition": {
+    "faible": 3,
+    "moyen": 1,
+    "fort": 0
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
+    }
+   }
+  }
+ },
+ {
+  "id": "gl-metier",
+  "domaineId": "gl",
+  "nom": "Logiciels métier (ERP, banque, paiement)",
+  "ordre": 1,
+  "metiers": [
+   "gl-erp",
+   "gl-monetique",
+   "gl-corebanking"
+  ],
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 1
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "gl-qualite",
+  "domaineId": "gl",
+  "nom": "Qualité & tests",
+  "ordre": 2,
+  "metiers": [
+   "gl-qa",
+   "gl-automatisation"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "fort",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 2
+   },
+   "avenir": "faible",
+   "avenirRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "gl-architecture",
+  "domaineId": "gl",
+  "nom": "Architecture & intégration",
+  "ordre": 3,
+  "metiers": [
+   "gl-architecte",
+   "gl-integration"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "rt-mobile",
+  "domaineId": "rt",
+  "nom": "Réseaux mobiles",
+  "ordre": 0,
+  "metiers": [
+   "rt-radio",
+   "rt-optim",
+   "rt-ran"
+  ],
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "rt-coeur",
+  "domaineId": "rt",
+  "nom": "Cœur de réseau & transport",
+  "ordre": 1,
+  "metiers": [
+   "rt-coeur",
+   "rt-transmission",
+   "rt-ip",
+   "rt-voip"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 4,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 1,
+    "fort": 1
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "rt-fixe",
+  "domaineId": "rt",
+  "nom": "Accès fixe & fibre",
+  "ordre": 2,
+  "metiers": [
+   "rt-fibre"
+  ],
+  "niveaux": {
+   "nbMetiers": 1,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "rt-ops",
+  "domaineId": "rt",
+  "nom": "Exploitation & automatisation",
+  "ordre": 3,
+  "metiers": [
+   "rt-noc",
+   "rt-admin",
+   "rt-netdevops",
+   "rt-sdn"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 4,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 2
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "rt-archi",
+  "domaineId": "rt",
+  "nom": "Architecture, avant-vente & régulation",
+  "ordre": 4,
+  "metiers": [
+   "rt-architecte",
+   "rt-avant-vente",
+   "rt-regulation"
+  ],
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "rf-hyper",
+  "domaineId": "rf",
+  "nom": "Hyperfréquences & circuits RF",
+  "ordre": 0,
+  "metiers": [
+   "rf-ingenieur",
+   "rf-antennes",
+   "rf-rfic",
+   "rf-cem",
+   "rf-test"
+  ],
+  "niveaux": {
+   "nbMetiers": 5,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 3,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 5,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rf-systemes",
+  "domaineId": "rf",
+  "nom": "Radar, satellite & navigation",
+  "ordre": 1,
+  "metiers": [
+   "rf-radar",
+   "rf-satellite",
+   "rf-gnss"
+  ],
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "rf-optique",
+  "domaineId": "rf",
+  "nom": "Optique & photonique",
+  "ordre": 2,
+  "metiers": [
+   "rf-photonique",
+   "rf-optique"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "em-logiciel",
+  "domaineId": "em",
+  "nom": "Logiciel embarqué",
+  "ordre": 0,
+  "metiers": [
+   "em-logiciel",
+   "em-linux",
+   "em-auto",
+   "em-critique"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 4,
+    "moyen": 0,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 4,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 4
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "em-materiel",
+  "domaineId": "em",
+  "nom": "Électronique & circuits",
+  "ordre": 1,
+  "metiers": [
+   "em-hardware",
+   "em-fpga",
+   "em-asic",
+   "em-verification"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 4,
+    "moyen": 0,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 4,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 4
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "faible"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "faible"
+    }
+   }
+  }
+ },
+ {
+  "id": "em-systemes",
+  "domaineId": "em",
+  "nom": "Validation, sûreté & véhicule",
+  "ordre": 2,
+  "metiers": [
+   "em-test",
+   "em-surete",
+   "em-adas",
+   "em-ve"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 4,
+    "moyen": 0,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 4,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 4
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "iot-objets",
+  "domaineId": "iot",
+  "nom": "Objets connectés & edge",
+  "ordre": 0,
+  "metiers": [
+   "iot-ingenieur",
+   "iot-architecte",
+   "iot-edge-ai"
+  ],
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 2,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "iot-industrie",
+  "domaineId": "iot",
+  "nom": "Industrie 4.0",
+  "ordre": 1,
+  "metiers": [
+   "iot-industrie",
+   "iot-scada",
+   "iot-jumeau"
+  ],
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "iot-robotique",
+  "domaineId": "iot",
+  "nom": "Robotique & systèmes autonomes",
+  "ordre": 2,
+  "metiers": [
+   "iot-robotique",
+   "iot-drones"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "iot-applications",
+  "domaineId": "iot",
+  "nom": "Énergie, ville & santé connectées",
+  "ordre": 3,
+  "metiers": [
+   "iot-smartgrid",
+   "iot-smartcity",
+   "iot-esante",
+   "iot-agritech"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 3,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 4,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "sm-image",
+  "domaineId": "sm",
+  "nom": "Image & vision",
+  "ordre": 0,
+  "metiers": [
+   "sm-vision",
+   "sm-medical",
+   "sm-geomatique",
+   "sm-biometrie"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 3,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "sm-signal",
+  "domaineId": "sm",
+  "nom": "Signal & audio",
+  "ordre": 1,
+  "metiers": [
+   "sm-signal",
+   "sm-audio"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 1
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "sm-media",
+  "domaineId": "sm",
+  "nom": "Médias, 3D & XR",
+  "ordre": 2,
+  "metiers": [
+   "sm-video",
+   "sm-broadcast",
+   "sm-xr",
+   "sm-3d"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "fort",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 2
+   },
+   "risque": "fort",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 3
+   },
+   "avenir": "faible",
+   "avenirRepartition": {
+    "faible": 3,
+    "moyen": 1,
+    "fort": 0
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "mq-optimisation",
+  "domaineId": "mq",
+  "nom": "Optimisation & recherche opérationnelle",
+  "ordre": 0,
+  "metiers": [
+   "mq-ro",
+   "mq-supply"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "mq-modelisation",
+  "domaineId": "mq",
+  "nom": "Modélisation aléatoire & calcul scientifique",
+  "ordre": 1,
+  "metiers": [
+   "mq-calcul",
+   "mq-stochastique",
+   "mq-actuaire"
+  ],
+  "niveaux": {
+   "nbMetiers": 3,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "mq-finance",
+  "domaineId": "mq",
+  "nom": "Finance quantitative & risques",
+  "ordre": 2,
+  "metiers": [
+   "mq-quant",
+   "mq-risques"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "fort",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
+   "risque": "fort",
+   "risqueRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "mq-quantique",
+  "domaineId": "mq",
+  "nom": "Quantique & cryptographie mathématique",
+  "ordre": 3,
+  "metiers": [
+   "mq-quantique",
+   "mq-qkd",
+   "mq-pqc",
+   "mq-chercheur"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 3,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 4,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    }
+   }
+  }
+ },
+ {
+  "id": "mi-projet",
+  "domaineId": "mi",
+  "nom": "Projet & agilité",
+  "ordre": 0,
+  "metiers": [
+   "mi-chef-projet",
+   "mi-scrum"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 1
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "mi-produit",
+  "domaineId": "mi",
+  "nom": "Produit & besoins",
+  "ordre": 1,
+  "metiers": [
+   "mi-product",
+   "mi-business-analyst"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 0,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "mi-conseil",
+  "domaineId": "mi",
+  "nom": "Conseil, vente & stratégie",
+  "ordre": 2,
+  "metiers": [
+   "mi-consultant",
+   "mi-avant-vente",
+   "mi-kam",
+   "mi-strategie"
+  ],
+  "niveaux": {
+   "nbMetiers": 4,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 4,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  }
+ },
+ {
+  "id": "mi-innovation",
+  "domaineId": "mi",
+  "nom": "Innovation & entrepreneuriat",
+  "ordre": 3,
+  "metiers": [
+   "mi-entrepreneur",
+   "mi-innovation"
+  ],
+  "niveaux": {
+   "nbMetiers": 2,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 2
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  }
+ }
+]

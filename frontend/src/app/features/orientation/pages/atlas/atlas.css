@@ -100,3 +100,43 @@ input[type='range'].disposition {
 .quiz-banner {
   margin: 0 0 20px;
 }
+
+.groupe-titre {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  color: var(--navy);
+}
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.ambitions-bloc {
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.ambitions-bloc summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--navy);
+}
+.interrupteur {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.interrupteur input {
+  accent-color: var(--navy);
+  width: 18px;
+  height: 18px;
+}
+.ambitions-curseurs.grise {
+  opacity: 0.45;
+}

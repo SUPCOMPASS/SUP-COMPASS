@@ -1,6 +1,9 @@
 @if (auth.user(); as user) {
   <section class="page">
-    <app-page-header heading="Mon profil" [subtitle]="user.nom + ' · ' + user.email">
+    <app-page-header
+      heading="Mon profil"
+      [subtitle]="user.prenom + ' ' + user.nom + ' · ' + user.email"
+    >
       @if (auth.isAdmin()) {
         <a class="btn btn-outline" routerLink="/admin">Espace admin</a>
       }
@@ -34,13 +37,21 @@
                       <h2 class="card-title">
                         Résultat du {{ r.date | date: 'dd/MM/yyyy HH:mm' }}
                       </h2>
+                      @if (r.resultat) {
+                        <p>
+                          Résultat :
+                          <a [routerLink]="data.lienCible(r.resultat)" class="strong">{{
+                            nomResultat(r.resultat)
+                          }}</a>
+                        </p>
+                      }
+                      <p class="hint">Domaines les plus proches :</p>
                       <ol class="plain-list">
-                        @for (t of r.top; track t.domaineId) {
+                        @for (t of r.classement.slice(0, 3); track t.domaineId) {
                           <li>
                             <a [routerLink]="['/domaines/domaine', t.domaineId]">{{
                               nomDomaine(t.domaineId)
                             }}</a>
-                            — {{ t.match }} %
                           </li>
                         }
                       </ol>
@@ -80,7 +91,7 @@
                     <app-domain-card
                       [nom]="d.nom"
                       [resume]="d.resume"
-                      [tags]="d.debouches.slice(0, 2)"
+                      [tags]="d.competences.slice(0, 2)"
                       [link]="'/domaines/domaine/' + d.id"
                     />
                     <button

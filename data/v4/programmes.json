@@ -1,0 +1,2383 @@
+[
+ {
+  "type": "DD",
+  "intitule": "Diplôme d'ingénieur Télécom Paris (Master of Science in Engineering)",
+  "diplomeObtenu": "Diplôme d'ingénieur Télécom Paris, grade de master + diplôme SUP'COM",
+  "dureeMois": 24,
+  "dureeTexte": "2 ans",
+  "entree": "Après la 2A SUP'COM (candidature en début de 2A, sur les résultats de 1A)",
+  "langue": "Français (certains cours en anglais)",
+  "places": 10,
+  "fraisScolarite": "Exonéré",
+  "moisLancementAppel": "Septembre",
+  "filieres": [
+   {
+    "code": "GIN",
+    "nom": "Grandes Infrastructures Numériques",
+    "groupe": "Créneau A",
+    "domaines": [
+     "cl",
+     "rt"
+    ],
+    "description": "Datacenters, réseaux d'opérateurs et cloud à grande échelle",
+    "id": 1
+   },
+   {
+    "code": "IGR",
+    "nom": "3D & Systèmes Interactifs",
+    "groupe": "Créneau A",
+    "domaines": [
+     "sm",
+     "gl"
+    ],
+    "description": "Informatique graphique, 3D, réalité virtuelle et interaction homme-machine",
+    "id": 2
+   },
+   {
+    "code": "MACS",
+    "nom": "Modélisation aléatoire et Calcul scientifique",
+    "groupe": "Créneau A",
+    "domaines": [
+     "mq",
+     "ia"
+    ],
+    "description": "Probabilités, processus aléatoires, statistique et calcul scientifique (simulation numérique, finance, assurance)",
+    "id": 3
+   },
+   {
+    "code": "SLR",
+    "nom": "Systèmes logiciels répartis",
+    "groupe": "Créneau A",
+    "domaines": [
+     "gl",
+     "cl"
+    ],
+    "description": "Systèmes distribués, logiciel à grande échelle, systèmes répartis",
+    "id": 4
+   },
+   {
+    "code": "TELECOM",
+    "nom": "Télécommunications : des données aux systèmes",
+    "groupe": "Créneau A",
+    "domaines": [
+     "rt",
+     "rf"
+    ],
+    "description": "Communications numériques, radio, optique, réseaux d'accès",
+    "id": 5
+   },
+   {
+    "code": "CYBER",
+    "nom": "Cybersécurité",
+    "groupe": "Créneau A",
+    "domaines": [
+     "cy"
+    ],
+    "description": "Sécurité des réseaux et des infrastructures (ancienne filière SR2I, renommée CYBER dans le tableau 2026)",
+    "id": 6
+   },
+   {
+    "code": "IMA",
+    "nom": "Image",
+    "groupe": "Créneau B",
+    "domaines": [
+     "sm",
+     "ia"
+    ],
+    "description": "Traitement et analyse d'images, vision",
+    "id": 7
+   },
+   {
+    "code": "MITRO",
+    "nom": "Mathématique, Informatique théorique et Recherche opérationnelle",
+    "groupe": "Créneau B",
+    "domaines": [
+     "mq",
+     "ia",
+     "cy"
+    ],
+    "description": "Mathématiques discrètes, informatique théorique, recherche opérationnelle, algorithmique (complexité, graphes, optimisation)",
+    "id": 8
+   },
+   {
+    "code": "MODS",
+    "nom": "Marchés, Organisations, Données, Stratégies",
+    "groupe": "Créneau B",
+    "domaines": [
+     "mi",
+     "ia",
+     "mq"
+    ],
+    "description": "Économie des marchés numériques, organisations, stratégie, données ; débouchés conseil, stratégie, analyse, finance",
+    "id": 9
+   },
+   {
+    "code": "SE",
+    "nom": "Systèmes embarqués",
+    "groupe": "Créneau B",
+    "domaines": [
+     "em",
+     "iot"
+    ],
+    "description": "Électronique numérique, logiciel embarqué, temps réel, systèmes critiques",
+    "id": 10
+   },
+   {
+    "code": "ACCQ",
+    "nom": "Algèbre appliquée",
+    "groupe": "Créneau C",
+    "domaines": [
+     "mq",
+     "cy"
+    ],
+    "description": "Algèbre appliquée au calcul, à la cryptographie et au quantique : codes correcteurs, cryptographie, information quantique",
+    "id": 11
+   },
+   {
+    "code": "RIO",
+    "nom": "Réseaux mobiles et Internet des objets",
+    "groupe": "Créneau C",
+    "domaines": [
+     "rt",
+     "iot"
+    ],
+    "description": "Réseaux mobiles 5G/6G et Internet des objets",
+    "id": 12
+   },
+   {
+    "code": "DSAI",
+    "nom": "Data Science & Artificial Intelligence",
+    "groupe": "Créneau C",
+    "domaines": [
+     "ia",
+     "mq"
+    ],
+    "description": "Science des données et apprentissage automatique (fondements statistiques)",
+    "id": 13
+   },
+   {
+    "code": "SPAI",
+    "nom": "Signal Processing & Artificial Intelligence",
+    "groupe": "Créneau C",
+    "domaines": [
+     "sm",
+     "ia"
+    ],
+    "description": "Traitement du signal, audio et IA",
+    "id": 14
+   }
+  ],
+  "eligibilite": [
+   "Être inscrit en 2A (INDP2) au moment de l'appel",
+   "Moyenne annuelle générale INDP1 ≥ 15,50/20 (session principale)",
+   "60 ECTS de 1A validés",
+   "Stage de formation humaine effectué et soumis à validation",
+   "Bonnes moyennes semestrielles en français et en anglais",
+   "TOEIC niveau B2 ou plus (si déjà passé)"
+  ],
+  "etapes": [
+   "Manifestation d'intérêt via le formulaire de la Direction des stages",
+   "Présélection par SUP'COM (peut dépasser 10 candidats)",
+   "Dépôt du dossier sur la plateforme Télécom Paris",
+   "Sélection sur dossier par Télécom Paris",
+   "Entretien de motivation devant un jury d'admission",
+   "Admission finale sur toute la scolarité 1A + 2A et les langues (anglais B2+)",
+   "Une baisse de rang ou de moyenne peut annuler la place, même après admission"
+  ],
+  "calendrier": [
+   {
+    "etape": "Publication de l'appel",
+    "date": "2026-09-07"
+   },
+   {
+    "etape": "Manifestation d'intérêt (14h)",
+    "date": "2026-09-10"
+   },
+   {
+    "etape": "Résultats de présélection SUP'COM",
+    "date": "2026-09-18"
+   },
+   {
+    "etape": "Dépôt sur la plateforme Télécom Paris",
+    "date": "2026-09-28"
+   }
+  ],
+  "documents": [
+   "Lettre de motivation",
+   "CV",
+   "Relevés de notes depuis le début des études supérieures",
+   "Certificats de classement (si disponibles)",
+   "Passeport ou CIN",
+   "Photo d'identité",
+   "Au moins 2 enseignants référents (nom, titre, e-mail)"
+  ],
+  "logement": "Résidences Télécom Paris (places limitées) ; en 2026-2027 tous les étudiants ayant sollicité la Maison de Tunisie (Cité internationale) ont obtenu une réponse favorable",
+  "bourses": [
+   {
+    "type": "MESRS (bourse nationale)",
+    "detail": "7 à 8 par an sur les 4 dernières années ; quota selon le classement de l'école"
+   },
+   {
+    "type": "Eiffel (excellence, gouvernement français)",
+    "detail": "Peut être proposée par Télécom Paris aux admis majors de leur promotion INDP1"
+   }
+  ],
+  "liens": [
+   {
+    "titre": "Candidature DD (page d'information)",
+    "url": "https://international-admission.telecom-paris.fr/dd_s2"
+   },
+   {
+    "titre": "Catalogue des cours 2026-2027",
+    "url": "https://synapses.telecom-paris.fr/catalogue/2026-2027/diplome/4/ING-master-of-science-in-engineering-diplome-d-ingenieur"
+   }
+  ],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": 10,
+    "boursesMESRS": 8,
+    "boursesEtrangeres": 2,
+    "typeBoursesEtrangeres": "Eiffel",
+    "note": null
+   },
+   {
+    "annee": "2024-2025",
+    "admis": 10,
+    "boursesMESRS": 8,
+    "boursesEtrangeres": 1,
+    "typeBoursesEtrangeres": "Eiffel",
+    "note": null
+   },
+   {
+    "annee": "2025-2026",
+    "admis": 9,
+    "boursesMESRS": 8,
+    "boursesEtrangeres": 1,
+    "typeBoursesEtrangeres": "Eiffel",
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 9,
+    "boursesMESRS": 7,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [],
+  "sources": [
+   "S33",
+   "S34",
+   "S35",
+   "S36"
+  ],
+  "notes": [
+   "2 filières à choisir ; d'après les relevés des derniers diplômés, elles peuvent venir de deux créneaux différents",
+   "Accès possible à certains parcours de master de l'IP Paris (liste non communiquée)",
+   "Le détail des parcours n'est pas fixé dans l'accord : il relève de Télécom Paris et de l'IP Paris",
+   "Tableau 2026 : CYBER remplace SR2I (Sécurité des réseaux et infrastructures informatiques, tableau 2025). On peut choisir des filières de créneaux différents (Direction des stages)."
+  ],
+  "ecoleId": "telecom-paris",
+  "id": "telecom-paris-dd",
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "gl",
+   "rt",
+   "rf",
+   "em",
+   "iot",
+   "sm",
+   "mq",
+   "mi"
+  ]
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité 3A (semestre d'études + PFE)",
+  "diplomeObtenu": null,
+  "dureeMois": 12,
+  "dureeTexte": "1 an : 1 semestre d'études + semestre de PFE",
+  "entree": "3A",
+  "langue": null,
+  "places": null,
+  "fraisScolarite": null,
+  "moisLancementAppel": null,
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Enseignements : bases de données, entrepreneuriat et innovation numérique, fondements des algorithmes, imagerie médicale, traitement des images, machine learning, programmation avancée, statistiques",
+    "groupe": null,
+    "domaines": [
+     "ia",
+     "sm",
+     "gl",
+     "mi",
+     "mq"
+    ],
+    "description": "Semestre de mobilité : bases de données, algorithmes, imagerie médicale, image, ML, statistiques, entrepreneuriat",
+    "id": 15
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": null,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2024-2025",
+    "admis": 0,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [
+   "places",
+   "calendrier",
+   "bourses"
+  ],
+  "sources": [
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "telecom-paris",
+  "id": "telecom-paris-mnd",
+  "domaines": [
+   "ia",
+   "gl",
+   "sm",
+   "mq",
+   "mi"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "DD",
+  "intitule": "Diplôme d'ingénieur IMT Atlantique",
+  "diplomeObtenu": "Diplôme d'ingénieur IMT Atlantique, grade de master + diplôme SUP'COM",
+  "dureeMois": 24,
+  "dureeTexte": "2 ans",
+  "entree": "Après la 2A SUP'COM",
+  "langue": null,
+  "places": 15,
+  "fraisScolarite": null,
+  "moisLancementAppel": "Mars",
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Healthcare engineering",
+    "groupe": null,
+    "domaines": [
+     "sm",
+     "iot",
+     "ia"
+    ],
+    "description": "Ingénierie pour la santé : imagerie médicale, dispositifs connectés, données de santé",
+    "id": 16
+   },
+   {
+    "code": null,
+    "nom": "Energy, nuclear and environmental engineering",
+    "groupe": null,
+    "domaines": [
+     "iot",
+     "mq"
+    ],
+    "description": "Énergie, nucléaire, environnement : seule la partie numérique (smart grid, modélisation, simulation) est dans le champ SUP'COM ; le nucléaire est hors champ",
+    "id": 17
+   },
+   {
+    "code": null,
+    "nom": "Computer science and networks",
+    "groupe": null,
+    "domaines": [
+     "gl",
+     "rt",
+     "cl",
+     "cy",
+     "ia"
+    ],
+    "description": "Informatique et réseaux, généraliste",
+    "id": 18
+   },
+   {
+    "code": null,
+    "nom": "Industrial engineering and organizations",
+    "groupe": null,
+    "domaines": [
+     "mi",
+     "mq"
+    ],
+    "description": "Génie industriel, organisation, logistique, optimisation des flux",
+    "id": 19
+   },
+   {
+    "code": null,
+    "nom": "Electrical engineering / robotics, electronics, automation, telecommunication and embedded systems",
+    "groupe": null,
+    "domaines": [
+     "em",
+     "iot",
+     "rt",
+     "rf"
+    ],
+    "description": "Électronique, automatique, robotique, télécoms, embarqué",
+    "id": 20
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [
+   {
+    "type": "MESRS",
+    "detail": "6 à 10 par an selon l'année"
+   },
+   {
+    "type": "IFT",
+    "detail": "Citée dans le tableau 2024-2025"
+   }
+  ],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": 10,
+    "boursesMESRS": 6,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2024-2025",
+    "admis": 12,
+    "boursesMESRS": 10,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2025-2026",
+    "admis": 9,
+    "boursesMESRS": 9,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 8,
+    "boursesMESRS": 8,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [
+   "eligibilite (moyenne minimale)",
+   "etapes",
+   "calendrier",
+   "documents",
+   "logement",
+   "langue",
+   "frais"
+  ],
+  "sources": [
+   "S34",
+   "S35",
+   "S36"
+  ],
+  "notes": [
+   "La filière énergie/nucléaire/environnement n'est reliée qu'à sa partie numérique (smart grid, modélisation) ; le nucléaire est hors du champ SUP'COM."
+  ],
+  "ecoleId": "imt-atlantique",
+  "id": "imt-atlantique-dd",
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "gl",
+   "rt",
+   "rf",
+   "em",
+   "iot",
+   "sm",
+   "mq",
+   "mi"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "DD",
+  "intitule": "Diplôme d'ingénieur généraliste du numérique Télécom SudParis",
+  "diplomeObtenu": "Diplôme d'ingénieur Télécom SudParis, grade de master + diplôme SUP'COM",
+  "dureeMois": 24,
+  "dureeTexte": "2 ans",
+  "entree": "Après la 2A SUP'COM (candidature en début de 2A)",
+  "langue": null,
+  "places": 6,
+  "fraisScolarite": null,
+  "moisLancementAppel": "Septembre",
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Computer Science",
+    "groupe": null,
+    "domaines": [
+     "gl",
+     "cl",
+     "cy"
+    ],
+    "description": "Informatique, systèmes, sécurité",
+    "id": 21
+   },
+   {
+    "code": null,
+    "nom": "Electrical Engineering",
+    "groupe": null,
+    "domaines": [
+     "rt",
+     "rf",
+     "em"
+    ],
+    "description": "Télécoms, électronique, radio",
+    "id": 22
+   },
+   {
+    "code": null,
+    "nom": "Data Science",
+    "groupe": null,
+    "domaines": [
+     "ia",
+     "mq"
+    ],
+    "description": "Science des données, statistique, apprentissage",
+    "id": 23
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [
+   {
+    "etape": "Publication de l'appel",
+    "date": "2026-09-25"
+   },
+   {
+    "etape": "Manifestation d'intérêt (14h)",
+    "date": "2026-09-29"
+   },
+   {
+    "etape": "Résultats de présélection SUP'COM",
+    "date": "2026-10-06"
+   },
+   {
+    "etape": "Dépôt de candidature",
+    "date": "2026-10-16"
+   }
+  ],
+  "documents": [],
+  "logement": null,
+  "bourses": [
+   {
+    "type": "MESRS",
+    "detail": "3 à 4 par an"
+   },
+   {
+    "type": "Eiffel / IFT",
+    "detail": "1 Eiffel en 2023-2024"
+   }
+  ],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": 7,
+    "boursesMESRS": 4,
+    "boursesEtrangeres": 1,
+    "typeBoursesEtrangeres": "Eiffel",
+    "note": null
+   },
+   {
+    "annee": "2024-2025",
+    "admis": 6,
+    "boursesMESRS": 3,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2025-2026",
+    "admis": 8,
+    "boursesMESRS": 4,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 5,
+    "boursesMESRS": 3,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [
+   "eligibilite (moyenne minimale)",
+   "documents",
+   "logement",
+   "frais"
+  ],
+  "sources": [
+   "S33",
+   "S34",
+   "S35",
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "telecom-sudparis",
+  "id": "telecom-sudparis-dd",
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "gl",
+   "rt",
+   "rf",
+   "em",
+   "mq"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "DD",
+  "intitule": "Diplôme d'ingénieur de spécialisation – Sécurité des systèmes informatiques et des communications",
+  "diplomeObtenu": "Diplôme d'ingénieur de spécialisation EURECOM (CTI) + diplôme SUP'COM",
+  "dureeMois": 24,
+  "dureeTexte": "4 semestres : 3 semestres de cours + 1 semestre de stage (20 semaines minimum, en entreprise, laboratoires exclus)",
+  "entree": "Inscrit en 3A SUP'COM",
+  "langue": "Anglais (cours 100 % en anglais)",
+  "places": "5 à 7 (tous programmes EURECOM)",
+  "fraisScolarite": "3 900 € pour 2026-2027 (l'étudiant reste inscrit à SUP'COM)",
+  "moisLancementAppel": "Mars",
+  "filieres": [
+   {
+    "code": "SSIC",
+    "nom": "Sécurité des systèmes informatiques et des communications",
+    "groupe": null,
+    "domaines": [
+     "cy"
+    ],
+    "description": "Sécurité des systèmes d'information et des communications",
+    "id": 24
+   }
+  ],
+  "eligibilite": [
+   "Être inscrit en 3e année du cycle ingénieur SUP'COM",
+   "Anglais B2 (TOEIC 785 ou plus, ou équivalent)",
+   "Français B1 (non francophones)"
+  ],
+  "etapes": [
+   "Contacter la Direction des stages SUP'COM",
+   "Nomination par SUP'COM auprès d'EURECOM",
+   "Candidature en ligne sur le portail EURECOM",
+   "Évaluation du dossier et décision (admis / non admis)",
+   "Webinaires « Prepare your stay » et « Preview days »"
+  ],
+  "calendrier": [
+   {
+    "etape": "Nominations par SUP'COM (à partir du)",
+    "date": "2025-10-15"
+   },
+   {
+    "etape": "Date limite de candidature",
+    "date": "2026-05-15"
+   }
+  ],
+  "documents": [
+   "Photo",
+   "Pièce d'identité ou passeport",
+   "CV",
+   "Lettre de motivation (1 page)",
+   "Relevés de notes de toutes les années (prépa comprise)",
+   "Certificat d'anglais B2",
+   "Certificat de français B1 (non francophones)",
+   "2 lettres de recommandation"
+  ],
+  "logement": "Aide à la recherche de logement (étudiants surtout à Antibes, Biot/Valbonne)",
+  "bourses": [],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": 4,
+    "boursesMESRS": 1,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2024-2025",
+    "admis": 6,
+    "boursesMESRS": 0,
+    "boursesEtrangeres": 1,
+    "typeBoursesEtrangeres": "IFT",
+    "note": null
+   },
+   {
+    "annee": "2025-2026",
+    "admis": 3,
+    "boursesMESRS": 0,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 1,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [],
+  "sources": [
+   "S34",
+   "S35",
+   "S36",
+   "S38"
+  ],
+  "notes": [
+   "Admissions comptées pour l'ensemble des DD EURECOM",
+   "Insertion (promos 2023-2024) : 88 % en emploi 6 mois après, premier salaire moyen 50 k€ brut/an"
+  ],
+  "ecoleId": "eurecom",
+  "id": "eurecom-dd-ingenieur",
+  "domaines": [
+   "cy"
+  ]
+ },
+ {
+  "type": "DD",
+  "intitule": "Diplôme national de master (90 ECTS)",
+  "diplomeObtenu": "Master (DNM) + diplôme SUP'COM",
+  "dureeMois": 18,
+  "dureeTexte": "3 semestres : 2 semestres de cours + 1 semestre de stage (20 semaines, entreprise ou laboratoire)",
+  "entree": null,
+  "langue": "Anglais",
+  "places": null,
+  "fraisScolarite": "À compléter",
+  "moisLancementAppel": null,
+  "filieres": [
+   {
+    "code": "MI-DS",
+    "nom": "Master Informatique – Data Science",
+    "groupe": null,
+    "domaines": [
+     "ia"
+    ],
+    "description": "Science des données",
+    "id": 25
+   },
+   {
+    "code": "MI-SEC",
+    "nom": "Master Informatique – Digital Security",
+    "groupe": null,
+    "domaines": [
+     "cy"
+    ],
+    "description": "Sécurité numérique",
+    "id": 26
+   },
+   {
+    "code": "MRT-ICS",
+    "nom": "Master Réseaux et Télécommunications – Intelligent Communication Systems",
+    "groupe": null,
+    "domaines": [
+     "rt",
+     "rf",
+     "ia"
+    ],
+    "description": "Systèmes de communication intelligents",
+    "id": 27
+   },
+   {
+    "code": "MRT-IOT",
+    "nom": "Master Réseaux et Télécommunications – Internet of Things",
+    "groupe": null,
+    "domaines": [
+     "iot",
+     "rt"
+    ],
+    "description": "Internet des objets",
+    "id": 28
+   }
+  ],
+  "eligibilite": [
+   "Anglais B2 (TOEIC 785 ou plus)",
+   "Français B1 (non francophones)"
+  ],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [],
+  "aCompleter": [
+   "entree",
+   "frais",
+   "calendrier"
+  ],
+  "sources": [
+   "S36",
+   "S38"
+  ],
+  "notes": [],
+  "ecoleId": "eurecom",
+  "id": "eurecom-dd-master",
+  "domaines": [
+   "ia",
+   "cy",
+   "rt",
+   "rf",
+   "iot"
+  ],
+  "etapesCommunes": true
+ },
+ {
+  "type": "DD",
+  "intitule": "M2 Systèmes Avancés de Radiocommunication (SAR)",
+  "diplomeObtenu": "Master mention électronique, énergie électrique, automatique + diplôme SUP'COM",
+  "dureeMois": 18,
+  "dureeTexte": "1,5 an",
+  "entree": null,
+  "langue": null,
+  "places": 5,
+  "fraisScolarite": null,
+  "moisLancementAppel": "Mai",
+  "filieres": [
+   {
+    "code": "SAR",
+    "nom": "Systèmes Avancés de Radiocommunication",
+    "groupe": null,
+    "domaines": [
+     "rf",
+     "rt"
+    ],
+    "description": "Systèmes avancés de radiocommunication (mention électronique, énergie électrique, automatique)",
+    "id": 29
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [
+   {
+    "type": "IFT",
+    "detail": "3 en 2023-2024"
+   }
+  ],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": 6,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 3,
+    "typeBoursesEtrangeres": "IFT",
+    "note": null
+   },
+   {
+    "annee": "2024-2025",
+    "admis": 1,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2025-2026",
+    "admis": 3,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 4,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 0,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [
+   "eligibilite",
+   "etapes",
+   "calendrier",
+   "documents",
+   "langue",
+   "frais",
+   "logement"
+  ],
+  "sources": [
+   "S34",
+   "S35",
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "centralesupelec",
+  "id": "centralesupelec-dd",
+  "domaines": [
+   "rt",
+   "rf"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "DD",
+  "intitule": "Diplôme d'ingénieur (Faculty of Computer Science and Mathematics)",
+  "diplomeObtenu": "Diplôme de Passau (intitulé exact à confirmer) + diplôme SUP'COM",
+  "dureeMois": 24,
+  "dureeTexte": "2 ans",
+  "entree": null,
+  "langue": null,
+  "places": 10,
+  "fraisScolarite": null,
+  "moisLancementAppel": "Avril",
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Information and Communication Systems",
+    "groupe": null,
+    "domaines": [
+     "rt",
+     "gl"
+    ],
+    "description": "Systèmes d'information et de communication",
+    "id": 30
+   },
+   {
+    "code": null,
+    "nom": "Programming and Software Systems",
+    "groupe": null,
+    "domaines": [
+     "gl"
+    ],
+    "description": "Programmation et systèmes logiciels",
+    "id": 31
+   },
+   {
+    "code": null,
+    "nom": "Intelligent Technical Systems",
+    "groupe": null,
+    "domaines": [
+     "ia",
+     "iot",
+     "em"
+    ],
+    "description": "Systèmes techniques intelligents : IA, robotique, systèmes embarqués",
+    "id": 32
+   },
+   {
+    "code": null,
+    "nom": "IT Security and Reliability",
+    "groupe": null,
+    "domaines": [
+     "cy"
+    ],
+    "description": "Sécurité et fiabilité informatiques",
+    "id": 33
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [
+   {
+    "type": "Erasmus+",
+    "detail": "Tous les admis récents (7, 10, 13, 4)"
+   }
+  ],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": 7,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 7,
+    "typeBoursesEtrangeres": "Erasmus",
+    "note": null
+   },
+   {
+    "annee": "2024-2025",
+    "admis": 10,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 10,
+    "typeBoursesEtrangeres": "Erasmus et autres",
+    "note": null
+   },
+   {
+    "annee": "2025-2026",
+    "admis": 13,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 13,
+    "typeBoursesEtrangeres": "Erasmus",
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 4,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 4,
+    "typeBoursesEtrangeres": "Erasmus",
+    "note": null
+   }
+  ],
+  "aCompleter": [
+   "diplomeObtenu exact",
+   "eligibilite",
+   "etapes",
+   "calendrier",
+   "documents",
+   "langue",
+   "frais"
+  ],
+  "sources": [
+   "S34",
+   "S35",
+   "S36"
+  ],
+  "notes": [
+   "Le tableau dit « Diplôme d'ingénieur » ; le diplôme allemand délivré est probablement un Master of Science, à confirmer"
+  ],
+  "ecoleId": "uni-passau",
+  "id": "uni-passau-dd",
+  "domaines": [
+   "ia",
+   "cy",
+   "gl",
+   "rt",
+   "em",
+   "iot"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "DD",
+  "intitule": "Diplôme d'ingénieur de l'information et de la communication",
+  "diplomeObtenu": "Diplôme de Trente (intitulé à confirmer) + diplôme SUP'COM",
+  "dureeMois": 18,
+  "dureeTexte": "1,5 an",
+  "entree": null,
+  "langue": null,
+  "places": "1 ou 2",
+  "fraisScolarite": null,
+  "moisLancementAppel": "Avril",
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Digital signal processing",
+    "groupe": null,
+    "domaines": [
+     "sm"
+    ],
+    "description": "Traitement numérique du signal",
+    "id": 34
+   },
+   {
+    "code": null,
+    "nom": "Intelligent optimization for data science",
+    "groupe": null,
+    "domaines": [
+     "mq",
+     "ia"
+    ],
+    "description": "Optimisation pour la science des données",
+    "id": 35
+   },
+   {
+    "code": null,
+    "nom": "Deep learning / computer vision",
+    "groupe": null,
+    "domaines": [
+     "ia",
+     "sm"
+    ],
+    "description": "Apprentissage profond et vision",
+    "id": 36
+   },
+   {
+    "code": null,
+    "nom": "Big data",
+    "groupe": null,
+    "domaines": [
+     "ia",
+     "cl"
+    ],
+    "description": "Données massives",
+    "id": 37
+   },
+   {
+    "code": null,
+    "nom": "Communications et réseaux",
+    "groupe": null,
+    "domaines": [
+     "rt"
+    ],
+    "description": "Communications et réseaux",
+    "id": 38
+   },
+   {
+    "code": null,
+    "nom": "Sécurité",
+    "groupe": null,
+    "domaines": [
+     "cy"
+    ],
+    "description": "Sécurité",
+    "id": 39
+   },
+   {
+    "code": null,
+    "nom": "Management",
+    "groupe": null,
+    "domaines": [
+     "mi"
+    ],
+    "description": "Management",
+    "id": 40
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [
+   {
+    "type": "Erasmus+",
+    "detail": "2 par an"
+   }
+  ],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": 1,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 1,
+    "typeBoursesEtrangeres": "Erasmus",
+    "note": null
+   },
+   {
+    "annee": "2024-2025",
+    "admis": 2,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 2,
+    "typeBoursesEtrangeres": "Erasmus",
+    "note": null
+   },
+   {
+    "annee": "2025-2026",
+    "admis": 2,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 2,
+    "typeBoursesEtrangeres": "Erasmus",
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 2,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 2,
+    "typeBoursesEtrangeres": "Erasmus",
+    "note": null
+   }
+  ],
+  "aCompleter": [
+   "eligibilite",
+   "etapes",
+   "calendrier",
+   "documents",
+   "langue",
+   "frais"
+  ],
+  "sources": [
+   "S34",
+   "S35",
+   "S36"
+  ],
+  "notes": [
+   "Candidature via l'Université de Carthage"
+  ],
+  "ecoleId": "unitn",
+  "id": "unitn-dd",
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "rt",
+   "sm",
+   "mq",
+   "mi"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité 3A (semestre d'études + PFE)",
+  "diplomeObtenu": null,
+  "dureeMois": 12,
+  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
+  "entree": "3A",
+  "langue": null,
+  "places": null,
+  "fraisScolarite": null,
+  "moisLancementAppel": null,
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Human machine dialogue, advanced computer vision, data mining, sensing and radar technologies, deep learning",
+    "groupe": null,
+    "domaines": [
+     "ia",
+     "sm",
+     "rf"
+    ],
+    "description": "Dialogue homme-machine, vision, fouille de données, radar",
+    "id": 41
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [],
+  "aCompleter": [],
+  "sources": [
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "unitn",
+  "id": "unitn-mnd",
+  "domaines": [
+   "ia",
+   "rf",
+   "sm"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "DD",
+  "intitule": "Master EEEA, parcours international ICS (Intelligent Communicating Systems)",
+  "diplomeObtenu": "Diplôme national de master + diplôme SUP'COM",
+  "dureeMois": null,
+  "dureeTexte": "Entrée directe en M2 : 1 semestre de cours + stage PFE (le tableau de la présentation indique 1,5 an)",
+  "entree": null,
+  "langue": null,
+  "places": "4 à 6",
+  "fraisScolarite": null,
+  "moisLancementAppel": "Avril",
+  "filieres": [
+   {
+    "code": "ICS",
+    "nom": "Intelligent Communicating Systems",
+    "groupe": null,
+    "domaines": [
+     "rt",
+     "rf",
+     "ia",
+     "cy"
+    ],
+    "description": "Télécommunications avancées, IA et cybersécurité (accès direct en M2)",
+    "id": 42
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [
+   {
+    "type": "Bourses Université de Rennes",
+    "detail": "6 en 2026-2027"
+   }
+  ],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2026-2027",
+    "admis": 6,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 6,
+    "typeBoursesEtrangeres": "Université de Rennes",
+    "note": null
+   }
+  ],
+  "aCompleter": [
+   "dureeMois",
+   "eligibilite",
+   "etapes",
+   "calendrier",
+   "documents",
+   "langue",
+   "frais"
+  ],
+  "sources": [
+   "S34",
+   "S36"
+  ],
+  "notes": [
+   "Nouveau programme (premier lancement 2025-2026)",
+   "Durée à confirmer : 1 an (M2) ou 1,5 an selon les documents"
+  ],
+  "ecoleId": "univ-rennes",
+  "id": "univ-rennes-dd",
+  "domaines": [
+   "ia",
+   "cy",
+   "rt",
+   "rf"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "DD",
+  "intitule": "Programme 1 : diplôme d'ingénieur ESIGELEC (CTI, grade de master, label EUR-ACE)",
+  "diplomeObtenu": "Diplôme d'ingénieur ESIGELEC + diplôme SUP'COM",
+  "dureeMois": 24,
+  "dureeTexte": "2 ans (3 semestres + stage PFE)",
+  "entree": null,
+  "langue": "Surtout en français, quelques cours en anglais",
+  "places": "1 à 3",
+  "fraisScolarite": "3 étudiants exonérés (2025-2026), puis 8 050 € par année pour les étudiants supplémentaires",
+  "moisLancementAppel": "Mars",
+  "filieres": [],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2026-2027",
+    "admis": 1,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [
+   "filieres",
+   "eligibilite",
+   "etapes",
+   "calendrier",
+   "documents"
+  ],
+  "sources": [
+   "S34",
+   "S36",
+   "S39"
+  ],
+  "notes": [
+   "Nouveau programme (premier lancement 2025-2026)",
+   "Le tableau ne précise pas les dominantes du diplôme d'ingénieur (cours surtout en français) : à compléter auprès de l'ESIGELEC."
+  ],
+  "ecoleId": "esigelec",
+  "id": "esigelec-dd-ingenieur",
+  "domaines": [],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "DD",
+  "intitule": "Programme 2 : master Ingénierie des systèmes complexes (ESIGELEC + INSA Rouen Normandie)",
+  "diplomeObtenu": "Diplôme national de master + diplôme SUP'COM",
+  "dureeMois": 24,
+  "dureeTexte": "4 semestres",
+  "entree": null,
+  "langue": "Anglais",
+  "places": null,
+  "fraisScolarite": "3 étudiants exonérés (2025-2026), puis 16 500 € pour 4 semestres",
+  "moisLancementAppel": null,
+  "filieres": [
+   {
+    "code": "ILTN",
+    "nom": "Ingénierie logicielle et transformation numérique",
+    "groupe": null,
+    "domaines": [
+     "gl",
+     "cl"
+    ],
+    "description": "Ingénierie logicielle et transformation numérique",
+    "id": 43
+   },
+   {
+    "code": "SEE",
+    "nom": "Systèmes électroniques embarqués",
+    "groupe": null,
+    "domaines": [
+     "em",
+     "iot"
+    ],
+    "description": "Systèmes électroniques embarqués",
+    "id": 44
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [],
+  "aCompleter": [],
+  "sources": [
+   "S34",
+   "S39"
+  ],
+  "notes": [],
+  "ecoleId": "esigelec",
+  "id": "esigelec-dd-master",
+  "domaines": [
+   "cl",
+   "gl",
+   "em",
+   "iot"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité (1 semestre à 1 an, PFE possible)",
+  "diplomeObtenu": null,
+  "dureeMois": null,
+  "dureeTexte": "1 semestre minimum, 1 an maximum (PFE de 4 à 6 mois possible)",
+  "entree": null,
+  "langue": null,
+  "places": "1 ou 2",
+  "fraisScolarite": "Exonéré",
+  "moisLancementAppel": "Mars",
+  "filieres": [
+   {
+    "code": "CERT",
+    "nom": "Cybersécurité des réseaux et de l'IoT",
+    "groupe": null,
+    "domaines": [
+     "cy",
+     "iot"
+    ],
+    "description": "Cybersécurité des réseaux et de l'IoT",
+    "id": 45
+   },
+   {
+    "code": "ISN",
+    "nom": "Ingénierie des services du numérique",
+    "groupe": null,
+    "domaines": [
+     "gl",
+     "cl"
+    ],
+    "description": "Ingénierie des services du numérique",
+    "id": 46
+   },
+   {
+    "code": "BDTN",
+    "nom": "Big data pour la transformation numérique",
+    "groupe": null,
+    "domaines": [
+     "ia",
+     "cl"
+    ],
+    "description": "Big data pour la transformation numérique",
+    "id": 47
+   },
+   {
+    "code": "IA-IR",
+    "nom": "Ingénierie d'affaires informatique et réseaux",
+    "groupe": null,
+    "domaines": [
+     "mi",
+     "rt"
+    ],
+    "description": "Ingénierie d'affaires informatique et réseaux (vente technique, avant-vente)",
+    "id": 48
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2025-2026",
+    "admis": 0,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [],
+  "sources": [
+   "S34",
+   "S36",
+   "S39"
+  ],
+  "notes": [],
+  "ecoleId": "esigelec",
+  "id": "esigelec-mnd",
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "gl",
+   "rt",
+   "iot",
+   "mi"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité (1 semestre à 1 an, PFE possible)",
+  "diplomeObtenu": null,
+  "dureeMois": null,
+  "dureeTexte": "1 semestre à 1 an",
+  "entree": null,
+  "langue": null,
+  "places": 2,
+  "fraisScolarite": null,
+  "moisLancementAppel": "Avril",
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Robotique",
+    "groupe": "Pôle informatique",
+    "domaines": [
+     "iot",
+     "em",
+     "ia"
+    ],
+    "description": "Robotique",
+    "id": 49
+   },
+   {
+    "code": null,
+    "nom": "Intelligence artificielle",
+    "groupe": "Pôle informatique",
+    "domaines": [
+     "ia"
+    ],
+    "description": "Intelligence artificielle",
+    "id": 50
+   },
+   {
+    "code": null,
+    "nom": "Cybersécurité",
+    "groupe": "Pôle informatique",
+    "domaines": [
+     "cy"
+    ],
+    "description": "Cybersécurité",
+    "id": 51
+   },
+   {
+    "code": null,
+    "nom": "Sciences de l'optimisation et des données",
+    "groupe": "Pôle ingénierie mathématique",
+    "domaines": [
+     "mq",
+     "ia"
+    ],
+    "description": "Optimisation, recherche opérationnelle, données",
+    "id": 52
+   },
+   {
+    "code": null,
+    "nom": "Finance quantitative",
+    "groupe": "Pôle ingénierie mathématique",
+    "domaines": [
+     "mq"
+    ],
+    "description": "Mathématiques financières, modélisation stochastique, risques",
+    "id": 53
+   },
+   {
+    "code": null,
+    "nom": "Modélisation et simulation",
+    "groupe": "Pôle ingénierie mathématique",
+    "domaines": [
+     "mq"
+    ],
+    "description": "Modélisation numérique et simulation",
+    "id": 54
+   },
+   {
+    "code": null,
+    "nom": "Mathématiques pour la santé et l'environnement",
+    "groupe": "Pôle ingénierie mathématique",
+    "domaines": [
+     "mq",
+     "sm"
+    ],
+    "description": "Modélisation mathématique appliquée à la santé et à l'environnement",
+    "id": 55
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2026-2027",
+    "admis": 1,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [],
+  "sources": [
+   "S34",
+   "S36"
+  ],
+  "notes": [
+   "Le tableau 2025-2026 indiquait une durée de 2 ans ; la présentation de septembre 2026 indique 1 semestre à 1 an"
+  ],
+  "ecoleId": "ensta-paris",
+  "id": "ensta-paris-mnd",
+  "domaines": [
+   "ia",
+   "cy",
+   "em",
+   "iot",
+   "sm",
+   "mq"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité 3A (semestre d'études + PFE)",
+  "diplomeObtenu": null,
+  "dureeMois": 12,
+  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
+  "entree": null,
+  "langue": null,
+  "places": "1 ou 2",
+  "fraisScolarite": null,
+  "moisLancementAppel": "Avril",
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Télécom sans fil et objets connectés",
+    "groupe": null,
+    "domaines": [
+     "rt",
+     "iot",
+     "rf"
+    ],
+    "description": "Radio et objets connectés",
+    "id": 56
+   },
+   {
+    "code": null,
+    "nom": "Infrastructure du Big Data et IoT",
+    "groupe": null,
+    "domaines": [
+     "cl",
+     "ia",
+     "iot"
+    ],
+    "description": "Infrastructures de données et IoT",
+    "id": 57
+   },
+   {
+    "code": null,
+    "nom": "Systèmes réseaux embarqués",
+    "groupe": null,
+    "domaines": [
+     "em",
+     "rt"
+    ],
+    "description": "Réseaux embarqués",
+    "id": 58
+   },
+   {
+    "code": null,
+    "nom": "Image et multimédia",
+    "groupe": null,
+    "domaines": [
+     "sm"
+    ],
+    "description": "Image et multimédia",
+    "id": 59
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": 2,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 2,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [],
+  "sources": [
+   "S34",
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "inp-toulouse",
+  "id": "inp-toulouse-mnd",
+  "domaines": [
+   "ia",
+   "cl",
+   "rt",
+   "rf",
+   "em",
+   "iot",
+   "sm"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité 3A (semestre d'études + PFE)",
+  "diplomeObtenu": null,
+  "dureeMois": 12,
+  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
+  "entree": null,
+  "langue": null,
+  "places": 4,
+  "fraisScolarite": null,
+  "moisLancementAppel": null,
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Machine learning, human data analytics, neural networks and deep learning, scientific computing with Python, reinforcement learning",
+    "groupe": null,
+    "domaines": [
+     "ia",
+     "mq"
+    ],
+    "description": "Apprentissage automatique, réseaux de neurones, apprentissage par renforcement, calcul scientifique en Python",
+    "id": 60
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": 2,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 2,
+    "typeBoursesEtrangeres": "Erasmus",
+    "note": null
+   },
+   {
+    "annee": "2025-2026",
+    "admis": 1,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 1,
+    "typeBoursesEtrangeres": "Erasmus",
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 0,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [],
+  "sources": [
+   "S34",
+   "S35",
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "unipd",
+  "id": "unipd-mnd",
+  "domaines": [
+   "ia",
+   "mq"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité 3A (semestre d'études + PFE)",
+  "diplomeObtenu": null,
+  "dureeMois": 12,
+  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
+  "entree": null,
+  "langue": null,
+  "places": "1 ou 2",
+  "fraisScolarite": null,
+  "moisLancementAppel": null,
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Advanced cloud, cloud services and systems, parallel and distributed computing",
+    "groupe": null,
+    "domaines": [
+     "cl",
+     "mq"
+    ],
+    "description": "Cloud avancé, calcul parallèle et distribué",
+    "id": 61
+   },
+   {
+    "code": null,
+    "nom": "Internet of things",
+    "groupe": null,
+    "domaines": [
+     "iot"
+    ],
+    "description": "Internet des objets",
+    "id": 62
+   },
+   {
+    "code": null,
+    "nom": "Machine learning on big data, deep learning",
+    "groupe": null,
+    "domaines": [
+     "ia"
+    ],
+    "description": "Apprentissage sur données massives",
+    "id": 63
+   },
+   {
+    "code": null,
+    "nom": "Cyber security",
+    "groupe": null,
+    "domaines": [
+     "cy"
+    ],
+    "description": "Cybersécurité",
+    "id": 64
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2023-2024",
+    "admis": 1,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 1,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2024-2025",
+    "admis": 2,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 2,
+    "typeBoursesEtrangeres": "Suisse",
+    "note": null
+   },
+   {
+    "annee": "2025-2026",
+    "admis": 0,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 0,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": null
+   }
+  ],
+  "aCompleter": [],
+  "sources": [
+   "S34",
+   "S35",
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "hepia",
+  "id": "hepia-mnd",
+  "domaines": [
+   "ia",
+   "cy",
+   "cl",
+   "iot",
+   "mq"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité d'un semestre d'hiver",
+  "diplomeObtenu": null,
+  "dureeMois": 6,
+  "dureeTexte": "1 semestre d'études (hiver)",
+  "entree": null,
+  "langue": null,
+  "places": 1,
+  "fraisScolarite": null,
+  "moisLancementAppel": "Mars",
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Digital image processing, interactive media",
+    "groupe": null,
+    "domaines": [
+     "sm"
+    ],
+    "description": "Traitement d'images, médias interactifs",
+    "id": 65
+   },
+   {
+    "code": null,
+    "nom": "Mobile communications, computer networks, information theory and coding",
+    "groupe": null,
+    "domaines": [
+     "rt",
+     "iot",
+     "mq"
+    ],
+    "description": "Communications mobiles, réseaux, théorie de l'information et codage",
+    "id": 66
+   },
+   {
+    "code": null,
+    "nom": "IoT",
+    "groupe": null,
+    "domaines": [
+     "iot"
+    ],
+    "description": "IoT",
+    "id": 67
+   },
+   {
+    "code": null,
+    "nom": "Database systems, data mining lab",
+    "groupe": null,
+    "domaines": [
+     "ia",
+     "gl"
+    ],
+    "description": "Bases de données, fouille de données",
+    "id": 68
+   },
+   {
+    "code": null,
+    "nom": "General business administration",
+    "groupe": null,
+    "domaines": [
+     "mi"
+    ],
+    "description": "Gestion des entreprises",
+    "id": 69
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [
+   {
+    "type": "Bourse allemande (Bade-Wurtemberg)",
+    "detail": "1 par an"
+   }
+  ],
+  "liens": [],
+  "admissions": [
+   {
+    "annee": "2025-2026",
+    "admis": 1,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 1,
+    "typeBoursesEtrangeres": "Baden",
+    "note": null
+   },
+   {
+    "annee": "2026-2027",
+    "admis": 1,
+    "boursesMESRS": null,
+    "boursesEtrangeres": 1,
+    "typeBoursesEtrangeres": "Baden",
+    "note": null
+   }
+  ],
+  "aCompleter": [],
+  "sources": [
+   "S34",
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "offenburg",
+  "id": "offenburg-mnd",
+  "domaines": [
+   "ia",
+   "gl",
+   "rt",
+   "iot",
+   "sm",
+   "mq",
+   "mi"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité 3A (semestre d'études + PFE)",
+  "diplomeObtenu": null,
+  "dureeMois": 12,
+  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
+  "entree": null,
+  "langue": null,
+  "places": null,
+  "fraisScolarite": null,
+  "moisLancementAppel": null,
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Infrastructures technologiques et nouveaux systèmes, network projects",
+    "groupe": null,
+    "domaines": [
+     "rt",
+     "cl"
+    ],
+    "description": "Infrastructures et projets réseaux",
+    "id": 70
+   },
+   {
+    "code": null,
+    "nom": "Internet of things, embedded systems applications",
+    "groupe": null,
+    "domaines": [
+     "iot",
+     "em"
+    ],
+    "description": "IoT et embarqué",
+    "id": 71
+   },
+   {
+    "code": null,
+    "nom": "Artificial intelligence",
+    "groupe": null,
+    "domaines": [
+     "ia"
+    ],
+    "description": "IA",
+    "id": 72
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [],
+  "aCompleter": [],
+  "sources": [
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "cnam",
+  "id": "cnam-mnd",
+  "domaines": [
+   "ia",
+   "cl",
+   "rt",
+   "em",
+   "iot"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité 3A (semestre d'études + PFE)",
+  "diplomeObtenu": null,
+  "dureeMois": 12,
+  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
+  "entree": null,
+  "langue": null,
+  "places": null,
+  "fraisScolarite": null,
+  "moisLancementAppel": null,
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Algorithmique répartie, distributed data, software testing",
+    "groupe": null,
+    "domaines": [
+     "gl",
+     "cl"
+    ],
+    "description": "Algorithmique répartie, données distribuées, test logiciel",
+    "id": 73
+   },
+   {
+    "code": null,
+    "nom": "Architecture de services et IoT, WLAN and IoT",
+    "groupe": null,
+    "domaines": [
+     "iot",
+     "rt"
+    ],
+    "description": "Architecture de services, WLAN, IoT",
+    "id": 74
+   },
+   {
+    "code": null,
+    "nom": "Réseaux cellulaires, advanced data networks",
+    "groupe": null,
+    "domaines": [
+     "rt"
+    ],
+    "description": "Réseaux cellulaires, réseaux de données avancés",
+    "id": 75
+   },
+   {
+    "code": null,
+    "nom": "Sécurité des SI, law and IT",
+    "groupe": null,
+    "domaines": [
+     "cy"
+    ],
+    "description": "Sécurité des SI, droit",
+    "id": 76
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [],
+  "aCompleter": [],
+  "sources": [
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "inp-grenoble",
+  "id": "inp-grenoble-mnd",
+  "domaines": [
+   "cy",
+   "cl",
+   "gl",
+   "rt",
+   "iot"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité 3A (semestre d'études + PFE)",
+  "diplomeObtenu": null,
+  "dureeMois": 12,
+  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
+  "entree": null,
+  "langue": null,
+  "places": null,
+  "fraisScolarite": null,
+  "moisLancementAppel": null,
+  "filieres": [
+   {
+    "code": null,
+    "nom": "Dynamic and social network analysis, machine learning, statistical learning, neural networks, linear system theory",
+    "groupe": null,
+    "domaines": [
+     "ia",
+     "mq"
+    ],
+    "description": "Analyse de réseaux sociaux, apprentissage statistique, théorie des systèmes linéaires",
+    "id": 77
+   }
+  ],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [],
+  "aCompleter": [],
+  "sources": [
+   "S36"
+  ],
+  "notes": [],
+  "ecoleId": "bilkent",
+  "id": "bilkent-mnd",
+  "domaines": [
+   "ia",
+   "mq"
+  ],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Mobilité (détails non communiqués)",
+  "diplomeObtenu": null,
+  "dureeMois": null,
+  "dureeTexte": null,
+  "entree": null,
+  "langue": null,
+  "places": null,
+  "fraisScolarite": null,
+  "moisLancementAppel": null,
+  "filieres": [],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [],
+  "aCompleter": [
+   "tout"
+  ],
+  "sources": [
+   "S37"
+  ],
+  "notes": [],
+  "ecoleId": "enseirb",
+  "id": "enseirb-mnd",
+  "domaines": [],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ },
+ {
+  "type": "MND",
+  "intitule": "Partenaire cité (détails non communiqués)",
+  "diplomeObtenu": null,
+  "dureeMois": null,
+  "dureeTexte": null,
+  "entree": null,
+  "langue": null,
+  "places": null,
+  "fraisScolarite": null,
+  "moisLancementAppel": null,
+  "filieres": [],
+  "eligibilite": [],
+  "etapes": [],
+  "calendrier": [],
+  "documents": [],
+  "logement": null,
+  "bourses": [],
+  "liens": [],
+  "admissions": [],
+  "aCompleter": [
+   "tout"
+  ],
+  "sources": [
+   "S36"
+  ],
+  "notes": [
+   "Cité dans la liste des partenaires de la présentation du 23/09/2026, pas dans la liste MND du règlement"
+  ],
+  "ecoleId": "ets-montreal",
+  "id": "ets-montreal-mnd",
+  "domaines": [],
+  "eligibiliteCommune": true,
+  "etapesCommunes": true
+ }
+]

@@ -1,19 +1,41 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { DataService } from '../../../../core/services/data.service';
+import { lireFiliere } from '../../../../core/utils/filieres';
+import { trierParAvenir } from '../../../../core/utils/niveaux';
 import { AsyncState } from '../../../../shared/components/async-state/async-state';
+import { DemandeGrille } from '../../../../shared/components/demande-grille/demande-grille';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
+import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
+import { MetierCard } from '../../../../shared/components/metier-card/metier-card';
+import { NiveauBadge } from '../../../../shared/components/niveau-badge/niveau-badge';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
 import { Roadmap } from '../../../../shared/components/roadmap/roadmap';
-import { TabDef, Tabs } from '../../../../shared/components/tabs/tabs';
+import { UeNom } from '../../../../shared/components/ue-nom/ue-nom';
+import {
+  DoubleDiplomeRef,
+  FormationsLiees,
+} from '../../components/formations-liees/formations-liees';
 
-/** Même modèle que la fiche domaine, pour une combinaison de deux domaines (ex. IA + Cyber). */
+/** Même structure que la fiche domaine, pour une combinaison de deux domaines (ex. IA + Cyber). */
 @Component({
   selector: 'app-fiche-combinaison',
-  imports: [RouterLink, PageHeader, Tabs, Roadmap, EmptyState, AsyncState],
+  imports: [
+    RouterLink,
+    PageHeader,
+    Roadmap,
+    EmptyState,
+    AsyncState,
+    InfoBulle,
+    NiveauBadge,
+    DemandeGrille,
+    MetierCard,
+    UeNom,
+    FormationsLiees,
+  ],
   templateUrl: './fiche-combinaison.html',
-  styleUrl: './fiche-combinaison.css',
+  styleUrl: '../fiche-domaine/fiche-domaine.css',
 })
 export class FicheCombinaison {
   protected readonly data = inject(DataService);
@@ -21,25 +43,26 @@ export class FicheCombinaison {
 
   readonly id = input.required<string>();
 
-  protected readonly tabs: TabDef[] = [
-    { id: 'presentation', label: 'Prérequis' },
-    { id: 'roadmap', label: 'Roadmap 1A / 2A / 3A' },
-    { id: 'metiers', label: 'Métiers' },
-  ];
-  protected readonly activeTab = signal('presentation');
-
   protected readonly combinaison = computed(() => this.data.combinaisons.get(this.id()));
   protected readonly parcours = computed(() => this.data.parcoursDe(this.id()));
   /** Domaines qui composent la combinaison (ceux qui existent encore). */
   protected readonly domaines = computed(() =>
-    (this.combinaison()?.domaines ?? []).flatMap((d) => {
-      const domaine = this.data.domaines.get(d);
-      return domaine ? [domaine] : [];
-    }),
+    this.data.domainesParIds(this.combinaison()?.domaines ?? []),
   );
   protected readonly metiers = computed(() =>
-    this.data.metiers.items().filter((m) => m.sources.includes(this.id())),
+    trierParAvenir(this.data.metiersParIds(this.combinaison()?.metiers ?? [])),
   );
+
+  /** Doubles diplômes de la combinaison, avec les filières qui la préparent. */
+  protected readonly doublesDiplomes = computed<DoubleDiplomeRef[]>(() => {
+    const c = this.combinaison();
+    if (!c) return [];
+    const filieres = c.filieres.map(lireFiliere);
+    return c.doublesDiplomes.map((programmeId) => ({
+      programmeId,
+      filieres: filieres.filter((f) => f.programmeId === programmeId).map((f) => f.code),
+    }));
+  });
 
   constructor() {
     effect(() => {

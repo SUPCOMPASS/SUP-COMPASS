@@ -1,0 +1,45 @@
+[
+ {
+  "cle": "atlas_seuil_combinaison",
+  "valeur": 4,
+  "description": "Écart maximal (points de compatibilité) entre les deux premiers domaines techniques pour proposer une combinaison, et entre Management et le premier domaine pour ajouter « + Management »"
+ },
+ {
+  "cle": "atlas_calcul",
+  "valeur": "Compétences : note d'un critère = moyenne de ses 2 affirmations (0 à 5), gardée avec une décimale. Ambitions : 11 thèmes notés de 0 à 5 sur un seul écran (ou passés). compat(v, p) = 100 × (1 − Σ|v'ᵢ − p'ᵢ| / (5 × n)), où v' et p' sont les valeurs diminuées de leur propre moyenne (on compare la forme, pas le niveau). Score d'un domaine = compat(compétences) si les ambitions sont ignorées ; sinon 0,5 × compat(compétences) + 0,5 × compat(ambitions). Ignorer les ambitions les retire du calcul (elles ne sont pas mises à 0). Tri sur la valeur exacte, affichage arrondi. Management (mi) n'est jamais classé seul : si son score ≥ score du 1er domaine technique − 4, le résultat ajoute « + Management ». Sinon, si les deux premiers domaines techniques sont à 4 points ou moins et que leur paire existe dans les combinaisons, le résultat propose la combinaison.",
+  "description": "Calcul de la compatibilité et du résultat"
+ },
+ {
+  "cle": "combinaison_min_metiers",
+  "valeur": 2,
+  "description": "Nombre minimal de métiers communs pour qu'une paire de domaines devienne une combinaison"
+ },
+ {
+  "cle": "exposition_seuils_mu",
+  "valeur": {
+   "fort": 0.55,
+   "moyen": 0.45
+  },
+  "description": "Seuils μ OIT pour l'exposition d'un groupe ISCO"
+ },
+ {
+  "cle": "risque_regle",
+  "valeur": "points = rang(exposition) + (1 - augmentation) + 1 si tendance < 0 + 1 si tendance = -2 ; fort >= 3, moyen = 2, faible <= 1",
+  "description": "Règle du risque"
+ },
+ {
+  "cle": "demande_2030_regle",
+  "valeur": "niveau actuel monté d'un cran si tendance = +2, descendu d'un cran si tendance = -2",
+  "description": "Projection 2030"
+ },
+ {
+  "cle": "avenir_regle",
+  "valeur": "points = moyenne des rangs de la demande 2030 (4 régions) + 0,5 x (2 - rang du risque) ; fort >= 2,5, faible < 1,75, sinon moyen",
+  "description": "Règle de l'avenir"
+ },
+ {
+  "cle": "agregation_regle",
+  "valeur": "domaine, sous-domaine, combinaison : moyenne des rangs (faible 1, moyen 2, fort 3) de leurs métiers, arrondie",
+  "description": "Agrégation"
+ }
+]

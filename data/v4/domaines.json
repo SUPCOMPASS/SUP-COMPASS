@@ -1,0 +1,2787 @@
+[
+ {
+  "id": "ia",
+  "nom": "IA & Data",
+  "icone": "brain",
+  "couleur": "#7C3AED",
+  "statut": "existant",
+  "resume": "Analyser les données, entraîner des modèles et créer des systèmes qui prédisent ou décident.",
+  "enBref": [
+   "Tu transformes des données brutes en décisions",
+   "Beaucoup de maths (probabilités, algèbre, optimisation) et de Python",
+   "Secteur qui recrute fort, en Tunisie comme à l'étranger"
+  ],
+  "tuVasAimerSi": [
+   "Tu aimes les maths appliquées et les statistiques",
+   "Tu aimes expérimenter et mesurer",
+   "Tu codes volontiers en Python"
+  ],
+  "prerequis": [
+   "Probabilités et statistiques",
+   "Algèbre linéaire",
+   "Optimisation",
+   "Programmation Python"
+  ],
+  "competences": [
+   "Machine learning et deep learning",
+   "Ingénierie des données (SQL, pipelines)",
+   "Visualisation",
+   "MLOps",
+   "IA générative / LLM"
+  ],
+  "outils": [
+   "Python, NumPy, pandas, scikit-learn",
+   "PyTorch / TensorFlow",
+   "SQL, Spark",
+   "Docker, MLflow"
+  ],
+  "certifications": [
+   "AWS Machine Learning",
+   "Google Professional ML Engineer",
+   "Azure AI Engineer",
+   "TensorFlow Developer"
+  ],
+  "clubs": [
+   "GDSC SUP'COM",
+   "AWS SUP'COM",
+   "IEEE SUP'COM",
+   "ACM SUP'COM"
+  ],
+  "profil": [
+   1,
+   5,
+   3,
+   2,
+   5,
+   4,
+   3,
+   5
+  ],
+  "type": "technique",
+  "ordre": 0,
+  "sousDomaines": [
+   "ia-donnees",
+   "ia-ingenierie",
+   "ia-recherche"
+  ],
+  "metiers": [
+   "ia-data-analyst",
+   "ia-bi",
+   "ia-data-scientist",
+   "ia-gouvernance",
+   "ia-ml-engineer",
+   "ia-data-engineer",
+   "ia-mlops",
+   "ia-llm",
+   "ia-agents",
+   "ia-architecte",
+   "ia-chercheur",
+   "ia-confiance"
+  ],
+  "metiersLies": [
+   "cy-cti",
+   "cl-hpc",
+   "em-adas",
+   "iot-edge-ai",
+   "iot-industrie",
+   "iot-robotique",
+   "sm-vision",
+   "sm-medical",
+   "sm-geomatique",
+   "sm-biometrie",
+   "sm-audio",
+   "mq-ro",
+   "mq-supply",
+   "mq-stochastique",
+   "mq-quant",
+   "mq-risques",
+   "mq-quantique"
+  ],
+  "niveaux": {
+   "nbMetiers": 12,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 7,
+    "fort": 5
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 6,
+    "moyen": 4,
+    "fort": 2
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 9
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "MDI03-01",
+    "intitule": "Eléments des sciences de données",
+    "semestre": "S3",
+    "score": 92,
+    "priorite": 3
+   },
+   {
+    "code": "MDI01-01",
+    "intitule": "Mathématiques et Probabilités",
+    "semestre": "S1",
+    "score": 67,
+    "priorite": 3
+   },
+   {
+    "code": "MDI02-01",
+    "intitule": "Optimisation et Signal",
+    "semestre": "S2",
+    "score": 42,
+    "priorite": 2
+   },
+   {
+    "code": "INF04-01",
+    "intitule": "Ingénierie des services ; Big Data et IA",
+    "semestre": "S4",
+    "score": 42,
+    "priorite": 2
+   },
+   {
+    "code": "INF01-01",
+    "intitule": "Algorithmique et programmation",
+    "semestre": "S1",
+    "score": 33,
+    "priorite": 1
+   },
+   {
+    "code": "INF02-01",
+    "intitule": "Bases de données et système",
+    "semestre": "S2",
+    "score": 33,
+    "priorite": 1
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "MDI01-01.3",
+    "intitule": "Probabilités et processus aléatoires",
+    "ueCode": "MDI01-01"
+   },
+   {
+    "id": "MDI02-01.2",
+    "intitule": "Optimisation convexe",
+    "ueCode": "MDI02-01"
+   },
+   {
+    "id": "MDI03-01.1",
+    "intitule": "Inférence statistique",
+    "ueCode": "MDI03-01"
+   },
+   {
+    "id": "MDI03-01.3",
+    "intitule": "Ingénierie des données",
+    "ueCode": "MDI03-01"
+   },
+   {
+    "id": "INF04-01/B2.1",
+    "intitule": "Fondement de l'IA",
+    "ueCode": "INF04-01/B2"
+   }
+  ],
+  "optionsSupcom": [
+   {
+    "sigle": "AIM",
+    "adequation": 51
+   },
+   {
+    "sigle": "SIA",
+    "adequation": 42
+   },
+   {
+    "sigle": "MIT",
+    "adequation": 35
+   }
+  ],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "MACS",
+     "IMA",
+     "MITRO",
+     "MODS",
+     "DSAI",
+     "SPAI"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Healthcare engineering",
+     "Computer science and networks"
+    ]
+   },
+   {
+    "programmeId": "telecom-sudparis-dd",
+    "ecoleId": "telecom-sudparis",
+    "filieres": [
+     "Data Science"
+    ]
+   },
+   {
+    "programmeId": "eurecom-dd-master",
+    "ecoleId": "eurecom",
+    "filieres": [
+     "MI-DS",
+     "MRT-ICS"
+    ]
+   },
+   {
+    "programmeId": "uni-passau-dd",
+    "ecoleId": "uni-passau",
+    "filieres": [
+     "Intelligent Technical Systems"
+    ]
+   },
+   {
+    "programmeId": "unitn-dd",
+    "ecoleId": "unitn",
+    "filieres": [
+     "Intelligent optimization for data science",
+     "Deep learning / computer vision",
+     "Big data"
+    ]
+   },
+   {
+    "programmeId": "univ-rennes-dd",
+    "ecoleId": "univ-rennes",
+    "filieres": [
+     "ICS"
+    ]
+   }
+  ],
+  "mobilites": [
+   "telecom-paris-mnd",
+   "unitn-mnd",
+   "esigelec-mnd",
+   "ensta-paris-mnd",
+   "inp-toulouse-mnd",
+   "unipd-mnd",
+   "hepia-mnd",
+   "offenburg-mnd",
+   "cnam-mnd",
+   "bilkent-mnd"
+  ],
+  "profilAmbitions": [
+   5,
+   3,
+   3,
+   3,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3
+  ]
+ },
+ {
+  "id": "cy",
+  "nom": "Cybersécurité",
+  "icone": "shield",
+  "couleur": "#DC2626",
+  "statut": "existant",
+  "resume": "Protéger réseaux, applications et données ; attaquer pour mieux défendre.",
+  "enBref": [
+   "Défense (SOC, réponse à incident) ou attaque éthique (pentest)",
+   "Réseaux, systèmes et cryptographie au cœur du métier",
+   "Option dédiée à SUP'COM : CySed + mastère avec l'ANSI"
+  ],
+  "tuVasAimerSi": [
+   "Tu aimes comprendre comment les choses cassent",
+   "Tu es rigoureux et curieux",
+   "Les CTF et les énigmes te motivent"
+  ],
+  "prerequis": [
+   "Réseaux IP",
+   "Systèmes d'exploitation (Linux)",
+   "Cryptographie",
+   "Programmation (Python, C)"
+  ],
+  "competences": [
+   "Tests d'intrusion",
+   "Supervision SOC / SIEM",
+   "Sécurité réseau et cloud",
+   "Analyse de risques et conformité (ISO 27001)",
+   "Forensic"
+  ],
+  "outils": [
+   "Wireshark, Nmap, Burp Suite",
+   "Metasploit, Kali Linux",
+   "SIEM (Splunk, Wazuh)",
+   "Ghidra"
+  ],
+  "certifications": [
+   "CompTIA Security+",
+   "CEH (accord EC-Council Academia évoqué, à vérifier)",
+   "OSCP",
+   "ISO 27001 Lead Implementer",
+   "CCNA Security"
+  ],
+  "clubs": [
+   "Cyber Security Club",
+   "IEEE SUP'COM"
+  ],
+  "profil": [
+   2,
+   3,
+   3,
+   3,
+   4,
+   3,
+   5,
+   3
+  ],
+  "type": "technique",
+  "ordre": 1,
+  "sousDomaines": [
+   "cy-defense",
+   "cy-offensive",
+   "cy-infra",
+   "cy-grc",
+   "cy-crypto"
+  ],
+  "metiers": [
+   "cy-soc",
+   "cy-detection",
+   "cy-ir",
+   "cy-cti",
+   "cy-pentester",
+   "cy-redteam",
+   "cy-appsec",
+   "cy-reverse",
+   "cy-reseau",
+   "cy-cloud",
+   "cy-iam",
+   "cy-ot",
+   "cy-embarque",
+   "cy-architecte",
+   "cy-grc",
+   "cy-auditeur",
+   "cy-dpo",
+   "cy-rssi",
+   "cy-crypto",
+   "cy-pki",
+   "cy-blockchain"
+  ],
+  "metiersLies": [
+   "ia-gouvernance",
+   "ia-confiance",
+   "gl-monetique",
+   "sm-biometrie",
+   "mq-qkd",
+   "mq-pqc"
+  ],
+  "niveaux": {
+   "nbMetiers": 21,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 1,
+    "moyen": 20,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 12,
+    "moyen": 8,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 8,
+    "fort": 13
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "INFSCS04-03",
+    "intitule": "Sécurité ; Économie et régulation du Digital",
+    "semestre": "S4",
+    "score": 58,
+    "priorite": 2
+   },
+   {
+    "code": "INF01-01",
+    "intitule": "Algorithmique et programmation",
+    "semestre": "S1",
+    "score": 42,
+    "priorite": 2
+   },
+   {
+    "code": "RES02-01",
+    "intitule": "Réseaux IP",
+    "semestre": "S2",
+    "score": 33,
+    "priorite": 1
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "INFSCS04-03/B1.1",
+    "intitule": "Algorithmes et Protocoles Cryptographiques",
+    "ueCode": "INFSCS04-03/B1"
+   },
+   {
+    "id": "INFSCS04-03/B1.2",
+    "intitule": "Cyber Security Fundamental",
+    "ueCode": "INFSCS04-03/B1"
+   }
+  ],
+  "optionsSupcom": [
+   {
+    "sigle": "CySed",
+    "adequation": 98
+   }
+  ],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "CYBER",
+     "MITRO",
+     "ACCQ"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Computer science and networks"
+    ]
+   },
+   {
+    "programmeId": "telecom-sudparis-dd",
+    "ecoleId": "telecom-sudparis",
+    "filieres": [
+     "Computer Science"
+    ]
+   },
+   {
+    "programmeId": "eurecom-dd-ingenieur",
+    "ecoleId": "eurecom",
+    "filieres": [
+     "SSIC"
+    ]
+   },
+   {
+    "programmeId": "eurecom-dd-master",
+    "ecoleId": "eurecom",
+    "filieres": [
+     "MI-SEC"
+    ]
+   },
+   {
+    "programmeId": "uni-passau-dd",
+    "ecoleId": "uni-passau",
+    "filieres": [
+     "IT Security and Reliability"
+    ]
+   },
+   {
+    "programmeId": "unitn-dd",
+    "ecoleId": "unitn",
+    "filieres": [
+     "Sécurité"
+    ]
+   },
+   {
+    "programmeId": "univ-rennes-dd",
+    "ecoleId": "univ-rennes",
+    "filieres": [
+     "ICS"
+    ]
+   }
+  ],
+  "mobilites": [
+   "esigelec-mnd",
+   "ensta-paris-mnd",
+   "hepia-mnd",
+   "inp-grenoble-mnd"
+  ],
+  "profilAmbitions": [
+   3,
+   5,
+   3,
+   3,
+   3,
+   1,
+   3,
+   3,
+   1,
+   3,
+   3
+  ]
+ },
+ {
+  "id": "cl",
+  "nom": "Cloud & DevOps",
+  "icone": "cloud",
+  "couleur": "#0EA5E9",
+  "statut": "nouveau (séparé de l'ancien « Cloud & Génie logiciel »)",
+  "resume": "Concevoir, automatiser et faire tourner les infrastructures où vivent les applications et l'IA.",
+  "enBref": [
+   "Très demandé partout, surtout au Golfe et en Europe",
+   "Linux, conteneurs, automatisation, sécurité",
+   "Les datacenters IA font exploser les besoins"
+  ],
+  "tuVasAimerSi": [
+   "Tu aimes que tout tourne sans panne",
+   "Tu aimes automatiser plutôt que répéter",
+   "Tu aimes Linux et les réseaux"
+  ],
+  "prerequis": [
+   "Linux et programmation système",
+   "Réseaux IP",
+   "Bases de données",
+   "Scripts (Python, Bash)"
+  ],
+  "competences": [
+   "Cloud public (AWS, Azure, GCP)",
+   "Conteneurs et Kubernetes",
+   "Infrastructure as Code (Terraform)",
+   "CI/CD et observabilité",
+   "FinOps et sécurité cloud",
+   "MLOps"
+  ],
+  "outils": [
+   "Linux, Bash, Python",
+   "Docker, Kubernetes, Helm",
+   "Terraform, Ansible",
+   "GitHub Actions / GitLab CI",
+   "Prometheus, Grafana"
+  ],
+  "certifications": [
+   "AWS Solutions Architect / SysOps",
+   "Azure Administrator (AZ-104)",
+   "Google Cloud Associate Engineer",
+   "CKA / CKAD (Kubernetes)",
+   "HashiCorp Terraform Associate"
+  ],
+  "clubs": [
+   "AWS SUP'COM",
+   "GDSC SUP'COM"
+  ],
+  "profil": [
+   2,
+   2,
+   4,
+   3,
+   4,
+   3,
+   5,
+   2
+  ],
+  "type": "technique",
+  "ordre": 2,
+  "sousDomaines": [
+   "cl-infra",
+   "cl-ops"
+  ],
+  "metiers": [
+   "cl-ingenieur",
+   "cl-architecte",
+   "cl-datacenter",
+   "cl-systemes",
+   "cl-hpc",
+   "cl-devops",
+   "cl-sre",
+   "cl-platform",
+   "cl-finops"
+  ],
+  "metiersLies": [
+   "ia-ml-engineer",
+   "ia-data-engineer",
+   "ia-mlops",
+   "ia-architecte",
+   "cy-detection",
+   "cy-appsec",
+   "cy-cloud",
+   "gl-automatisation",
+   "gl-architecte",
+   "gl-integration",
+   "rt-ran",
+   "rt-coeur",
+   "rt-ip",
+   "rt-netdevops",
+   "rt-sdn",
+   "rt-architecte",
+   "em-linux",
+   "iot-architecte",
+   "iot-jumeau",
+   "sm-video",
+   "mq-calcul"
+  ],
+  "niveaux": {
+   "nbMetiers": 9,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 7,
+    "fort": 2
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 6,
+    "moyen": 2,
+    "fort": 1
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 7
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "INF04-01",
+    "intitule": "Ingénierie des services ; Big Data et IA",
+    "semestre": "S4",
+    "score": 66,
+    "priorite": 3
+   },
+   {
+    "code": "INF02-01",
+    "intitule": "Bases de données et système",
+    "semestre": "S2",
+    "score": 42,
+    "priorite": 2
+   },
+   {
+    "code": "INF01-01",
+    "intitule": "Algorithmique et programmation",
+    "semestre": "S1",
+    "score": 33,
+    "priorite": 1
+   },
+   {
+    "code": "RES02-01",
+    "intitule": "Réseaux IP",
+    "semestre": "S2",
+    "score": 33,
+    "priorite": 1
+   },
+   {
+    "code": "INF03-01",
+    "intitule": "Conception et Développement avancés",
+    "semestre": "S3",
+    "score": 25,
+    "priorite": 1
+   },
+   {
+    "code": "RES04-01",
+    "intitule": "IoT et Cloud ; Mobile and Networking",
+    "semestre": "S4",
+    "score": 25,
+    "priorite": 1
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "INF02-01.3",
+    "intitule": "Linux et programmation système",
+    "ueCode": "INF02-01"
+   },
+   {
+    "id": "INF04-01/B1.2",
+    "intitule": "Technologies des services",
+    "ueCode": "INF04-01/B1"
+   },
+   {
+    "id": "INF04-01/B2.2",
+    "intitule": "Big Data",
+    "ueCode": "INF04-01/B2"
+   },
+   {
+    "id": "RES04-01/B1.2",
+    "intitule": "Fondement Cloud",
+    "ueCode": "RES04-01/B1"
+   }
+  ],
+  "optionsSupcom": [
+   {
+    "sigle": "MIT",
+    "adequation": 29
+   },
+   {
+    "sigle": "AIM",
+    "adequation": 20
+   }
+  ],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "GIN",
+     "SLR"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Computer science and networks"
+    ]
+   },
+   {
+    "programmeId": "telecom-sudparis-dd",
+    "ecoleId": "telecom-sudparis",
+    "filieres": [
+     "Computer Science"
+    ]
+   },
+   {
+    "programmeId": "unitn-dd",
+    "ecoleId": "unitn",
+    "filieres": [
+     "Big data"
+    ]
+   },
+   {
+    "programmeId": "esigelec-dd-master",
+    "ecoleId": "esigelec",
+    "filieres": [
+     "ILTN"
+    ]
+   }
+  ],
+  "mobilites": [
+   "esigelec-mnd",
+   "inp-toulouse-mnd",
+   "hepia-mnd",
+   "cnam-mnd",
+   "inp-grenoble-mnd"
+  ],
+  "profilAmbitions": [
+   3,
+   3,
+   5,
+   3,
+   3,
+   1,
+   1,
+   3,
+   1,
+   3,
+   3
+  ]
+ },
+ {
+  "id": "gl",
+  "nom": "Génie logiciel & Développement",
+  "icone": "code",
+  "couleur": "#16A34A",
+  "statut": "existant (séparé du Cloud)",
+  "resume": "Concevoir et coder des applications web, mobiles et métiers de qualité.",
+  "enBref": [
+   "Marché en baisse pour les profils juniors « codeurs »",
+   "L'IA écrit une grande part du code : la conception et la qualité comptent plus",
+   "Reste utile en combinaison (IA, Cloud, Produit)"
+  ],
+  "tuVasAimerSi": [
+   "Tu aimes construire des produits utilisés par d'autres",
+   "Tu aimes l'architecture et le code propre",
+   "Tu veux voir le résultat vite"
+  ],
+  "prerequis": [
+   "Algorithmique et programmation",
+   "Bases de données et système",
+   "Programmation orientée objet",
+   "Conception (UML)"
+  ],
+  "competences": [
+   "Architecture logicielle",
+   "Développement web et mobile",
+   "Tests et qualité",
+   "Développement assisté par IA",
+   "Méthodes agiles"
+  ],
+  "outils": [
+   "Java/Spring, Node.js",
+   "Angular / React",
+   "Flutter / Kotlin",
+   "Git",
+   "Assistants de code IA"
+  ],
+  "certifications": [
+   "Oracle Java",
+   "ISTQB (tests)",
+   "PSM I (Scrum)"
+  ],
+  "clubs": [
+   "ACM SUP'COM",
+   "GDSC SUP'COM",
+   "SJE – Junior Entreprise"
+  ],
+  "profil": [
+   1,
+   2,
+   4,
+   2,
+   5,
+   5,
+   3,
+   2
+  ],
+  "type": "technique",
+  "ordre": 3,
+  "sousDomaines": [
+   "gl-dev",
+   "gl-metier",
+   "gl-qualite",
+   "gl-architecture"
+  ],
+  "metiers": [
+   "gl-fullstack",
+   "gl-frontend",
+   "gl-backend",
+   "gl-mobile",
+   "gl-erp",
+   "gl-monetique",
+   "gl-corebanking",
+   "gl-qa",
+   "gl-automatisation",
+   "gl-architecte",
+   "gl-integration"
+  ],
+  "metiersLies": [
+   "ia-bi",
+   "ia-agents",
+   "cy-appsec",
+   "cy-blockchain",
+   "cl-devops",
+   "cl-platform",
+   "sm-xr",
+   "sm-3d"
+  ],
+  "niveaux": {
+   "nbMetiers": 11,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 7,
+    "fort": 4
+   },
+   "risque": "fort",
+   "risqueRepartition": {
+    "faible": 1,
+    "moyen": 3,
+    "fort": 7
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 5,
+    "moyen": 3,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "INF03-01",
+    "intitule": "Conception et Développement avancés",
+    "semestre": "S3",
+    "score": 100,
+    "priorite": 3
+   },
+   {
+    "code": "INF02-01",
+    "intitule": "Bases de données et système",
+    "semestre": "S2",
+    "score": 83,
+    "priorite": 3
+   },
+   {
+    "code": "INF01-01",
+    "intitule": "Algorithmique et programmation",
+    "semestre": "S1",
+    "score": 75,
+    "priorite": 3
+   },
+   {
+    "code": "INF04-01",
+    "intitule": "Ingénierie des services ; Big Data et IA",
+    "semestre": "S4",
+    "score": 34,
+    "priorite": 1
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "INF01-01.1",
+    "intitule": "Algorithmique et structures de données avancées",
+    "ueCode": "INF01-01"
+   },
+   {
+    "id": "INF02-01.1",
+    "intitule": "Conception des bases de données relationnelles",
+    "ueCode": "INF02-01"
+   },
+   {
+    "id": "INF02-01.2",
+    "intitule": "Programmation Orientée Objet (C++)",
+    "ueCode": "INF02-01"
+   },
+   {
+    "id": "INF03-01.1",
+    "intitule": "Unified Modeling Language",
+    "ueCode": "INF03-01"
+   },
+   {
+    "id": "INF03-01.2",
+    "intitule": "Technologies (Web et mobile)",
+    "ueCode": "INF03-01"
+   },
+   {
+    "id": "INF03-01.3",
+    "intitule": "Projet Développement (Web et Mobile)",
+    "ueCode": "INF03-01"
+   }
+  ],
+  "optionsSupcom": [
+   {
+    "sigle": "AIM",
+    "adequation": 16
+   },
+   {
+    "sigle": "SIA",
+    "adequation": 11
+   }
+  ],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "IGR",
+     "SLR"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Computer science and networks"
+    ]
+   },
+   {
+    "programmeId": "telecom-sudparis-dd",
+    "ecoleId": "telecom-sudparis",
+    "filieres": [
+     "Computer Science"
+    ]
+   },
+   {
+    "programmeId": "uni-passau-dd",
+    "ecoleId": "uni-passau",
+    "filieres": [
+     "Information and Communication Systems",
+     "Programming and Software Systems"
+    ]
+   },
+   {
+    "programmeId": "esigelec-dd-master",
+    "ecoleId": "esigelec",
+    "filieres": [
+     "ILTN"
+    ]
+   }
+  ],
+  "mobilites": [
+   "telecom-paris-mnd",
+   "esigelec-mnd",
+   "offenburg-mnd",
+   "inp-grenoble-mnd"
+  ],
+  "profilAmbitions": [
+   3,
+   3,
+   3,
+   5,
+   1,
+   1,
+   1,
+   1,
+   3,
+   1,
+   3
+  ]
+ },
+ {
+  "id": "rt",
+  "nom": "Réseaux & Télécoms",
+  "icone": "network",
+  "couleur": "#2563EB",
+  "statut": "existant",
+  "resume": "Concevoir, déployer et optimiser les réseaux mobiles (4G/5G), fixes (fibre) et IP.",
+  "enBref": [
+   "Le cœur historique de SUP'COM",
+   "5G lancée en Tunisie en février 2025, fibre en forte croissance",
+   "Évolue vers le cloud et l'automatisation (NetDevOps)"
+  ],
+  "tuVasAimerSi": [
+   "Tu veux comprendre comment Internet et le mobile marchent",
+   "Tu aimes le terrain et les grandes infrastructures",
+   "Tu aimes les protocoles et la configuration"
+  ],
+  "prerequis": [
+   "Fondements des réseaux",
+   "Réseaux IP",
+   "Théorie du signal",
+   "Probabilités"
+  ],
+  "competences": [
+   "Routage et commutation (OSPF, BGP, MPLS)",
+   "Radio mobile 4G/5G (planification, optimisation)",
+   "Cœur de réseau (EPC, 5GC, IMS)",
+   "Fibre FTTH / GPON",
+   "Automatisation réseau (Python, Ansible)"
+  ],
+  "outils": [
+   "Cisco / Huawei",
+   "GNS3, EVE-NG",
+   "Atoll, outils de drive test",
+   "Wireshark"
+  ],
+  "certifications": [
+   "CCNA / CCNP",
+   "HCIA / HCIP (Huawei)",
+   "CCNA Automation (ex-DevNet Associate)",
+   "ITIL 4 Foundation"
+  ],
+  "clubs": [
+   "IEEE SUP'COM",
+   "Connected Networks Lab"
+  ],
+  "profil": [
+   4,
+   3,
+   4,
+   4,
+   3,
+   2,
+   4,
+   2
+  ],
+  "type": "technique",
+  "ordre": 4,
+  "sousDomaines": [
+   "rt-mobile",
+   "rt-coeur",
+   "rt-fixe",
+   "rt-ops",
+   "rt-archi"
+  ],
+  "metiers": [
+   "rt-radio",
+   "rt-optim",
+   "rt-ran",
+   "rt-coeur",
+   "rt-transmission",
+   "rt-ip",
+   "rt-voip",
+   "rt-fibre",
+   "rt-noc",
+   "rt-admin",
+   "rt-netdevops",
+   "rt-sdn",
+   "rt-architecte",
+   "rt-avant-vente",
+   "rt-regulation"
+  ],
+  "metiersLies": [
+   "cy-reseau",
+   "cl-datacenter",
+   "rf-satellite",
+   "rf-optique",
+   "iot-ingenieur",
+   "iot-smartgrid",
+   "iot-smartcity",
+   "sm-signal",
+   "sm-broadcast"
+  ],
+  "niveaux": {
+   "nbMetiers": 15,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 0,
+    "moyen": 15,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 9,
+    "moyen": 2,
+    "fort": 4
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 1,
+    "moyen": 6,
+    "fort": 8
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "RES02-01",
+    "intitule": "Réseaux IP",
+    "semestre": "S2",
+    "score": 100,
+    "priorite": 3
+   },
+   {
+    "code": "RES03-01",
+    "intitule": "Réseaux sans fil et Mobiles",
+    "semestre": "S3",
+    "score": 89,
+    "priorite": 3
+   },
+   {
+    "code": "ELC03-01",
+    "intitule": "Systèmes de communication haut-débit",
+    "semestre": "S3",
+    "score": 83,
+    "priorite": 3
+   },
+   {
+    "code": "RES01-01",
+    "intitule": "Fondements des réseaux",
+    "semestre": "S1",
+    "score": 78,
+    "priorite": 3
+   },
+   {
+    "code": "MDI01-01",
+    "intitule": "Mathématiques et Probabilités",
+    "semestre": "S1",
+    "score": 50,
+    "priorite": 2
+   },
+   {
+    "code": "MDI02-01",
+    "intitule": "Optimisation et Signal",
+    "semestre": "S2",
+    "score": 50,
+    "priorite": 2
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "RES01-01.2",
+    "intitule": "Architectures et Fonctions des Réseaux de Télécommunication",
+    "ueCode": "RES01-01"
+   },
+   {
+    "id": "RES01-01.3",
+    "intitule": "Réseaux Locaux et IP",
+    "ueCode": "RES01-01"
+   },
+   {
+    "id": "RES02-01.1",
+    "intitule": "Routage et Commutation dans les réseaux",
+    "ueCode": "RES02-01"
+   },
+   {
+    "id": "RES02-01.2",
+    "intitule": "Pratique réseaux",
+    "ueCode": "RES02-01"
+   },
+   {
+    "id": "ELC03-01.2",
+    "intitule": "Transmission numérique",
+    "ueCode": "ELC03-01"
+   },
+   {
+    "id": "RES03-01.2",
+    "intitule": "Fondements et architectures des réseaux cellulaires",
+    "ueCode": "RES03-01"
+   },
+   {
+    "id": "RES03-01.3",
+    "intitule": "WLAN & Réseaux IP étendus",
+    "ueCode": "RES03-01"
+   },
+   {
+    "id": "RES04-01/B2.1",
+    "intitule": "Réseaux Large Bande LTE/LTE-Pro",
+    "ueCode": "RES04-01/B2"
+   },
+   {
+    "id": "RES04-01/B2.2",
+    "intitule": "Évolution et Migration vers la 6G",
+    "ueCode": "RES04-01/B2"
+   }
+  ],
+  "optionsSupcom": [
+   {
+    "sigle": "SysTIC",
+    "adequation": 22
+   },
+   {
+    "sigle": "CySed",
+    "adequation": 11
+   }
+  ],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "GIN",
+     "TELECOM",
+     "RIO"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Computer science and networks",
+     "Electrical engineering / robotics, electronics, automation, telecommunication and embedded systems"
+    ]
+   },
+   {
+    "programmeId": "telecom-sudparis-dd",
+    "ecoleId": "telecom-sudparis",
+    "filieres": [
+     "Electrical Engineering"
+    ]
+   },
+   {
+    "programmeId": "eurecom-dd-master",
+    "ecoleId": "eurecom",
+    "filieres": [
+     "MRT-ICS",
+     "MRT-IOT"
+    ]
+   },
+   {
+    "programmeId": "centralesupelec-dd",
+    "ecoleId": "centralesupelec",
+    "filieres": [
+     "SAR"
+    ]
+   },
+   {
+    "programmeId": "uni-passau-dd",
+    "ecoleId": "uni-passau",
+    "filieres": [
+     "Information and Communication Systems"
+    ]
+   },
+   {
+    "programmeId": "unitn-dd",
+    "ecoleId": "unitn",
+    "filieres": [
+     "Communications et réseaux"
+    ]
+   },
+   {
+    "programmeId": "univ-rennes-dd",
+    "ecoleId": "univ-rennes",
+    "filieres": [
+     "ICS"
+    ]
+   }
+  ],
+  "mobilites": [
+   "esigelec-mnd",
+   "inp-toulouse-mnd",
+   "offenburg-mnd",
+   "cnam-mnd",
+   "inp-grenoble-mnd"
+  ],
+  "profilAmbitions": [
+   1,
+   3,
+   3,
+   1,
+   5,
+   3,
+   1,
+   3,
+   3,
+   1,
+   3
+  ]
+ },
+ {
+  "id": "rf",
+  "nom": "Radiofréquences, Optique & Spatial",
+  "icone": "antenna",
+  "couleur": "#0891B2",
+  "statut": "existant (élargi à l'optique)",
+  "resume": "Maîtriser les ondes : antennes, circuits hyperfréquences, fibre optique, satellites.",
+  "enBref": [
+   "Physique des ondes + électronique haute fréquence",
+   "Peu de candidats, profils rares et recherchés",
+   "Labos dédiés : Radio Communications Lab, Optical Communication Lab"
+  ],
+  "tuVasAimerSi": [
+   "Tu as aimé l'électromagnétisme en prépa",
+   "Tu aimes la simulation et la mesure",
+   "La recherche ne te fait pas peur"
+  ],
+  "prerequis": [
+   "Électromagnétisme",
+   "Circuits et systèmes électroniques et hyperfréquences",
+   "Théorie du signal",
+   "Analyse mathématique"
+  ],
+  "competences": [
+   "Conception d'antennes",
+   "Circuits RF / micro-ondes",
+   "Propagation et bilan de liaison",
+   "Communications optiques",
+   "Mesure (analyseur de réseau, spectre)"
+  ],
+  "outils": [
+   "CST, HFSS",
+   "ADS (Keysight)",
+   "MATLAB",
+   "Analyseur de spectre / VNA"
+  ],
+  "certifications": [
+   "Certificats éditeurs (Keysight, Ansys)",
+   "FOA CFOT (fibre optique)"
+  ],
+  "clubs": [
+   "IEEE SUP'COM (société AP-S/MTT)"
+  ],
+  "profil": [
+   5,
+   5,
+   2,
+   4,
+   2,
+   3,
+   5,
+   4
+  ],
+  "type": "technique",
+  "ordre": 5,
+  "sousDomaines": [
+   "rf-hyper",
+   "rf-systemes",
+   "rf-optique"
+  ],
+  "metiers": [
+   "rf-ingenieur",
+   "rf-antennes",
+   "rf-rfic",
+   "rf-cem",
+   "rf-test",
+   "rf-radar",
+   "rf-satellite",
+   "rf-gnss",
+   "rf-photonique",
+   "rf-optique"
+  ],
+  "metiersLies": [
+   "rt-radio",
+   "rt-optim",
+   "rt-ran",
+   "rt-fibre",
+   "rt-regulation",
+   "em-fpga",
+   "iot-drones",
+   "sm-signal",
+   "mq-qkd"
+  ],
+  "niveaux": {
+   "nbMetiers": 10,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 4,
+    "moyen": 6,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 9,
+    "moyen": 1,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 5,
+    "fort": 5
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "ELC03-01",
+    "intitule": "Systèmes de communication haut-débit",
+    "semestre": "S3",
+    "score": 83,
+    "priorite": 3
+   },
+   {
+    "code": "ELC01-01",
+    "intitule": "Circuits et Systèmes électroniques et hyperfréquences",
+    "semestre": "S1",
+    "score": 50,
+    "priorite": 2
+   },
+   {
+    "code": "ELC02-01",
+    "intitule": "Technologies de traitement embarqué de l'information",
+    "semestre": "S2",
+    "score": 33,
+    "priorite": 1
+   },
+   {
+    "code": "RES03-01",
+    "intitule": "Réseaux sans fil et Mobiles",
+    "semestre": "S3",
+    "score": 33,
+    "priorite": 1
+   },
+   {
+    "code": "MDI01-01",
+    "intitule": "Mathématiques et Probabilités",
+    "semestre": "S1",
+    "score": 25,
+    "priorite": 1
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "ELC01-01.2",
+    "intitule": "Hyperfréquences",
+    "ueCode": "ELC01-01"
+   },
+   {
+    "id": "ELC01-01.3",
+    "intitule": "Antennes",
+    "ueCode": "ELC01-01"
+   },
+   {
+    "id": "ELC02-01.3",
+    "intitule": "Projet de conception RF et Electronique",
+    "ueCode": "ELC02-01"
+   },
+   {
+    "id": "ELC03-01.1",
+    "intitule": "Composants et Systèmes optiques",
+    "ueCode": "ELC03-01"
+   },
+   {
+    "id": "RES03-01.1",
+    "intitule": "Propagation multitrajets et diversités",
+    "ueCode": "RES03-01"
+   }
+  ],
+  "optionsSupcom": [
+   {
+    "sigle": "SysTIC",
+    "adequation": 36
+   }
+  ],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "TELECOM"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Electrical engineering / robotics, electronics, automation, telecommunication and embedded systems"
+    ]
+   },
+   {
+    "programmeId": "telecom-sudparis-dd",
+    "ecoleId": "telecom-sudparis",
+    "filieres": [
+     "Electrical Engineering"
+    ]
+   },
+   {
+    "programmeId": "eurecom-dd-master",
+    "ecoleId": "eurecom",
+    "filieres": [
+     "MRT-ICS"
+    ]
+   },
+   {
+    "programmeId": "centralesupelec-dd",
+    "ecoleId": "centralesupelec",
+    "filieres": [
+     "SAR"
+    ]
+   },
+   {
+    "programmeId": "univ-rennes-dd",
+    "ecoleId": "univ-rennes",
+    "filieres": [
+     "ICS"
+    ]
+   }
+  ],
+  "mobilites": [
+   "unitn-mnd",
+   "inp-toulouse-mnd"
+  ],
+  "profilAmbitions": [
+   1,
+   1,
+   1,
+   1,
+   3,
+   5,
+   3,
+   1,
+   3,
+   1,
+   3
+  ]
+ },
+ {
+  "id": "em",
+  "nom": "Électronique & Systèmes embarqués",
+  "icone": "cpu",
+  "couleur": "#EA580C",
+  "statut": "existant (élargi à l'électronique)",
+  "resume": "Concevoir le matériel et le logiciel qui font fonctionner les objets : cartes, microcontrôleurs, FPGA.",
+  "enBref": [
+   "Entre électronique et logiciel bas niveau",
+   "C/C++, microcontrôleurs, FPGA, temps réel",
+   "Fort besoin en Tunisie (automobile, aéronautique, électronique)"
+  ],
+  "tuVasAimerSi": [
+   "Tu aimes le concret et voir un objet fonctionner",
+   "Tu aimes souder, mesurer, déboguer",
+   "Tu préfères le C au Python"
+  ],
+  "prerequis": [
+   "Électronique analogique et numérique",
+   "Langage C",
+   "Architecture des ordinateurs",
+   "Traitement embarqué de l'information"
+  ],
+  "competences": [
+   "Programmation microcontrôleur (ARM, STM32)",
+   "Systèmes temps réel (RTOS)",
+   "Conception FPGA (VHDL/Verilog)",
+   "Conception de cartes (PCB)",
+   "Linux embarqué"
+  ],
+  "outils": [
+   "STM32CubeIDE, Keil",
+   "Vivado / Quartus",
+   "KiCad / Altium",
+   "Oscilloscope, analyseur logique"
+  ],
+  "certifications": [
+   "ARM Accredited Engineer",
+   "AUTOSAR (formations éditeurs)",
+   "ISO 26262 (sûreté automobile)"
+  ],
+  "clubs": [
+   "IEEE SUP'COM",
+   "FabLab / IoT Lab"
+  ],
+  "profil": [
+   5,
+   3,
+   3,
+   5,
+   4,
+   3,
+   4,
+   2
+  ],
+  "type": "technique",
+  "ordre": 6,
+  "sousDomaines": [
+   "em-logiciel",
+   "em-materiel",
+   "em-systemes"
+  ],
+  "metiers": [
+   "em-logiciel",
+   "em-linux",
+   "em-auto",
+   "em-critique",
+   "em-hardware",
+   "em-fpga",
+   "em-asic",
+   "em-verification",
+   "em-test",
+   "em-surete",
+   "em-adas",
+   "em-ve"
+  ],
+  "metiersLies": [
+   "cy-reverse",
+   "cy-embarque",
+   "rf-ingenieur",
+   "rf-rfic",
+   "rf-cem",
+   "iot-ingenieur",
+   "iot-edge-ai",
+   "iot-scada",
+   "iot-robotique",
+   "iot-drones"
+  ],
+  "niveaux": {
+   "nbMetiers": 12,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 12,
+    "moyen": 0,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 12,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 0,
+    "fort": 12
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "faible"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "ELC02-01",
+    "intitule": "Technologies de traitement embarqué de l'information",
+    "semestre": "S2",
+    "score": 67,
+    "priorite": 3
+   },
+   {
+    "code": "ELC01-01",
+    "intitule": "Circuits et Systèmes électroniques et hyperfréquences",
+    "semestre": "S1",
+    "score": 50,
+    "priorite": 2
+   },
+   {
+    "code": "INF01-01",
+    "intitule": "Algorithmique et programmation",
+    "semestre": "S1",
+    "score": 33,
+    "priorite": 1
+   },
+   {
+    "code": "INF02-01",
+    "intitule": "Bases de données et système",
+    "semestre": "S2",
+    "score": 25,
+    "priorite": 1
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "ELC01-01.1",
+    "intitule": "Circuits et Systèmes Numériques",
+    "ueCode": "ELC01-01"
+   },
+   {
+    "id": "ELC02-01.1",
+    "intitule": "Architecture et programmation embarquée",
+    "ueCode": "ELC02-01"
+   }
+  ],
+  "optionsSupcom": [
+   {
+    "sigle": "SysTIC",
+    "adequation": 22
+   }
+  ],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "SE"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Electrical engineering / robotics, electronics, automation, telecommunication and embedded systems"
+    ]
+   },
+   {
+    "programmeId": "telecom-sudparis-dd",
+    "ecoleId": "telecom-sudparis",
+    "filieres": [
+     "Electrical Engineering"
+    ]
+   },
+   {
+    "programmeId": "uni-passau-dd",
+    "ecoleId": "uni-passau",
+    "filieres": [
+     "Intelligent Technical Systems"
+    ]
+   },
+   {
+    "programmeId": "esigelec-dd-master",
+    "ecoleId": "esigelec",
+    "filieres": [
+     "SEE"
+    ]
+   }
+  ],
+  "mobilites": [
+   "ensta-paris-mnd",
+   "inp-toulouse-mnd",
+   "cnam-mnd"
+  ],
+  "profilAmbitions": [
+   3,
+   3,
+   1,
+   1,
+   1,
+   3,
+   5,
+   3,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "id": "iot",
+  "nom": "IoT, Robotique & Systèmes cyber-physiques",
+  "icone": "radio",
+  "couleur": "#0D9488",
+  "statut": "nouveau (proposé)",
+  "resume": "Relier capteurs, réseaux et IA pour créer des objets et des usines intelligentes.",
+  "enBref": [
+   "Objets connectés, robots, drones, usines et réseaux électriques pilotés par les données",
+   "Mélange électronique, réseaux, logiciel et IA",
+   "Secteurs : industrie, énergie, santé, agriculture, villes"
+  ],
+  "tuVasAimerSi": [
+   "Tu aimes les projets complets, du capteur au tableau de bord",
+   "Tu touches à tout (électronique, code, réseau)",
+   "Tu aimes le travail en équipe pluridisciplinaire"
+  ],
+  "prerequis": [
+   "Technologies de traitement embarqué",
+   "Réseaux IP",
+   "Programmation C et Python",
+   "Bases du signal"
+  ],
+  "competences": [
+   "Capteurs et microcontrôleurs",
+   "Réseaux IoT (LoRaWAN, NB-IoT, BLE, 5G)",
+   "Plateformes IoT cloud",
+   "Edge AI",
+   "Sécurité des objets"
+  ],
+  "outils": [
+   "ESP32, Raspberry Pi",
+   "MQTT, Node-RED",
+   "AWS IoT / Azure IoT",
+   "TinyML"
+  ],
+  "certifications": [
+   "Cisco IoT",
+   "AWS IoT",
+   "LoRa Alliance"
+  ],
+  "clubs": [
+   "IoT & Embedded Systems Lab",
+   "IEEE SUP'COM",
+   "AWS SUP'COM"
+  ],
+  "profil": [
+   5,
+   3,
+   4,
+   5,
+   4,
+   4,
+   3,
+   3
+  ],
+  "type": "technique",
+  "ordre": 7,
+  "sousDomaines": [
+   "iot-objets",
+   "iot-industrie",
+   "iot-robotique",
+   "iot-applications"
+  ],
+  "metiers": [
+   "iot-ingenieur",
+   "iot-architecte",
+   "iot-edge-ai",
+   "iot-industrie",
+   "iot-scada",
+   "iot-jumeau",
+   "iot-robotique",
+   "iot-drones",
+   "iot-smartgrid",
+   "iot-smartcity",
+   "iot-esante",
+   "iot-agritech"
+  ],
+  "metiersLies": [
+   "cy-ot",
+   "cy-embarque",
+   "em-logiciel",
+   "em-ve"
+  ],
+  "niveaux": {
+   "nbMetiers": 12,
+   "exposition": "faible",
+   "expositionRepartition": {
+    "faible": 10,
+    "moyen": 2,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 12,
+    "moyen": 0,
+    "fort": 0
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 11
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "ELC02-01",
+    "intitule": "Technologies de traitement embarqué de l'information",
+    "semestre": "S2",
+    "score": 50,
+    "priorite": 2
+   },
+   {
+    "code": "RES04-01",
+    "intitule": "IoT et Cloud ; Mobile and Networking",
+    "semestre": "S4",
+    "score": 25,
+    "priorite": 1
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "ELC02-01.1",
+    "intitule": "Architecture et programmation embarquée",
+    "ueCode": "ELC02-01"
+   },
+   {
+    "id": "RES04-01/B1.1",
+    "intitule": "IoT devices",
+    "ueCode": "RES04-01/B1"
+   }
+  ],
+  "optionsSupcom": [
+   {
+    "sigle": "SysTIC",
+    "adequation": 36
+   },
+   {
+    "sigle": "AIM",
+    "adequation": 16
+   }
+  ],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "SE",
+     "RIO"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Healthcare engineering",
+     "Energy, nuclear and environmental engineering",
+     "Electrical engineering / robotics, electronics, automation, telecommunication and embedded systems"
+    ]
+   },
+   {
+    "programmeId": "eurecom-dd-master",
+    "ecoleId": "eurecom",
+    "filieres": [
+     "MRT-IOT"
+    ]
+   },
+   {
+    "programmeId": "uni-passau-dd",
+    "ecoleId": "uni-passau",
+    "filieres": [
+     "Intelligent Technical Systems"
+    ]
+   },
+   {
+    "programmeId": "esigelec-dd-master",
+    "ecoleId": "esigelec",
+    "filieres": [
+     "SEE"
+    ]
+   }
+  ],
+  "mobilites": [
+   "esigelec-mnd",
+   "ensta-paris-mnd",
+   "inp-toulouse-mnd",
+   "hepia-mnd",
+   "offenburg-mnd",
+   "cnam-mnd",
+   "inp-grenoble-mnd"
+  ],
+  "profilAmbitions": [
+   3,
+   3,
+   3,
+   1,
+   3,
+   1,
+   3,
+   5,
+   1,
+   3,
+   3
+  ]
+ },
+ {
+  "id": "sm",
+  "nom": "Signal, Image & Multimédia",
+  "icone": "image",
+  "couleur": "#DB2777",
+  "statut": "nouveau (proposé)",
+  "resume": "Traiter et comprendre images, vidéos, sons et signaux : vision, compression, imagerie médicale.",
+  "enBref": [
+   "2 options SUP'COM sur 5 y sont liées : SIA et AIM",
+   "Mélange de maths du signal et d'IA",
+   "Débouchés : vision, santé, audiovisuel, automobile"
+  ],
+  "tuVasAimerSi": [
+   "Tu aimes les maths du signal (Fourier, filtrage)",
+   "L'image et le son t'intéressent",
+   "Tu veux un domaine à la fois créatif et rigoureux"
+  ],
+  "prerequis": [
+   "Optimisation et signal",
+   "Mathématiques et probabilités",
+   "Traitement embarqué de l'information",
+   "Programmation Python / C++"
+  ],
+  "competences": [
+   "Traitement du signal et de l'image",
+   "Vision par ordinateur",
+   "Compression audio/vidéo",
+   "Apprentissage profond pour l'image",
+   "Traitement de la parole"
+  ],
+  "outils": [
+   "MATLAB",
+   "OpenCV",
+   "PyTorch",
+   "FFmpeg"
+  ],
+  "certifications": [
+   "OpenCV / NVIDIA DLI (Deep Learning Institute)"
+  ],
+  "clubs": [
+   "IEEE SUP'COM (Signal Processing Society)",
+   "GDSC SUP'COM"
+  ],
+  "profil": [
+   2,
+   5,
+   3,
+   3,
+   4,
+   5,
+   4,
+   4
+  ],
+  "type": "technique",
+  "ordre": 8,
+  "sousDomaines": [
+   "sm-image",
+   "sm-signal",
+   "sm-media"
+  ],
+  "metiers": [
+   "sm-vision",
+   "sm-medical",
+   "sm-geomatique",
+   "sm-biometrie",
+   "sm-signal",
+   "sm-audio",
+   "sm-video",
+   "sm-broadcast",
+   "sm-xr",
+   "sm-3d"
+  ],
+  "metiersLies": [
+   "rf-radar",
+   "rf-gnss",
+   "em-adas",
+   "iot-esante"
+  ],
+  "niveaux": {
+   "nbMetiers": 10,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 2,
+    "moyen": 6,
+    "fort": 2
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 3,
+    "fort": 4
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 4,
+    "moyen": 3,
+    "fort": 3
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "MDI01-01",
+    "intitule": "Mathématiques et Probabilités",
+    "semestre": "S1",
+    "score": 75,
+    "priorite": 3
+   },
+   {
+    "code": "MDI02-01",
+    "intitule": "Optimisation et Signal",
+    "semestre": "S2",
+    "score": 67,
+    "priorite": 3
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "MDI01-01.2",
+    "intitule": "Théorie du signal",
+    "ueCode": "MDI01-01"
+   },
+   {
+    "id": "MDI02-01.3",
+    "intitule": "Traitement du signal",
+    "ueCode": "MDI02-01"
+   }
+  ],
+  "optionsSupcom": [
+   {
+    "sigle": "SIA",
+    "adequation": 69
+   },
+   {
+    "sigle": "AIM",
+    "adequation": 31
+   }
+  ],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "IGR",
+     "IMA",
+     "SPAI"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Healthcare engineering"
+    ]
+   },
+   {
+    "programmeId": "unitn-dd",
+    "ecoleId": "unitn",
+    "filieres": [
+     "Digital signal processing",
+     "Deep learning / computer vision"
+    ]
+   }
+  ],
+  "mobilites": [
+   "telecom-paris-mnd",
+   "unitn-mnd",
+   "ensta-paris-mnd",
+   "inp-toulouse-mnd",
+   "offenburg-mnd"
+  ],
+  "profilAmbitions": [
+   3,
+   1,
+   1,
+   3,
+   3,
+   3,
+   1,
+   1,
+   5,
+   1,
+   3
+  ]
+ },
+ {
+  "id": "mq",
+  "nom": "Mathématiques appliquées, Modélisation & Quantique",
+  "icone": "sigma",
+  "couleur": "#4F46E5",
+  "statut": "nouveau v4 (tiré des filières MACS, MITRO, ACCQ de Télécom Paris et du pôle mathématique de l'ENSTA)",
+  "resume": "Modéliser, optimiser et calculer : recherche opérationnelle, aléatoire, calcul scientifique, cryptographie mathématique et quantique.",
+  "enBref": [
+   "Le socle mathématique de l'IA, de la cryptographie et des télécoms",
+   "Débouchés en optimisation, simulation, statistique, finance quantitative et quantique",
+   "Souvent un doctorat pour la recherche et le quantique"
+  ],
+  "tuVasAimerSi": [
+   "Tu aimes les maths pour elles-mêmes",
+   "Tu aimes trouver la meilleure solution parmi des milliards",
+   "La cryptographie ou le quantique te fascinent"
+  ],
+  "prerequis": [
+   "Mathématiques pour les TIC",
+   "Probabilités et processus aléatoires",
+   "Recherche opérationnelle et optimisation convexe",
+   "Inférence statistique",
+   "Théorie de l'information et codage"
+  ],
+  "competences": [
+   "Optimisation et recherche opérationnelle",
+   "Modélisation stochastique",
+   "Calcul scientifique et simulation",
+   "Cryptographie et codes correcteurs",
+   "Algorithmique quantique"
+  ],
+  "outils": [
+   "Python (NumPy, SciPy), Julia",
+   "Solveurs d'optimisation (Gurobi, CPLEX, OR-Tools)",
+   "MATLAB",
+   "Qiskit, PennyLane",
+   "SageMath"
+  ],
+  "certifications": [
+   "IBM Certified Associate Developer – Quantum Computation",
+   "Certificats d'actuariat (selon pays)"
+  ],
+  "clubs": [
+   "ACM SUP'COM",
+   "IEEE SUP'COM"
+  ],
+  "profil": [
+   1,
+   5,
+   2,
+   2,
+   4,
+   3,
+   5,
+   5
+  ],
+  "type": "technique",
+  "ordre": 9,
+  "sousDomaines": [
+   "mq-optimisation",
+   "mq-modelisation",
+   "mq-finance",
+   "mq-quantique"
+  ],
+  "metiers": [
+   "mq-ro",
+   "mq-supply",
+   "mq-calcul",
+   "mq-stochastique",
+   "mq-actuaire",
+   "mq-quant",
+   "mq-risques",
+   "mq-quantique",
+   "mq-qkd",
+   "mq-pqc",
+   "mq-chercheur"
+  ],
+  "metiersLies": [
+   "ia-data-scientist",
+   "ia-chercheur",
+   "cy-crypto",
+   "cy-blockchain",
+   "cl-hpc",
+   "iot-jumeau",
+   "mi-strategie"
+  ],
+  "niveaux": {
+   "nbMetiers": 11,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 2,
+    "moyen": 8,
+    "fort": 1
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 5,
+    "moyen": 5,
+    "fort": 1
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 0,
+    "moyen": 7,
+    "fort": 4
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
+    },
+    "2030": {
+     "tn": "moyen",
+     "eu": "fort",
+     "na": "fort",
+     "gcc": "moyen"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "MDI01-01",
+    "intitule": "Mathématiques et Probabilités",
+    "semestre": "S1",
+    "score": 83,
+    "priorite": 3
+   },
+   {
+    "code": "MDI03-01",
+    "intitule": "Eléments des sciences de données",
+    "semestre": "S3",
+    "score": 75,
+    "priorite": 3
+   },
+   {
+    "code": "MDI02-01",
+    "intitule": "Optimisation et Signal",
+    "semestre": "S2",
+    "score": 50,
+    "priorite": 2
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "MDI01-01.1",
+    "intitule": "Mathématiques pour les TIC",
+    "ueCode": "MDI01-01"
+   },
+   {
+    "id": "MDI01-01.3",
+    "intitule": "Probabilités et processus aléatoires",
+    "ueCode": "MDI01-01"
+   },
+   {
+    "id": "MDI02-01.1",
+    "intitule": "Recherche opérationnelle",
+    "ueCode": "MDI02-01"
+   },
+   {
+    "id": "MDI02-01.2",
+    "intitule": "Optimisation convexe",
+    "ueCode": "MDI02-01"
+   },
+   {
+    "id": "MDI03-01.1",
+    "intitule": "Inférence statistique",
+    "ueCode": "MDI03-01"
+   },
+   {
+    "id": "MDI03-01.2",
+    "intitule": "Atelier d'optimisation",
+    "ueCode": "MDI03-01"
+   }
+  ],
+  "optionsSupcom": [],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "MACS",
+     "MITRO",
+     "MODS",
+     "ACCQ",
+     "DSAI"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Energy, nuclear and environmental engineering",
+     "Industrial engineering and organizations"
+    ]
+   },
+   {
+    "programmeId": "telecom-sudparis-dd",
+    "ecoleId": "telecom-sudparis",
+    "filieres": [
+     "Data Science"
+    ]
+   },
+   {
+    "programmeId": "unitn-dd",
+    "ecoleId": "unitn",
+    "filieres": [
+     "Intelligent optimization for data science"
+    ]
+   }
+  ],
+  "mobilites": [
+   "telecom-paris-mnd",
+   "ensta-paris-mnd",
+   "unipd-mnd",
+   "hepia-mnd",
+   "offenburg-mnd",
+   "bilkent-mnd"
+  ],
+  "profilAmbitions": [
+   3,
+   3,
+   3,
+   1,
+   1,
+   1,
+   1,
+   3,
+   1,
+   5,
+   3
+  ]
+ },
+ {
+  "id": "mi",
+  "nom": "Management, Produit & Business du numérique",
+  "icone": "briefcase",
+  "couleur": "#CA8A04",
+  "statut": "profil passerelle : se combine avec un domaine technique (option MIT)",
+  "resume": "Ajouter à une base technique la gestion de projet, le produit, le conseil ou l'entrepreneuriat.",
+  "enBref": [
+   "Pas une spécialité technique : un deuxième volet qui s'ajoute à un domaine",
+   "Correspond à l'option MIT et aux filières MODS, génie industriel, management des partenaires",
+   "Débouchés : chef de projet, product manager, consultant, avant-vente, fondateur"
+  ],
+  "tuVasAimerSi": [
+   "Tu aimes organiser, convaincre et présenter",
+   "Tu veux comprendre le business derrière la technique",
+   "Tu as un projet d'entreprise"
+  ],
+  "prerequis": [
+   "Entrepreneuriat : management des affaires",
+   "Management et projets sociétaux",
+   "Techniques de communication",
+   "Bases réseaux et logiciel"
+  ],
+  "competences": [
+   "Gestion de projet (agile, cycle en V)",
+   "Analyse de marché et business model",
+   "Conseil et transformation digitale",
+   "Gestion de produit",
+   "Communication et négociation"
+  ],
+  "outils": [
+   "Jira, MS Project",
+   "Excel / Power BI",
+   "Business Model Canvas",
+   "Figma"
+  ],
+  "certifications": [
+   "PMP / CAPM",
+   "PSM I (Scrum)",
+   "ITIL 4",
+   "PMI-ACP"
+  ],
+  "clubs": [
+   "SJE – SUP'COM Junior Entreprise",
+   "Leading SUP'COM",
+   "TEAM SUP'COM"
+  ],
+  "profil": [
+   1,
+   2,
+   5,
+   4,
+   2,
+   5,
+   3,
+   2
+  ],
+  "type": "passerelle",
+  "ordre": 10,
+  "sousDomaines": [
+   "mi-projet",
+   "mi-produit",
+   "mi-conseil",
+   "mi-innovation"
+  ],
+  "metiers": [
+   "mi-chef-projet",
+   "mi-scrum",
+   "mi-product",
+   "mi-business-analyst",
+   "mi-consultant",
+   "mi-avant-vente",
+   "mi-kam",
+   "mi-strategie",
+   "mi-entrepreneur",
+   "mi-innovation"
+  ],
+  "metiersLies": [
+   "ia-architecte",
+   "ia-confiance",
+   "cy-grc",
+   "cy-auditeur",
+   "cy-dpo",
+   "cy-rssi",
+   "cl-architecte",
+   "cl-finops",
+   "gl-erp",
+   "rt-avant-vente",
+   "rt-regulation",
+   "mq-supply"
+  ],
+  "niveaux": {
+   "nbMetiers": 10,
+   "exposition": "moyen",
+   "expositionRepartition": {
+    "faible": 3,
+    "moyen": 7,
+    "fort": 0
+   },
+   "risque": "moyen",
+   "risqueRepartition": {
+    "faible": 6,
+    "moyen": 2,
+    "fort": 2
+   },
+   "avenir": "fort",
+   "avenirRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 7
+   },
+   "demande": {
+    "actuelle": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    },
+    "2030": {
+     "tn": "fort",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "fort"
+    }
+   }
+  },
+  "ueCritiques": [
+   {
+    "code": "SCS03-01",
+    "intitule": "Entrepreneuriat et Finance",
+    "semestre": "S3",
+    "score": 100,
+    "priorite": 3
+   },
+   {
+    "code": "SCS01-01",
+    "intitule": "Entreprenariat : Management des affaires",
+    "semestre": "S1",
+    "score": 78,
+    "priorite": 3
+   },
+   {
+    "code": "SCS02-01",
+    "intitule": "Management et projets sociétaux",
+    "semestre": "S2",
+    "score": 78,
+    "priorite": 3
+   },
+   {
+    "code": "INFSCS04-03",
+    "intitule": "Sécurité ; Économie et régulation du Digital",
+    "semestre": "S4",
+    "score": 42,
+    "priorite": 2
+   },
+   {
+    "code": "PRJ04",
+    "intitule": "Challenge et Projet",
+    "semestre": "S4",
+    "score": 40,
+    "priorite": 2
+   }
+  ],
+  "eeCles": [
+   {
+    "id": "SCS01-01.1",
+    "intitule": "Entreprenariat : Management des affaires",
+    "ueCode": "SCS01-01"
+   },
+   {
+    "id": "SCS02-01.1",
+    "intitule": "Management des projets",
+    "ueCode": "SCS02-01"
+   },
+   {
+    "id": "SCS03-01.1",
+    "intitule": "Comptabilité financière",
+    "ueCode": "SCS03-01"
+   },
+   {
+    "id": "SCS03-01.2",
+    "intitule": "Finances d'Entreprise",
+    "ueCode": "SCS03-01"
+   },
+   {
+    "id": "SCS03-01.3",
+    "intitule": "Culture Entrepreneuriale",
+    "ueCode": "SCS03-01"
+   },
+   {
+    "id": "INFSCS04-03/B2.1",
+    "intitule": "Économie Digitale : introduction aux modèles des Plateformes",
+    "ueCode": "INFSCS04-03/B2"
+   },
+   {
+    "id": "PRJ04.1",
+    "intitule": "Challenge d'entreprendre",
+    "ueCode": "PRJ04"
+   }
+  ],
+  "optionsSupcom": [
+   {
+    "sigle": "MIT",
+    "adequation": 51
+   },
+   {
+    "sigle": "SysTIC",
+    "adequation": 20
+   },
+   {
+    "sigle": "SIA",
+    "adequation": 18
+   },
+   {
+    "sigle": "AIM",
+    "adequation": 18
+   },
+   {
+    "sigle": "CySed",
+    "adequation": 13
+   }
+  ],
+  "doublesDiplomes": [
+   {
+    "programmeId": "telecom-paris-dd",
+    "ecoleId": "telecom-paris",
+    "filieres": [
+     "MODS"
+    ]
+   },
+   {
+    "programmeId": "imt-atlantique-dd",
+    "ecoleId": "imt-atlantique",
+    "filieres": [
+     "Industrial engineering and organizations"
+    ]
+   },
+   {
+    "programmeId": "unitn-dd",
+    "ecoleId": "unitn",
+    "filieres": [
+     "Management"
+    ]
+   }
+  ],
+  "mobilites": [
+   "telecom-paris-mnd",
+   "esigelec-mnd",
+   "offenburg-mnd"
+  ],
+  "profilAmbitions": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ]
+ }
+]

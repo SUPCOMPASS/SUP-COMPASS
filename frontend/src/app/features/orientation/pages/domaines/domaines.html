@@ -1,7 +1,7 @@
 <section class="page">
   <app-page-header
     heading="Carte des domaines"
-    subtitle="Clique sur un domaine pour voir ses combinaisons et ses métiers. Clique sur « Voir la fiche » pour les détails."
+    subtitle="Clique sur un domaine pour voir avec quels domaines il se combine. Clique une 2e fois pour ouvrir sa fiche."
   />
 
   <app-async-state
@@ -15,96 +15,142 @@
     <div class="map-layout">
       <div class="card map-card">
         <svg
-          [attr.viewBox]="'0 0 800 ' + viewHeight()"
+          [attr.viewBox]="'0 0 ' + vue.largeur + ' ' + vue.hauteur"
           role="group"
-          aria-label="Carte des domaines"
+          aria-label="Carte des 11 domaines et de leurs combinaisons"
         >
           <defs>
             <marker
-              id="arrow-default"
+              id="fleche"
               viewBox="0 0 10 10"
-              refX="8"
+              refX="9"
               refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
             >
               <path d="M0,0L10,5L0,10z" fill="#3B6EA5" />
             </marker>
             <marker
-              id="arrow-active"
+              id="fleche-on"
               viewBox="0 0 10 10"
-              refX="8"
+              refX="9"
               refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
             >
               <path d="M0,0L10,5L0,10z" fill="#F28C28" />
             </marker>
           </defs>
 
-          <text x="110" y="18" text-anchor="middle" class="col-title">Domaines</text>
-          <text x="400" y="18" text-anchor="middle" class="col-title">Combinaisons</text>
-          <text x="690" y="18" text-anchor="middle" class="col-title">Métiers</text>
+          <g aria-hidden="true">
+            @for (l of liens(); track l.combinaison.id) {
+              <path
+                class="lien"
+                [class.passerelle]="l.passerelle"
+                [class.on]="lienActif(l)"
+                [class.dim]="selectedId() && !lienActif(l)"
+                [attr.d]="l.d"
+                [attr.marker-start]="
+                  l.passerelle ? null : lienActif(l) ? 'url(#fleche-on)' : 'url(#fleche)'
+                "
+                [attr.marker-end]="
+                  l.passerelle ? null : lienActif(l) ? 'url(#fleche-on)' : 'url(#fleche)'
+                "
+              />
+            }
+          </g>
 
-          @for (edge of edges(); track edge.from + '-' + edge.to) {
-            <path
-              class="edge"
-              [class.on]="isEdgeHighlighted(edge)"
-              [class.dim]="reachableIds() && !isEdgeHighlighted(edge)"
-              [attr.d]="edgePath(edge)"
-              [attr.marker-end]="
-                isEdgeHighlighted(edge) ? 'url(#arrow-active)' : 'url(#arrow-default)'
-              "
-            />
-          }
-
-          @for (node of nodes(); track node.id) {
+          @for (b of blocs(); track b.domaine.id) {
             <g
               class="node"
-              [class.type-d]="node.type === 'd'"
-              [class.type-c]="node.type === 'c'"
-              [class.type-m]="node.type === 'm'"
-              [class.on]="selectedId() === node.id"
-              [class.dim]="isNodeDimmed(node.id)"
+              [class.passerelle]="b.domaine.type === 'passerelle'"
+              [class.on]="selectedId() === b.domaine.id"
+              [class.dim]="estAttenue(b.domaine.id)"
               tabindex="0"
               role="button"
-              [attr.aria-label]="typeLabel(node.type) + ' : ' + node.label"
-              [attr.aria-pressed]="selectedId() === node.id"
-              (click)="toggleNode(node.id)"
-              (keydown.enter)="toggleNode(node.id)"
-              (keydown.space)="toggleNode(node.id); $event.preventDefault()"
+              [attr.aria-label]="
+                'Domaine ' +
+                b.domaine.nom +
+                (selectedId() === b.domaine.id
+                  ? ' (sélectionné : appuie encore pour ouvrir la fiche)'
+                  : '')
+              "
+              [attr.aria-pressed]="selectedId() === b.domaine.id"
+              (click)="choisir(b.domaine.id)"
+              (keydown.enter)="choisir(b.domaine.id)"
+              (keydown.space)="choisir(b.domaine.id); $event.preventDefault()"
             >
               <rect
-                [attr.x]="node.x - halfWidth"
-                [attr.y]="node.y - 22"
-                [attr.width]="halfWidth * 2"
-                height="44"
-                rx="12"
+                [attr.x]="b.centre.x - bloc.largeur / 2"
+                [attr.y]="b.centre.y - bloc.hauteur / 2"
+                [attr.width]="bloc.largeur"
+                [attr.height]="bloc.hauteur"
+                rx="14"
               />
-              <text [attr.x]="node.x" [attr.y]="node.y + 5" text-anchor="middle">
-                {{ node.label }}
-              </text>
+              <rect
+                class="couleur"
+                [attr.x]="b.centre.x - bloc.largeur / 2"
+                [attr.y]="b.centre.y - bloc.hauteur / 2"
+                width="7"
+                [attr.height]="bloc.hauteur"
+                rx="3"
+                [attr.fill]="b.domaine.couleur"
+              />
+              @let l = lignes(b.domaine.nom);
+              @for (ligne of l; track $index) {
+                <text
+                  [attr.x]="b.centre.x + 3"
+                  [attr.y]="b.centre.y + 5 + ($index - (l.length - 1) / 2) * 15"
+                  text-anchor="middle"
+                >
+                  {{ ligne }}
+                </text>
+              }
             </g>
           }
         </svg>
+        <p class="legend">
+          Flèche :
+          <app-info-bulle terme="combinaison">combinaison</app-info-bulle> de deux domaines.
+          Pointillés : <app-info-bulle terme="passerelle">Management</app-info-bulle>, qui se
+          combine avec tous les domaines.
+        </p>
       </div>
 
       <div class="card preview-card" aria-live="polite">
-        @if (selectedNode(); as node) {
-          <span class="tag" [class.tag-orange]="node.type === 'm'">{{ typeLabel(node.type) }}</span>
-          <h3>{{ node.label }}</h3>
-          <p>{{ node.summary }}</p>
-          <p class="hint">Les chemins possibles sont en orange sur la carte.</p>
-          <a class="btn" [routerLink]="node.link">{{
-            node.type === 'm' ? 'Voir le parcours associé' : 'Voir la fiche'
-          }}</a>
+        @if (selection(); as d) {
+          <span class="tag">{{ d.type === 'passerelle' ? 'Passerelle' : 'Domaine' }}</span>
+          <h2 class="preview-titre">{{ d.nom }}</h2>
+          <p>{{ d.resume }}</p>
+          <div class="badges">
+            <app-niveau-badge indicateur="avenir" [niveau]="d.niveaux.avenir" />
+            <app-niveau-badge indicateur="risque" [niveau]="d.niveaux.risque" />
+            <app-niveau-badge indicateur="exposition" [niveau]="d.niveaux.exposition" />
+          </div>
+          <a class="btn" [routerLink]="['/domaines/domaine', d.id]">Voir la fiche</a>
+          @if (combinaisonsSelection().length) {
+            <h3 class="combis-titre">Se combine avec</h3>
+            <ul class="combis">
+              @for (c of combinaisonsSelection(); track c.id) {
+                <li>
+                  <a [routerLink]="['/domaines/combo', c.id]">{{ c.nom }}</a>
+                </li>
+              }
+            </ul>
+          }
         } @else {
-          <h3>Choisis un élément</h3>
-          <p>Clique sur un domaine : les combinaisons et métiers accessibles s’allument.</p>
+          <h2 class="preview-titre">Choisis un domaine</h2>
+          <p>
+            Clique sur un bloc : ses combinaisons s’allument en orange. Un 2e clic ouvre sa fiche.
+          </p>
         }
       </div>
     </div>
+
+    <p class="tous-metiers">
+      <a routerLink="/metiers">Voir tous les métiers →</a>
+    </p>
   </app-async-state>
 </section>

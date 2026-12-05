@@ -16,7 +16,7 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
     provideClientHydration(),
-    // Appels à l'API (mock API json-server) ; le jeton de session est ajouté par l'intercepteur.
+    // Appels à l'API Express ; le jeton de session est ajouté par l'intercepteur.
     provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
   ],
 };
