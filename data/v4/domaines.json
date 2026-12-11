@@ -69,6 +69,7 @@
    "ia-bi",
    "ia-data-scientist",
    "ia-gouvernance",
+   "ia-analytics",
    "ia-ml-engineer",
    "ia-data-engineer",
    "ia-mlops",
@@ -80,6 +81,7 @@
   ],
   "metiersLies": [
    "cy-cti",
+   "cy-ia",
    "cl-hpc",
    "em-adas",
    "iot-edge-ai",
@@ -89,6 +91,7 @@
    "sm-medical",
    "sm-geomatique",
    "sm-biometrie",
+   "sm-multimodal",
    "sm-audio",
    "mq-ro",
    "mq-supply",
@@ -98,37 +101,43 @@
    "mq-quantique"
   ],
   "niveaux": {
-   "nbMetiers": 12,
+   "nbMetiers": 13,
    "exposition": "moyen",
    "expositionRepartition": {
     "faible": 0,
     "moyen": 7,
-    "fort": 5
+    "fort": 6
    },
    "risque": "moyen",
    "risqueRepartition": {
     "faible": 6,
     "moyen": 4,
-    "fort": 2
+    "fort": 3
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
-    "moyen": 3,
-    "fort": 9
+    "faible": 2,
+    "moyen": 6,
+    "fort": 5
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 6,
+    "moyen": 6,
+    "fort": 1
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     }
    }
   },
@@ -378,6 +387,7 @@
    "cy-redteam",
    "cy-appsec",
    "cy-reverse",
+   "cy-ia",
    "cy-reseau",
    "cy-cloud",
    "cy-iam",
@@ -401,37 +411,43 @@
    "mq-pqc"
   ],
   "niveaux": {
-   "nbMetiers": 21,
+   "nbMetiers": 22,
    "exposition": "moyen",
    "expositionRepartition": {
     "faible": 1,
-    "moyen": 20,
+    "moyen": 21,
     "fort": 0
    },
-   "risque": "faible",
+   "risque": "moyen",
    "risqueRepartition": {
-    "faible": 12,
-    "moyen": 8,
-    "fort": 1
+    "faible": 13,
+    "moyen": 6,
+    "fort": 3
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
-    "moyen": 8,
-    "fort": 13
+    "faible": 8,
+    "moyen": 9,
+    "fort": 5
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 11,
+    "moyen": 10,
+    "fort": 1
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
+     "tn": "faible",
+     "eu": "moyen",
      "na": "moyen",
-     "gcc": "fort"
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
+     "tn": "faible",
+     "eu": "moyen",
      "na": "moyen",
-     "gcc": "fort"
+     "gcc": "moyen"
     }
    }
   },
@@ -633,6 +649,7 @@
    "cl-finops"
   ],
   "metiersLies": [
+   "ia-analytics",
    "ia-ml-engineer",
    "ia-data-engineer",
    "ia-mlops",
@@ -646,6 +663,7 @@
    "rt-ran",
    "rt-coeur",
    "rt-ip",
+   "rt-dcn",
    "rt-netdevops",
    "rt-sdn",
    "rt-architecte",
@@ -671,22 +689,28 @@
    },
    "avenir": "fort",
    "avenirRepartition": {
-    "faible": 0,
+    "faible": 1,
     "moyen": 2,
-    "fort": 7
+    "fort": 6
+   },
+   "debutants": "faible",
+   "debutantsRepartition": {
+    "faible": 5,
+    "moyen": 4,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
+     "tn": "faible",
+     "eu": "moyen",
      "na": "fort",
-     "gcc": "fort"
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "fort",
+     "tn": "faible",
+     "eu": "moyen",
      "na": "fort",
-     "gcc": "fort"
+     "gcc": "moyen"
     }
    }
   },
@@ -921,29 +945,35 @@
     "moyen": 7,
     "fort": 4
    },
-   "risque": "fort",
+   "risque": "moyen",
    "risqueRepartition": {
     "faible": 1,
-    "moyen": 3,
-    "fort": 7
+    "moyen": 4,
+    "fort": 6
    },
    "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 5,
-    "moyen": 3,
-    "fort": 3
+    "faible": 4,
+    "moyen": 7,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 3,
+    "moyen": 4,
+    "fort": 4
    },
    "demande": {
     "actuelle": {
      "tn": "moyen",
      "eu": "moyen",
-     "na": "moyen",
+     "na": "faible",
      "gcc": "moyen"
     },
     "2030": {
      "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
+     "eu": "faible",
+     "na": "faible",
      "gcc": "moyen"
     }
    }
@@ -1148,10 +1178,14 @@
    "rt-radio",
    "rt-optim",
    "rt-ran",
+   "rt-6g",
+   "rt-prive",
+   "rt-ntn",
    "rt-coeur",
    "rt-transmission",
    "rt-ip",
    "rt-voip",
+   "rt-dcn",
    "rt-fibre",
    "rt-noc",
    "rt-admin",
@@ -1173,37 +1207,43 @@
    "sm-broadcast"
   ],
   "niveaux": {
-   "nbMetiers": 15,
+   "nbMetiers": 19,
    "exposition": "moyen",
    "expositionRepartition": {
     "faible": 0,
-    "moyen": 15,
+    "moyen": 19,
     "fort": 0
    },
    "risque": "moyen",
    "risqueRepartition": {
-    "faible": 9,
-    "moyen": 2,
-    "fort": 4
+    "faible": 12,
+    "moyen": 1,
+    "fort": 6
    },
    "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 1,
-    "moyen": 6,
-    "fort": 8
+    "faible": 8,
+    "moyen": 7,
+    "fort": 4
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 3,
+    "moyen": 13,
+    "fort": 3
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     }
    }
   },
@@ -1467,6 +1507,8 @@
    "rt-radio",
    "rt-optim",
    "rt-ran",
+   "rt-6g",
+   "rt-ntn",
    "rt-fibre",
    "rt-regulation",
    "em-fpga",
@@ -1488,24 +1530,30 @@
     "moyen": 1,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
-    "moyen": 5,
-    "fort": 5
+    "faible": 1,
+    "moyen": 6,
+    "fort": 3
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 2,
+    "moyen": 7,
+    "fort": 1
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
+     "tn": "faible",
      "eu": "moyen",
      "na": "moyen",
-     "gcc": "moyen"
+     "gcc": "faible"
     }
    }
   },
@@ -1712,6 +1760,7 @@
    "em-fpga",
    "em-asic",
    "em-verification",
+   "em-riscv",
    "em-test",
    "em-surete",
    "em-adas",
@@ -1730,37 +1779,43 @@
    "iot-drones"
   ],
   "niveaux": {
-   "nbMetiers": 12,
+   "nbMetiers": 13,
    "exposition": "faible",
    "expositionRepartition": {
-    "faible": 12,
+    "faible": 13,
     "moyen": 0,
     "fort": 0
    },
    "risque": "faible",
    "risqueRepartition": {
-    "faible": 12,
+    "faible": 13,
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 0,
-    "fort": 12
+    "moyen": 7,
+    "fort": 6
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 3,
+    "moyen": 7,
+    "fort": 3
    },
    "demande": {
     "actuelle": {
      "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
+     "eu": "moyen",
+     "na": "moyen",
      "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
     }
    }
   },
@@ -1949,6 +2004,7 @@
   "metiersLies": [
    "cy-ot",
    "cy-embarque",
+   "rt-prive",
    "em-logiciel",
    "em-ve"
   ],
@@ -1966,24 +2022,30 @@
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 1,
-    "fort": 11
+    "moyen": 7,
+    "fort": 5
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 3,
+    "moyen": 8,
+    "fort": 1
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
+     "tn": "faible",
      "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "na": "faible",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "moyen",
+     "tn": "faible",
      "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "na": "faible",
+     "gcc": "moyen"
     }
    }
   },
@@ -2153,6 +2215,7 @@
    "sm-medical",
    "sm-geomatique",
    "sm-biometrie",
+   "sm-multimodal",
    "sm-signal",
    "sm-audio",
    "sm-video",
@@ -2167,37 +2230,43 @@
    "iot-esante"
   ],
   "niveaux": {
-   "nbMetiers": 10,
+   "nbMetiers": 11,
    "exposition": "moyen",
    "expositionRepartition": {
     "faible": 2,
-    "moyen": 6,
+    "moyen": 7,
     "fort": 2
    },
    "risque": "moyen",
    "risqueRepartition": {
-    "faible": 3,
+    "faible": 4,
     "moyen": 3,
     "fort": 4
    },
-   "avenir": "moyen",
+   "avenir": "faible",
    "avenirRepartition": {
-    "faible": 4,
+    "faible": 7,
     "moyen": 3,
-    "fort": 3
+    "fort": 1
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 5,
+    "moyen": 6,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     }
    }
   },
@@ -2386,24 +2455,30 @@
     "moyen": 5,
     "fort": 1
    },
-   "avenir": "moyen",
+   "avenir": "faible",
    "avenirRepartition": {
-    "faible": 0,
-    "moyen": 7,
-    "fort": 4
+    "faible": 6,
+    "moyen": 5,
+    "fort": 0
+   },
+   "debutants": "faible",
+   "debutantsRepartition": {
+    "faible": 6,
+    "moyen": 5,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
      "tn": "faible",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "moyen",
+     "gcc": "faible"
     }
    }
   },
@@ -2622,27 +2697,33 @@
    "risque": "moyen",
    "risqueRepartition": {
     "faible": 6,
-    "moyen": 2,
-    "fort": 2
+    "moyen": 1,
+    "fort": 3
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 1,
-    "moyen": 2,
-    "fort": 7
+    "faible": 5,
+    "moyen": 5,
+    "fort": 0
+   },
+   "debutants": "faible",
+   "debutantsRepartition": {
+    "faible": 7,
+    "moyen": 3,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     }
    }
   },

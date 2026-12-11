@@ -250,5 +250,71 @@
   "titre": "Harvey Nash – The state of UK cloud hiring in 2026",
   "url": "https://www.harveynash.co.uk/latest-news/what-uk-employers-really-want-from-cloud-professionals-in-2026",
   "fiabilite": "secondaire (cabinet de recrutement)"
+ },
+ {
+  "id": "S43",
+  "titre": "Indeed Hiring Lab, The US tech hiring freeze continues (30/07/2025)",
+  "url": "https://hiringlab.indeed.com/2025/07/30/the-us-tech-hiring-freeze-continues/",
+  "fiabilite": "secondaire (marché 2025-2026)"
+ },
+ {
+  "id": "S44",
+  "titre": "Stanford Digital Economy Lab, Canaries in the coal mine, mise à jour (12/08/2026)",
+  "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+  "fiabilite": "secondaire (marché 2025-2026)"
+ },
+ {
+  "id": "S45",
+  "titre": "BLS, AI, information technology and employment 2024-34 (16/07/2026)",
+  "url": "https://www.bls.gov/opub/ted/2026/artificial-intelligence-information-technology-and-employment-2024-34.htm",
+  "fiabilite": "secondaire (marché 2025-2026)"
+ },
+ {
+  "id": "S46",
+  "titre": "ISC2 Cybersecurity Workforce Study 2025 (04/12/2025)",
+  "url": "https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study",
+  "fiabilite": "secondaire (marché 2025-2026)"
+ },
+ {
+  "id": "S47",
+  "titre": "ISC2 Cybersecurity Hiring Trends (06/2025)",
+  "url": "https://www.isc2.org/insights/2025/06/cybersecurity-hiring-trends-study",
+  "fiabilite": "secondaire (marché 2025-2026)"
+ },
+ {
+  "id": "S48",
+  "titre": "Light Reading, Ericsson and Nokia cuts reflect the grisly state of 5G (16/01/2026)",
+  "url": "https://www.lightreading.com/5g/ericsson-and-nokia-cuts-reflect-the-grisly-state-of-5g",
+  "fiabilite": "secondaire (marché 2025-2026)"
+ },
+ {
+  "id": "S49",
+  "titre": "Ericsson, 6G standardization key milestones (06/2026)",
+  "url": "https://www.ericsson.com/en/blog/2026/6/6g-standardization-key-milestones-and-ran-decisions",
+  "fiabilite": "secondaire (marché 2025-2026)"
+ },
+ {
+  "id": "S50",
+  "titre": "ABI Research, 6G standardization is advancing (10/2026)",
+  "url": "https://www.abiresearch.com/market-research/insight/7788570-6g-standardization-is-advancing-but-operat",
+  "fiabilite": "secondaire (marché 2025-2026)"
+ },
+ {
+  "id": "S51",
+  "titre": "La Presse, chômage des diplômés INS T2 2026 (25/09/2026)",
+  "url": "https://www.lapresse.tn/2026/09/25/diplome-en-poche-emploi-en-attente-le-grand-decalage-entre-luniversite-tunisienne-et-le-marche-du-travail-meubler-la-periode-post-diplome/",
+  "fiabilite": "secondaire (marché 2025-2026)"
+ },
+ {
+  "id": "S52",
+  "titre": "Business News, 23 % de chômage des ingénieurs (24/10/2026)",
+  "url": "https://businessnews.com.tn/2026/10/24/23-de-chomage-la-tunisie-forme-des-ingenieurs-mais-ne-sait-pas-quoi-en-faire/1424828/",
+  "fiabilite": "secondaire (marché 2025-2026)"
+ },
+ {
+  "id": "S53",
+  "titre": "Tanitjobs, salaires des développeurs en Tunisie 2026",
+  "url": "https://www.tanitjobs.com/blog/629/developpeur-informatique-tunisie-salaires-2026/",
+  "fiabilite": "secondaire (marché 2025-2026)"
  }
 ]

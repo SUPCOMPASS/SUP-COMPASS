@@ -28,13 +28,23 @@
   "description": "Règle du risque"
  },
  {
+  "cle": "demande_regle",
+  "valeur": "indice estimé 1 à 5 par région (volume d'offres pour un ingénieur, décembre 2026) ; fort >= 4, moyen = 3, faible <= 2",
+  "description": "Règle de la demande actuelle"
+ },
+ {
   "cle": "demande_2030_regle",
-  "valeur": "niveau actuel monté d'un cran si tendance = +2, descendu d'un cran si tendance = -2",
+  "valeur": "indice 2030 = indice actuel + 0,5 x tendance ; fort >= 3,75, moyen >= 2,75, faible sinon",
   "description": "Projection 2030"
  },
  {
+  "cle": "debutants_regle",
+  "valeur": "ouverture aux débutants estimée 1 à 3 (offres accessibles sans expérience, 2025-2026) ; 3 fort, 2 moyen, 1 faible",
+  "description": "Ouverture aux débutants"
+ },
+ {
   "cle": "avenir_regle",
-  "valeur": "points = moyenne des rangs de la demande 2030 (4 régions) + 0,5 x (2 - rang du risque) ; fort >= 2,5, faible < 1,75, sinon moyen",
+  "valeur": "points = moyenne de l'indice 2030 des 4 régions + 0,5 x (2 - rang du risque) + 0,25 x (ouverture aux débutants - 2) ; classement relatif : 25 % fort, 30 % faible, le reste moyen",
   "description": "Règle de l'avenir"
  },
  {

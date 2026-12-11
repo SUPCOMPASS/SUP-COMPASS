@@ -8,40 +8,47 @@
    "ia-data-analyst",
    "ia-bi",
    "ia-data-scientist",
-   "ia-gouvernance"
+   "ia-gouvernance",
+   "ia-analytics"
   ],
   "niveaux": {
-   "nbMetiers": 4,
+   "nbMetiers": 5,
    "exposition": "fort",
    "expositionRepartition": {
     "faible": 0,
     "moyen": 1,
-    "fort": 3
+    "fort": 4
    },
    "risque": "fort",
    "risqueRepartition": {
     "faible": 0,
     "moyen": 2,
-    "fort": 2
+    "fort": 3
    },
    "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
+    "faible": 2,
+    "moyen": 3,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
     "moyen": 3,
     "fort": 1
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
+     "tn": "faible",
      "eu": "moyen",
      "na": "moyen",
      "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
+     "tn": "faible",
      "eu": "moyen",
      "na": "moyen",
-     "gcc": "moyen"
+     "gcc": "faible"
     }
    }
   }
@@ -76,21 +83,27 @@
    "avenir": "fort",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 0,
-    "fort": 6
+    "moyen": 1,
+    "fort": 5
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 3,
+    "moyen": 3,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
+     "tn": "faible",
      "eu": "fort",
      "na": "fort",
-     "gcc": "fort"
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
+     "tn": "faible",
      "eu": "fort",
      "na": "fort",
-     "gcc": "fort"
+     "gcc": "moyen"
     }
    }
   }
@@ -118,24 +131,30 @@
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
     "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "debutants": "faible",
+   "debutantsRepartition": {
+    "faible": 2,
     "moyen": 0,
-    "fort": 2
+    "fort": 0
    },
    "demande": {
     "actuelle": {
      "tn": "faible",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "eu": "faible",
+     "na": "moyen",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "moyen",
+     "gcc": "faible"
     }
    }
   }
@@ -165,24 +184,30 @@
     "moyen": 1,
     "fort": 1
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
-    "moyen": 1,
-    "fort": 3
+    "faible": 1,
+    "moyen": 2,
+    "fort": 1
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 3,
+    "moyen": 0,
+    "fort": 1
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     }
    }
   }
@@ -196,40 +221,47 @@
    "cy-pentester",
    "cy-redteam",
    "cy-appsec",
-   "cy-reverse"
+   "cy-reverse",
+   "cy-ia"
   ],
   "niveaux": {
-   "nbMetiers": 4,
+   "nbMetiers": 5,
    "exposition": "moyen",
    "expositionRepartition": {
     "faible": 0,
-    "moyen": 4,
+    "moyen": 5,
     "fort": 0
    },
    "risque": "faible",
    "risqueRepartition": {
-    "faible": 3,
+    "faible": 4,
     "moyen": 1,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
+    "faible": 2,
     "moyen": 2,
-    "fort": 2
+    "fort": 1
+   },
+   "debutants": "faible",
+   "debutantsRepartition": {
+    "faible": 3,
+    "moyen": 2,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
+     "tn": "faible",
+     "eu": "moyen",
      "na": "moyen",
-     "gcc": "fort"
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
+     "tn": "faible",
+     "eu": "moyen",
      "na": "moyen",
-     "gcc": "fort"
+     "gcc": "moyen"
     }
    }
   }
@@ -264,21 +296,27 @@
    "avenir": "fort",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 1,
-    "fort": 5
+    "moyen": 3,
+    "fort": 3
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 2,
+    "moyen": 4,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     }
    }
   }
@@ -305,27 +343,33 @@
    "risque": "moyen",
    "risqueRepartition": {
     "faible": 1,
-    "moyen": 3,
+    "moyen": 2,
+    "fort": 1
+   },
+   "avenir": "faible",
+   "avenirRepartition": {
+    "faible": 3,
+    "moyen": 1,
     "fort": 0
    },
-   "avenir": "fort",
-   "avenirRepartition": {
-    "faible": 0,
-    "moyen": 1,
-    "fort": 3
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 2,
+    "moyen": 2,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
-     "eu": "fort",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "fort",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     }
    }
   }
@@ -351,27 +395,33 @@
    "risque": "moyen",
    "risqueRepartition": {
     "faible": 1,
-    "moyen": 2,
+    "moyen": 1,
+    "fort": 1
+   },
+   "avenir": "faible",
+   "avenirRepartition": {
+    "faible": 2,
+    "moyen": 1,
     "fort": 0
    },
-   "avenir": "moyen",
-   "avenirRepartition": {
-    "faible": 0,
-    "moyen": 3,
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
+    "moyen": 2,
     "fort": 0
    },
    "demande": {
     "actuelle": {
      "tn": "faible",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
      "tn": "faible",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     }
    }
   }
@@ -402,22 +452,28 @@
     "moyen": 1,
     "fort": 1
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
+    "faible": 1,
     "moyen": 1,
-    "fort": 4
+    "fort": 3
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 2,
+    "moyen": 3,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "fort",
+     "tn": "faible",
+     "eu": "moyen",
      "na": "fort",
      "gcc": "fort"
     }
@@ -455,18 +511,24 @@
     "moyen": 1,
     "fort": 3
    },
+   "debutants": "faible",
+   "debutantsRepartition": {
+    "faible": 3,
+    "moyen": 1,
+    "fort": 0
+   },
    "demande": {
     "actuelle": {
      "tn": "moyen",
-     "eu": "fort",
+     "eu": "moyen",
      "na": "fort",
-     "gcc": "fort"
+     "gcc": "moyen"
     },
     "2030": {
      "tn": "moyen",
-     "eu": "fort",
+     "eu": "moyen",
      "na": "fort",
-     "gcc": "fort"
+     "gcc": "moyen"
     }
    }
   }
@@ -493,14 +555,20 @@
    "risque": "fort",
    "risqueRepartition": {
     "faible": 0,
-    "moyen": 0,
-    "fort": 4
-   },
-   "avenir": "faible",
-   "avenirRepartition": {
-    "faible": 3,
     "moyen": 1,
+    "fort": 3
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 2,
+    "moyen": 2,
     "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 2,
+    "moyen": 1,
+    "fort": 1
    },
    "demande": {
     "actuelle": {
@@ -542,24 +610,30 @@
     "moyen": 2,
     "fort": 1
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 0
+   },
+   "debutants": "fort",
+   "debutantsRepartition": {
     "faible": 0,
     "moyen": 1,
     "fort": 2
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "moyen",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "moyen",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     }
    }
   }
@@ -593,18 +667,24 @@
     "moyen": 0,
     "fort": 0
    },
+   "debutants": "fort",
+   "debutantsRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 1
+   },
    "demande": {
     "actuelle": {
      "tn": "moyen",
      "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     }
    }
   }
@@ -632,24 +712,30 @@
     "moyen": 1,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
     "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
     "moyen": 1,
-    "fort": 1
+    "fort": 0
    },
    "demande": {
     "actuelle": {
      "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     },
     "2030": {
      "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     }
    }
   }
@@ -662,40 +748,49 @@
   "metiers": [
    "rt-radio",
    "rt-optim",
-   "rt-ran"
+   "rt-ran",
+   "rt-6g",
+   "rt-prive",
+   "rt-ntn"
   ],
   "niveaux": {
-   "nbMetiers": 3,
+   "nbMetiers": 6,
    "exposition": "moyen",
    "expositionRepartition": {
     "faible": 0,
-    "moyen": 3,
+    "moyen": 6,
     "fort": 0
    },
    "risque": "moyen",
    "risqueRepartition": {
-    "faible": 1,
-    "moyen": 1,
-    "fort": 1
-   },
-   "avenir": "fort",
-   "avenirRepartition": {
-    "faible": 0,
-    "moyen": 1,
+    "faible": 4,
+    "moyen": 0,
     "fort": 2
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 2,
+    "moyen": 4,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 2,
+    "moyen": 4,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     }
    }
   }
@@ -709,40 +804,47 @@
    "rt-coeur",
    "rt-transmission",
    "rt-ip",
-   "rt-voip"
+   "rt-voip",
+   "rt-dcn"
   ],
   "niveaux": {
-   "nbMetiers": 4,
+   "nbMetiers": 5,
    "exposition": "moyen",
    "expositionRepartition": {
     "faible": 0,
-    "moyen": 4,
+    "moyen": 5,
     "fort": 0
    },
    "risque": "moyen",
    "risqueRepartition": {
-    "faible": 2,
-    "moyen": 1,
-    "fort": 1
+    "faible": 3,
+    "moyen": 0,
+    "fort": 2
    },
    "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 1,
-    "moyen": 1,
-    "fort": 2
+    "faible": 2,
+    "moyen": 0,
+    "fort": 3
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 0,
+    "moyen": 5,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
+     "tn": "faible",
      "eu": "moyen",
      "na": "moyen",
-     "gcc": "fort"
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
+     "tn": "faible",
      "eu": "moyen",
      "na": "moyen",
-     "gcc": "fort"
+     "gcc": "moyen"
     }
    }
   }
@@ -763,30 +865,36 @@
     "moyen": 1,
     "fort": 0
    },
-   "risque": "faible",
+   "risque": "moyen",
    "risqueRepartition": {
+    "faible": 0,
+    "moyen": 1,
+    "fort": 0
+   },
+   "avenir": "faible",
+   "avenirRepartition": {
     "faible": 1,
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
-   "avenirRepartition": {
+   "debutants": "fort",
+   "debutantsRepartition": {
     "faible": 0,
     "moyen": 0,
     "fort": 1
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "moyen",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     }
    }
   }
@@ -818,19 +926,25 @@
    },
    "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
-    "moyen": 3,
+    "faible": 2,
+    "moyen": 1,
     "fort": 1
+   },
+   "debutants": "fort",
+   "debutantsRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 2
    },
    "demande": {
     "actuelle": {
      "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "fort",
+     "tn": "faible",
      "eu": "moyen",
      "na": "moyen",
      "gcc": "moyen"
@@ -862,24 +976,30 @@
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
-    "moyen": 1,
-    "fort": 2
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     }
    }
   }
@@ -910,23 +1030,29 @@
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 2,
-    "fort": 3
+    "moyen": 4,
+    "fort": 1
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
+    "moyen": 3,
+    "fort": 1
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
      "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
      "gcc": "faible"
     }
    }
@@ -962,18 +1088,24 @@
     "moyen": 1,
     "fort": 2
    },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 0,
+    "moyen": 3,
+    "fort": 0
+   },
    "demande": {
     "actuelle": {
      "tn": "faible",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     }
    }
   }
@@ -1003,22 +1135,28 @@
    },
    "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
-    "moyen": 2,
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
+    "moyen": 1,
     "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     }
    }
   }
@@ -1051,21 +1189,27 @@
    "avenir": "fort",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 0,
-    "fort": 4
+    "moyen": 1,
+    "fort": 3
+   },
+   "debutants": "fort",
+   "debutantsRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 2
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
     }
    }
   }
@@ -1079,39 +1223,46 @@
    "em-hardware",
    "em-fpga",
    "em-asic",
-   "em-verification"
+   "em-verification",
+   "em-riscv"
   ],
   "niveaux": {
-   "nbMetiers": 4,
+   "nbMetiers": 5,
    "exposition": "faible",
    "expositionRepartition": {
-    "faible": 4,
+    "faible": 5,
     "moyen": 0,
     "fort": 0
    },
    "risque": "faible",
    "risqueRepartition": {
-    "faible": 4,
+    "faible": 5,
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 0,
-    "fort": 4
+    "moyen": 3,
+    "fort": 2
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 2,
+    "moyen": 3,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
      "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
      "gcc": "faible"
     }
    }
@@ -1142,24 +1293,30 @@
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 0,
-    "fort": 4
+    "moyen": 3,
+    "fort": 1
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
+    "moyen": 2,
+    "fort": 1
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
     }
    }
   }
@@ -1188,24 +1345,30 @@
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 0,
-    "fort": 3
+    "moyen": 3,
+    "fort": 0
+   },
+   "debutants": "faible",
+   "debutantsRepartition": {
+    "faible": 2,
+    "moyen": 1,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "moyen",
+     "tn": "faible",
      "eu": "moyen",
      "na": "moyen",
-     "gcc": "fort"
+     "gcc": "moyen"
     }
    }
   }
@@ -1237,21 +1400,27 @@
    "avenir": "fort",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 0,
-    "fort": 3
+    "moyen": 1,
+    "fort": 2
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 1
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
+     "tn": "faible",
      "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "na": "faible",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "faible",
+     "gcc": "moyen"
     }
    }
   }
@@ -1285,18 +1454,24 @@
     "moyen": 0,
     "fort": 2
    },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
+   },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
+     "tn": "faible",
      "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "na": "moyen",
+     "gcc": "moyen"
     }
    }
   }
@@ -1326,24 +1501,30 @@
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 1,
-    "fort": 3
+    "moyen": 3,
+    "fort": 1
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 0,
+    "moyen": 4,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     }
    }
   }
@@ -1357,40 +1538,47 @@
    "sm-vision",
    "sm-medical",
    "sm-geomatique",
-   "sm-biometrie"
+   "sm-biometrie",
+   "sm-multimodal"
   ],
   "niveaux": {
-   "nbMetiers": 4,
+   "nbMetiers": 5,
    "exposition": "moyen",
    "expositionRepartition": {
     "faible": 1,
+    "moyen": 4,
+    "fort": 0
+   },
+   "risque": "faible",
+   "risqueRepartition": {
+    "faible": 3,
+    "moyen": 2,
+    "fort": 0
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 2,
+    "moyen": 2,
+    "fort": 1
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 2,
     "moyen": 3,
     "fort": 0
    },
-   "risque": "moyen",
-   "risqueRepartition": {
-    "faible": 2,
-    "moyen": 2,
-    "fort": 0
-   },
-   "avenir": "fort",
-   "avenirRepartition": {
-    "faible": 0,
-    "moyen": 2,
-    "fort": 2
-   },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "moyen",
+     "tn": "faible",
+     "eu": "faible",
      "na": "moyen",
-     "gcc": "fort"
+     "gcc": "faible"
     }
    }
   }
@@ -1421,21 +1609,27 @@
    "avenir": "moyen",
    "avenirRepartition": {
     "faible": 1,
-    "moyen": 0,
-    "fort": 1
+    "moyen": 1,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
     }
    }
   }
@@ -1467,22 +1661,28 @@
    },
    "avenir": "faible",
    "avenirRepartition": {
-    "faible": 3,
-    "moyen": 1,
+    "faible": 4,
+    "moyen": 0,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 2,
+    "moyen": 2,
     "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     }
    }
   }
@@ -1510,24 +1710,30 @@
     "moyen": 2,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
     "faible": 0,
-    "moyen": 1,
-    "fort": 1
+    "moyen": 2,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 0,
+    "moyen": 2,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     }
    }
   }
@@ -1556,24 +1762,30 @@
     "moyen": 2,
     "fort": 0
    },
-   "avenir": "moyen",
+   "avenir": "faible",
    "avenirRepartition": {
-    "faible": 0,
+    "faible": 2,
+    "moyen": 1,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
     "moyen": 2,
-    "fort": 1
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     }
    }
   }
@@ -1601,24 +1813,30 @@
     "moyen": 1,
     "fort": 1
    },
-   "avenir": "moyen",
+   "avenir": "faible",
    "avenirRepartition": {
-    "faible": 0,
-    "moyen": 2,
+    "faible": 2,
+    "moyen": 0,
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
+    "moyen": 1,
     "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "faible"
     }
    }
   }
@@ -1648,24 +1866,30 @@
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
+    "faible": 2,
     "moyen": 2,
-    "fort": 2
+    "fort": 0
+   },
+   "debutants": "faible",
+   "debutantsRepartition": {
+    "faible": 4,
+    "moyen": 0,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
      "tn": "faible",
-     "eu": "moyen",
-     "na": "moyen",
+     "eu": "faible",
+     "na": "faible",
      "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "moyen"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "faible"
     }
    }
   }
@@ -1696,21 +1920,27 @@
    "avenir": "moyen",
    "avenirRepartition": {
     "faible": 1,
+    "moyen": 1,
+    "fort": 0
+   },
+   "debutants": "faible",
+   "debutantsRepartition": {
+    "faible": 2,
     "moyen": 0,
-    "fort": 1
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     }
    }
   }
@@ -1738,24 +1968,30 @@
     "moyen": 0,
     "fort": 1
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
+    "faible": 1,
     "moyen": 1,
-    "fort": 1
+    "fort": 0
+   },
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "moyen",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "fort",
-     "na": "fort",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "moyen",
+     "na": "moyen",
+     "gcc": "moyen"
     }
    }
   }
@@ -1782,27 +2018,33 @@
    "risque": "moyen",
    "risqueRepartition": {
     "faible": 2,
+    "moyen": 1,
+    "fort": 1
+   },
+   "avenir": "moyen",
+   "avenirRepartition": {
+    "faible": 2,
     "moyen": 2,
     "fort": 0
    },
-   "avenir": "fort",
-   "avenirRepartition": {
-    "faible": 0,
-    "moyen": 1,
-    "fort": 3
+   "debutants": "moyen",
+   "debutantsRepartition": {
+    "faible": 2,
+    "moyen": 2,
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     },
     "2030": {
-     "tn": "fort",
-     "eu": "moyen",
-     "na": "moyen",
-     "gcc": "fort"
+     "tn": "faible",
+     "eu": "faible",
+     "na": "faible",
+     "gcc": "moyen"
     }
    }
   }
@@ -1830,24 +2072,30 @@
     "moyen": 0,
     "fort": 0
    },
-   "avenir": "fort",
+   "avenir": "moyen",
    "avenirRepartition": {
-    "faible": 0,
+    "faible": 1,
+    "moyen": 1,
+    "fort": 0
+   },
+   "debutants": "faible",
+   "debutantsRepartition": {
+    "faible": 2,
     "moyen": 0,
-    "fort": 2
+    "fort": 0
    },
    "demande": {
     "actuelle": {
-     "tn": "moyen",
-     "eu": "moyen",
+     "tn": "faible",
+     "eu": "faible",
      "na": "moyen",
-     "gcc": "moyen"
+     "gcc": "faible"
     },
     "2030": {
-     "tn": "moyen",
-     "eu": "moyen",
+     "tn": "faible",
+     "eu": "faible",
      "na": "moyen",
-     "gcc": "moyen"
+     "gcc": "faible"
     }
    }
   }

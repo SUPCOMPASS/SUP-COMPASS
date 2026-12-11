@@ -14,6 +14,9 @@ const app = creerApp();
 after(() => pool.end());
 
 const ref = (nom: string) => JSON.parse(readFileSync(new URL(`../../data/v4/${nom}.json`, import.meta.url), 'utf8'));
+/** Entrées internes du calcul v4.1 (indices chiffrés), qui ne sont pas stockées en base. */
+const sansIndices = (metiers: { entrees: Record<string, unknown> }[]) =>
+  metiers.map(({ entrees: { demandeIndice: _d, avenirPoints: _a, ...entrees }, ...m }) => ({ ...m, entrees }));
 const parId = <T extends Record<string, unknown>>(liste: T[], cle = 'id') =>
   Object.fromEntries(liste.map((x) => [x[cle], x]));
 
@@ -76,14 +79,17 @@ describe('Contenu public', () => {
       ['ues', parId(sansSource(c.ues), 'code'), parId(sansSource(ref('ues')), 'code')],
       ['ees', parId(c.ees), parId(ref('ees'))],
       ['options', parId(c.options), parId(ref('options'))],
-      ['metiers', parId(c.metiers), parId(ref('metiers'))],
+      ['metiers', parId(c.metiers), parId(sansIndices(ref('metiers')))],
+      ['sources', c.sources, ref('sources')],
       ['sousDomaines', parId(c.sousDomaines), parId(ref('sousDomaines'))],
       ['domaines', parId(c.domaines), parId(ref('domaines'))],
       ['combinaisons', parId(c.combinaisons), parId(ref('combinaisons'))],
       ['parcours', parId(c.parcours), parId(ref('parcours'))],
-      ['ecoles', parId(c.ecoles.map(({ rangMin: _a, rangMax: _b, deadline: _c, ...e }) => e)), parId(ref('ecoles'))],
+      ['ecoles', parId(c.ecoles.map(({ rangMin: _a, rangMax: _b, deadline: _c, photo: _p, photoCredit: _pc, ...e }) => e)), parId(ref('ecoles'))],
       ['quiz', c.quiz, ref('quizAtlas')],
     ];
+    // Même ordre d'affichage que la référence.
+    assert.deepEqual(c.metiers.map((m) => m.id), ref('metiers').map((m: { id: string }) => m.id));
     for (const [nom, api, reference] of paires) {
       assert.deepEqual(differences(api, reference), [], `${nom} diffère des données de référence`);
     }
@@ -106,6 +112,51 @@ describe('Contenu public', () => {
     assert.equal(res.body[0].justification, undefined);
     const fiche = await request(app).get(`/api/metiers/${res.body[0].id}`);
     assert.ok(fiche.body.justification);
+  });
+
+  it('données v4.1 : 141 métiers, avenir recalibré (25 % fort), nouveaux métiers', async () => {
+    const res = await request(app).get('/api/metiers');
+    assert.equal(res.body.length, 141);
+    const forts = res.body.filter((m: { niveaux: { avenir: string } }) => m.niveaux.avenir === 'fort').length;
+    assert.ok(forts <= 36, `${forts} métiers à l'avenir fort`);
+    assert.ok(res.body.every((m: { aSavoir: string; niveaux: { debutants: string } }) => m.aSavoir && m.niveaux.debutants));
+
+    const ds = (await request(app).get('/api/metiers/ia-data-scientist')).body;
+    assert.equal(ds.niveaux.avenir, 'moyen');
+    assert.equal(ds.niveaux.debutants, 'faible');
+    assert.equal(ds.niveaux.demande.actuelle.tn, 'faible');
+    assert.match(ds.aSavoir, /encombrée/);
+
+    const sixG = await request(app).get('/api/metiers/rt-6g');
+    assert.equal(sixG.status, 200);
+    assert.equal(sixG.body.nom, 'Ingénieur R&D 6G et standardisation');
+    assert.match((await request(app).get('/api/metiers/rt-coeur')).body.nom, /5G SA/);
+  });
+
+  it('GET /api/metiers : filtre et tri par ouverture aux débutants', async () => {
+    const faibles = await request(app).get('/api/metiers').query({ debutants: 'faible' });
+    assert.ok(faibles.body.length > 0);
+    assert.ok(faibles.body.every((m: { niveaux: { debutants: string } }) => m.niveaux.debutants === 'faible'));
+    const tries = (await request(app).get('/api/metiers').query({ tri: 'debutants' })).body;
+    const rang = { fort: 3, moyen: 2, faible: 1 } as Record<string, number>;
+    for (let i = 1; i < tries.length; i++) {
+      assert.ok(rang[tries[i - 1].niveaux.debutants]! >= rang[tries[i].niveaux.debutants]!);
+    }
+    assert.equal((await request(app).get('/api/metiers').query({ debutants: 'beaucoup' })).status, 400);
+  });
+
+  it('niveaux agrégés : ouverture aux débutants des domaines, sous-domaines et combinaisons', async () => {
+    for (const chemin of ['/api/domaines', '/api/sous-domaines', '/api/combinaisons']) {
+      const res = await request(app).get(chemin);
+      assert.ok(res.body.every((x: { niveaux: { debutants: string } }) => ['faible', 'moyen', 'fort'].includes(x.niveaux.debutants)), chemin);
+    }
+  });
+
+  it('GET /api/sources : lecture publique avec titres et liens', async () => {
+    const res = await request(app).get('/api/sources');
+    assert.equal(res.status, 200);
+    assert.equal(res.body.length, 53);
+    assert.ok(res.body.find((s: { id: string; url: string }) => s.id === 'S46' && s.url.startsWith('http')));
   });
 
   it('filtre invalide : 400 avec un message en français', async () => {
@@ -238,6 +289,15 @@ describe('Administration', () => {
     const incoherent = await request(app).put('/api/admin/ecoles/ecole-test').set(auth).send({ ...ecole, rangMin: 30, rangMax: 5 });
     assert.equal(incoherent.status, 400);
 
+    // Photo : chemin du site ou URL http(s), avec son crédit ; visible en public.
+    assert.equal(publique.body.photo, null);
+    const photo = { photo: 'assets/ecoles/ecole-test.jpg', photoCredit: 'Auteur, CC BY-SA 4.0' };
+    assert.equal((await request(app).put('/api/admin/ecoles/ecole-test').set(auth).send({ ...ecole, ...photo })).status, 200);
+    const avecPhoto = await request(app).get('/api/ecoles/ecole-test');
+    assert.deepEqual([avecPhoto.body.photo, avecPhoto.body.photoCredit], [photo.photo, photo.photoCredit]);
+    const photoInvalide = await request(app).put('/api/admin/ecoles/ecole-test').set(auth).send({ ...ecole, photo: 'javascript:alert(1)' });
+    assert.equal(photoInvalide.status, 400);
+
     assert.equal((await request(app).delete('/api/admin/ecoles/ecole-test').set(auth)).status, 204);
     assert.equal((await request(app).get('/api/ecoles/ecole-test')).status, 404);
   });
@@ -249,9 +309,12 @@ describe('Administration', () => {
     const res = await request(app)
       .put('/api/admin/metiers/ia-data-analyst')
       .set(auth)
-      .send({ ...corps, niveaux: { ...corps.niveaux, avenir: 'faible' } });
+      .send({ ...corps, aSavoir: 'Phrase modifiée.', niveaux: { ...corps.niveaux, avenir: 'fort' } });
     assert.equal(res.status, 200, JSON.stringify(res.body));
-    assert.equal((await request(app).get('/api/metiers/ia-data-analyst')).body.niveaux.avenir, 'faible');
+    const apres = (await request(app).get('/api/metiers/ia-data-analyst')).body;
+    assert.equal(apres.niveaux.avenir, 'fort');
+    assert.equal(apres.niveaux.debutants, avant.niveaux.debutants);
+    assert.equal(apres.aSavoir, 'Phrase modifiée.');
   });
 
   it('domaine encore utilisé : 409 avec un message clair', async () => {
@@ -294,6 +357,9 @@ describe('Seed rejouable', () => {
     assert.equal((await request(app).get('/api/moi/resultats').set(auth)).body.length, 1);
     assert.equal((await request(app).get('/api/ecoles/eurecom')).body.rangMin, 7);
     // Le contenu modifié dans l'admin revient à la référence.
-    assert.equal((await request(app).get('/api/metiers/ia-data-analyst')).body.niveaux.avenir, 'moyen');
+    const analyste = (await request(app).get('/api/metiers/ia-data-analyst')).body;
+    assert.equal(analyste.niveaux.avenir, 'faible');
+    assert.notEqual(analyste.aSavoir, 'Phrase modifiée.');
+    assert.equal((await request(app).get('/api/metiers')).body.length, 141);
   });
 });

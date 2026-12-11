@@ -30,7 +30,7 @@ async function requetes() {
     metierDomaines, metierSecteurs, scores, demandes, metierUes, metierOptions, combinaisons,
     combinaisonDomaines, combinaisonMetiers, ues, ees, eeDomaines, ueDomaines, options, optionDomaines,
     ecoles, programmes, filieres, filiereDomaines, items, calendriers, bourses, liens, sources,
-    admissions, parcours, glossaire, regions, secteurs,
+    admissions, parcours, glossaire, regions, secteurs, references,
   ] = await Promise.all([
     q('SELECT id, label, type, ordre FROM critere ORDER BY ordre'),
     q('SELECT id, domaine_id, label, court FROM ambition ORDER BY ordre'),
@@ -46,7 +46,7 @@ async function requetes() {
         ORDER BY d.ordre, sd.ordre, m.ordre NULLS LAST, m.nom`),
     q('SELECT metier_id, domaine_id FROM metier_domaine ORDER BY metier_id, rang'),
     q('SELECT metier_id, secteur_id FROM metier_secteur ORDER BY metier_id, secteur_id'),
-    q('SELECT metier_id, augmentation, tendance, exposition, risque, avenir, justification FROM v_score_courant'),
+    q('SELECT metier_id, augmentation, tendance, exposition, risque, avenir, debutants, justification FROM v_score_courant'),
     q(`SELECT metier_id, region_id, horizon, niveau FROM demande_metier
         WHERE version = (SELECT version FROM modele_score ORDER BY publie_le DESC, version DESC LIMIT 1)`),
     q(`SELECT mu.metier_id, mu.ue_code, mu.score FROM metier_ue mu JOIN ue u ON u.code = mu.ue_code
@@ -62,7 +62,7 @@ async function requetes() {
     q('SELECT sigle, nom FROM option_s5 ORDER BY ordre NULLS LAST, sigle'),
     q('SELECT option_sigle, domaine_id, score FROM option_domaine'),
     q(`SELECT id, nom, pays, ville, site_web, to_char(mis_a_jour, 'YYYY-MM-DD') AS mis_a_jour,
-              rang_min, rang_max, deadline FROM ecole ORDER BY ordre NULLS LAST, nom`),
+              rang_min, rang_max, deadline, photo, photo_credit FROM ecole ORDER BY ordre NULLS LAST, nom`),
     q('SELECT *, trim(type) AS type FROM programme ORDER BY ordre NULLS LAST, id'),
     q('SELECT * FROM filiere ORDER BY id'),
     q('SELECT filiere_id, domaine_id FROM filiere_domaine'),
@@ -77,13 +77,14 @@ async function requetes() {
     q('SELECT * FROM glossaire ORDER BY id'),
     q('SELECT id, nom FROM region'),
     q('SELECT id, nom FROM secteur ORDER BY id'),
+    q('SELECT id, titre, url, fiabilite FROM source ORDER BY length(id), id'),
   ]);
   return {
     criteres, ambitions, affirmations, echelle, parametres, domaines, sousDomaines, metiers,
     metierDomaines, metierSecteurs, scores, demandes, metierUes, metierOptions, combinaisons,
     combinaisonDomaines, combinaisonMetiers, ues, ees, eeDomaines, ueDomaines, options, optionDomaines,
     ecoles, programmes, filieres, filiereDomaines, items, calendriers, bourses, liens, sources,
-    admissions, parcours, glossaire, regions, secteurs,
+    admissions, parcours, glossaire, regions, secteurs, references,
   };
 }
 
@@ -216,10 +217,12 @@ async function construire() {
         missions: m.missions,
         competences: m.competences,
         employeursTypes: m.employeurs,
+        aSavoir: (m.a_savoir as string | null) ?? null,
         niveaux: {
           exposition: s.exposition,
           risque: s.risque,
           avenir: s.avenir,
+          debutants: s.debutants,
           demande: { '2030': trier(demande['2030']), actuelle: trier(demande.actuelle) },
         } as NiveauxMetier,
         entrees: {
@@ -315,6 +318,8 @@ async function construire() {
         rangMin: e.rang_min,
         rangMax: e.rang_max,
         deadline: e.deadline,
+        photo: e.photo ?? null,
+        photoCredit: e.photo_credit ?? null,
       };
     });
   const toutesFilieres = programmes.flatMap((p) => p.filieres.map((f) => ({ programmeId: p.id, ...f })));
@@ -426,6 +431,8 @@ async function construire() {
   return {
     criteres, ambitions, quiz, parametres, regions, secteurs, glossaire, ues, ees, options,
     metiers, ecoles, programmes, sousDomaines, domaines, combinaisons, parcours,
+    /** Sources citées (titre, lien, fiabilité). */
+    sources: t.references.map((s) => ({ id: s.id, titre: s.titre, url: s.url, fiabilite: s.fiabilite })),
   };
 }
 

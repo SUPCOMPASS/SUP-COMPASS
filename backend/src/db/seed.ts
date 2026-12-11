@@ -1,14 +1,31 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import type pg from 'pg';
 import { env, estProduction } from '../config/env.js';
 import { hacherMotDePasse } from '../modules/auth/auth.service.js';
 import { DOSSIER_DATABASE } from './chemins.js';
+import { MISE_A_JOUR_CONTENU } from './migrations.js';
 
 const SEEDS = path.join(DOSSIER_DATABASE, 'seeds');
 /** Contenu de référence (copie inchangée de 003_seed_atlas.sql), puis ses compléments. */
 const FICHIER_CONTENU = 'contenu_atlas_v4.sql';
 const FICHIER_COMPLEMENTS = 'complements.sql';
+/**
+ * Migrations qui mettent à jour le contenu (database/migrations/NNN_maj_*.sql, ex. 004_maj_metiers_v41.sql).
+ * Le contenu de référence étant rechargé en v4.0, elles sont rejouées juste après lui (elles sont rejouables).
+ */
+const MIGRATIONS = path.join(DOSSIER_DATABASE, 'migrations');
+
+/** Identifiants des métiers, dans l'ordre de l'INSERT INTO metier d'une mise à jour (vide s'il n'y en a pas). */
+function ordreDesMetiers(sql: string): string[] {
+  const bloc = /^INSERT INTO metier \([^)]*\) VALUES\s*\n([\s\S]*?)^ON CONFLICT/m.exec(sql)?.[1] ?? '';
+  return [...bloc.matchAll(/^\s*\('([^']+)'/gm)].map((m) => m[1]!);
+}
+
+async function lireMisesAJour(): Promise<string[]> {
+  const fichiers = (await readdir(MIGRATIONS)).filter((f) => MISE_A_JOUR_CONTENU.test(f)).sort();
+  return Promise.all(fichiers.map(async (f) => sansTransaction(await readFile(path.join(MIGRATIONS, f), 'utf8'))));
+}
 
 /** Retire le BEGIN; / COMMIT; du fichier : le seed s'exécute dans notre propre transaction. */
 const sansTransaction = (sql: string) =>
@@ -48,17 +65,21 @@ async function tablesDependantes(client: pg.ClientBase, contenu: string[]): Prom
 }
 
 /**
- * Charge (ou recharge) le contenu de référence, en une seule transaction.
+ * Charge (ou recharge) le contenu de référence et ses mises à jour, en une seule transaction.
  *
  * Rejouable sans perdre les données des utilisateurs : les comptes ne sont pas touchés ; les favoris
  * (et toute autre table qui pointe vers le contenu) sont mis de côté puis remis, sauf s'ils visent
- * un élément qui n'existe plus. Le rang et la date limite des écoles saisis par l'admin sont gardés.
+ * un élément qui n'existe plus. Le rang, la date limite et la photo des écoles saisis par l'admin
+ * sont gardés.
  * Le reste du contenu modifié dans l'admin revient aux valeurs de référence.
  */
 export async function seedContenu(client: pg.ClientBase, log = console.info): Promise<void> {
   const contenu = sansTransaction(await readFile(path.join(SEEDS, FICHIER_CONTENU), 'utf8'));
   const complements = await readFile(path.join(SEEDS, FICHIER_COMPLEMENTS), 'utf8');
-  const tables = [...new Set([...tablesInserees(contenu), ...tablesInserees(complements)])];
+  const misesAJour = await lireMisesAJour();
+  const tables = [
+    ...new Set([...tablesInserees(contenu), ...misesAJour.flatMap(tablesInserees), ...tablesInserees(complements)]),
+  ];
 
   await client.query('BEGIN');
   try {
@@ -68,16 +89,28 @@ export async function seedContenu(client: pg.ClientBase, log = console.info): Pr
     }
     await client.query(
       `CREATE TEMP TABLE _sauve_ecole ON COMMIT DROP AS
-         SELECT id, rang_min, rang_max, deadline FROM ecole`,
+         SELECT id, rang_min, rang_max, deadline, photo, photo_credit FROM ecole`,
     );
 
     await client.query(`TRUNCATE ${tables.join(', ')} CASCADE`);
     await client.query(contenu);
+    // Avant les compléments, qui s'appuient sur le contenu à jour.
+    for (const sql of misesAJour) await client.query(sql);
     await client.query(
-      `UPDATE ecole e SET rang_min = s.rang_min, rang_max = s.rang_max, deadline = s.deadline
+      `UPDATE ecole e SET rang_min = s.rang_min, rang_max = s.rang_max, deadline = s.deadline,
+              photo = s.photo, photo_credit = s.photo_credit
          FROM _sauve_ecole s WHERE s.id = e.id`,
     );
     await client.query(complements);
+    // Ordre d'affichage des métiers : celui de la dernière mise à jour qui les liste (la position
+    // physique des lignes, utilisée par les compléments, n'est pas garantie après un UPDATE).
+    const ordre = misesAJour.map(ordreDesMetiers).filter((ids) => ids.length).at(-1);
+    if (ordre) {
+      await client.query(
+        `UPDATE metier m SET ordre = x.n FROM unnest($1::text[]) WITH ORDINALITY AS x(id, n) WHERE x.id = m.id`,
+        [ordre],
+      );
+    }
 
     for (const d of dependantes) {
       const { rowCount } = await client.query(

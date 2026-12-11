@@ -70,6 +70,10 @@ const ecole = z
     rangMin: rang,
     rangMax: rang,
     deadline: optionnel(100),
+    photo: optionnel(500).refine((v) => !v || /^(https?:\/\/|\/?assets\/ecoles\/)/.test(v), {
+      error: 'La photo doit être une URL http(s):// ou un chemin assets/ecoles/…',
+    }),
+    photoCredit: optionnel(300),
   })
   .refine((e) => e.rangMin === null || e.rangMax === null || e.rangMin <= e.rangMax, {
     error: 'Le rang minimum doit être inférieur ou égal au rang maximum.',
@@ -81,18 +85,18 @@ const ecoles: Ressource<typeof ecole> = {
   schema: ecole,
   lire: (c) => c.ecoles,
   async ecrire(client, id, e, creation) {
-    const v = [id, e.nom, e.pays, e.ville, e.siteWeb, e.rangMin, e.rangMax, e.deadline];
+    const v = [id, e.nom, e.pays, e.ville, e.siteWeb, e.rangMin, e.rangMax, e.deadline, e.photo, e.photoCredit];
     if (creation) {
       await client.query(
-        `INSERT INTO ecole (id, nom, pays, ville, site_web, rang_min, rang_max, deadline, mis_a_jour)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, CURRENT_DATE)`,
+        `INSERT INTO ecole (id, nom, pays, ville, site_web, rang_min, rang_max, deadline, photo, photo_credit, mis_a_jour)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, CURRENT_DATE)`,
         v,
       );
     } else {
       verifier(
         await client.query(
           `UPDATE ecole SET nom = $2, pays = $3, ville = $4, site_web = $5, rang_min = $6, rang_max = $7,
-                  deadline = $8, mis_a_jour = CURRENT_DATE WHERE id = $1`,
+                  deadline = $8, photo = $9, photo_credit = $10, mis_a_jour = CURRENT_DATE WHERE id = $1`,
           v,
         ),
         'École',
@@ -287,10 +291,18 @@ const metier = z.object({
   missions: liste,
   competences: liste,
   employeursTypes: liste,
+  /** Phrase « À savoir » : la réalité du marché en une phrase (vide = aucune). */
+  aSavoir: z
+    .string()
+    .trim()
+    .max(400, { error: '« À savoir » : 400 caractères au plus.' })
+    .nullish()
+    .transform((x) => x || null),
   niveaux: z.object({
     exposition: niveau,
     risque: niveau,
     avenir: niveau,
+    debutants: niveau,
     demande: z.object({ actuelle: regions, '2030': regions }),
   }),
 });
@@ -300,18 +312,18 @@ const metiers: Ressource<typeof metier> = {
   schema: metier,
   lire: (c) => c.metiers,
   async ecrire(client, id, m, creation) {
-    const v = [id, m.nom, m.sousDomaine, m.resume, m.isco, m.acces, m.missions, m.competences, m.employeursTypes];
+    const v = [id, m.nom, m.sousDomaine, m.resume, m.isco, m.acces, m.missions, m.competences, m.employeursTypes, m.aSavoir];
     if (creation) {
       await client.query(
-        `INSERT INTO metier (id, nom, sous_domaine_id, resume, isco, acces, missions, competences, employeurs)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+        `INSERT INTO metier (id, nom, sous_domaine_id, resume, isco, acces, missions, competences, employeurs, a_savoir)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
         v,
       );
     } else {
       verifier(
         await client.query(
           `UPDATE metier SET nom = $2, sous_domaine_id = $3, resume = $4, isco = $5, acces = $6, missions = $7,
-             competences = $8, employeurs = $9 WHERE id = $1`,
+             competences = $8, employeurs = $9, a_savoir = $10 WHERE id = $1`,
           v,
         ),
         'Métier',
@@ -333,11 +345,12 @@ const metiers: Ressource<typeof metier> = {
     const version = rows[0]?.version;
     if (!version) throw conflit('Aucun modèle de score : charge d’abord le contenu (npm run db:seed).');
     await client.query(
-      `INSERT INTO score_metier (metier_id, version, augmentation, tendance, exposition, risque, avenir, justification, calcule_le)
-       VALUES ($1, $2, 1, 0, $3, $4, $5, 'Niveaux saisis dans l’administration.', CURRENT_DATE)
+      `INSERT INTO score_metier (metier_id, version, augmentation, tendance, exposition, risque, avenir, debutants, justification, calcule_le)
+       VALUES ($1, $2, 1, 0, $3, $4, $5, $6, 'Niveaux saisis dans l’administration.', CURRENT_DATE)
        ON CONFLICT (metier_id, version) DO UPDATE
-         SET exposition = EXCLUDED.exposition, risque = EXCLUDED.risque, avenir = EXCLUDED.avenir, calcule_le = CURRENT_DATE`,
-      [id, version, m.niveaux.exposition, m.niveaux.risque, m.niveaux.avenir],
+         SET exposition = EXCLUDED.exposition, risque = EXCLUDED.risque, avenir = EXCLUDED.avenir,
+             debutants = EXCLUDED.debutants, calcule_le = CURRENT_DATE`,
+      [id, version, m.niveaux.exposition, m.niveaux.risque, m.niveaux.avenir, m.niveaux.debutants],
     );
     await client.query('DELETE FROM demande_metier WHERE metier_id = $1 AND version = $2', [id, version]);
     for (const horizon of ['actuelle', '2030'] as const) {

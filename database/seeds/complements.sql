@@ -27,3 +27,8 @@ UPDATE ecole SET rang_min = 1, rang_max = 15, deadline = 'Février 2027'
  WHERE id = 'telecom-paris' AND rang_min IS NULL AND rang_max IS NULL AND deadline IS NULL;
 UPDATE ecole SET rang_min = 15, rang_max = 30, deadline = 'Mars 2027'
  WHERE id = 'imt-atlantique' AND rang_min IS NULL AND rang_max IS NULL AND deadline IS NULL;
+
+-- Photos des écoles (image libre, crédit affiché sous l'image). N'écrase jamais une photo saisie par l'admin.
+UPDATE ecole SET photo = 'assets/ecoles/telecom-paris.jpg',
+                 photo_credit = 'Photo : Strawhat42, CC BY 4.0, via Wikimedia Commons'
+ WHERE id = 'telecom-paris' AND photo IS NULL;

@@ -5,7 +5,14 @@ export const REGIONS = ['tn', 'eu', 'na', 'gcc'] as const;
 export type RegionId = (typeof REGIONS)[number];
 export type DemandeRegions = Record<RegionId, Niveau>;
 export type Demande = { '2030': DemandeRegions; actuelle: DemandeRegions };
-export type NiveauxMetier = { exposition: Niveau; risque: Niveau; avenir: Niveau; demande: Demande };
+export type NiveauxMetier = {
+  exposition: Niveau;
+  risque: Niveau;
+  avenir: Niveau;
+  /** Ouverture aux débutants : facilité à décrocher le métier en sortie d'école. */
+  debutants: Niveau;
+  demande: Demande;
+};
 
 const rang = (n: Niveau) => NIVEAUX.indexOf(n) + 1;
 /** Niveau le plus proche d'une moyenne de rangs (x,5 arrondi vers le haut), comme niveau_de() en SQL. */
@@ -30,6 +37,8 @@ export function agreger(niveaux: NiveauxMetier[]) {
     risqueRepartition: repartition((n) => n.risque),
     avenir: moyenne((n) => n.avenir),
     avenirRepartition: repartition((n) => n.avenir),
+    debutants: moyenne((n) => n.debutants),
+    debutantsRepartition: repartition((n) => n.debutants),
     demande: { '2030': demande('2030'), actuelle: demande('actuelle') },
   };
 }

@@ -43,12 +43,12 @@
   "id": "demande",
   "terme": "Demande actuelle",
   "categorie": "indicateur",
-  "court": "Nombre d'offres d'emploi pour ce métier aujourd'hui dans la région, comparé aux autres métiers.",
-  "detail": "Estimation SUP'COMPASS en attendant le relevé mensuel des offres. Dès 3 mois de relevés, le niveau sera le tiers (haut, milieu, bas) où se place le métier parmi tous les métiers de la région.",
+  "court": "Nombre d'offres d'emploi pour un ingénieur dans ce métier aujourd'hui, dans la région.",
+  "detail": "Estimation SUP'COMPASS (décembre 2026) à partir des offres et des études 2025-2026 (Indeed, BLS, ISC2, presse tunisienne). Indice de 1 à 5 : fort à partir de 4, moyen à 3, faible à 2 ou moins. Il sera remplacé par le relevé mensuel des offres.",
   "niveaux": {
-   "fort": "Beaucoup d'offres : parmi les métiers les plus recherchés de la région.",
-   "moyen": "Des offres régulières.",
-   "faible": "Peu d'offres dans cette région."
+   "fort": "Beaucoup d'offres dans cette région.",
+   "moyen": "Des offres régulières, avec de la concurrence.",
+   "faible": "Peu d'offres : métier de niche ou marché saturé dans cette région."
   }
  },
  {
@@ -56,7 +56,7 @@
   "terme": "Demande 2030",
   "categorie": "indicateur",
   "court": "Demande attendue en 2030 : la demande actuelle, corrigée par la tendance des effectifs.",
-  "detail": "Monte d'un cran si la tendance est +2, descend d'un cran si elle est −2, sinon reste égale à la demande actuelle.",
+  "detail": "Indice actuel plus une demi-unité par point de tendance (de −2 à +2), puis mêmes seuils que la demande actuelle.",
   "niveaux": {
    "fort": "Beaucoup d'offres attendues en 2030.",
    "moyen": "Des offres régulières attendues en 2030.",
@@ -64,15 +64,27 @@
   }
  },
  {
+  "id": "debutants",
+  "terme": "Ouverture aux débutants",
+  "categorie": "indicateur",
+  "court": "Facilité à décrocher ce métier en sortie d'école, sans expérience. Plus c'est fort, mieux c'est.",
+  "detail": "Depuis 2023, beaucoup d'entreprises recrutent surtout des profils expérimentés, en particulier dans les métiers exposés à l'IA (Stanford 2026 : emploi des 22-25 ans environ 19 % sous la tendance). Un métier peut avoir un bon avenir mais rester difficile d'accès au début.",
+  "niveaux": {
+   "fort": "Beaucoup de postes ouverts aux jeunes diplômés.",
+   "moyen": "Accessible avec de bons projets, stages ou certifications.",
+   "faible": "On y arrive surtout après une première expérience ou un diplôme de plus (master, doctorat)."
+  }
+ },
+ {
   "id": "avenir",
   "terme": "Avenir",
   "categorie": "indicateur",
-  "court": "Note de synthèse : demande 2030 dans les 4 régions et faible risque. Plus c'est fort, mieux c'est.",
-  "detail": "Moyenne de la demande 2030 (Tunisie, Europe, Amérique du Nord, Golfe) plus un bonus quand le risque est faible. C'est l'indicateur à regarder en premier pour comparer deux métiers.",
+  "court": "Comparaison entre tous les métiers du site : demande 2030, risque et ouverture aux débutants. Plus c'est fort, mieux c'est.",
+  "detail": "Classement relatif : les 25 % de métiers les mieux placés sont « fort », les 30 % les moins bien placés « faible ». Points = moyenne de l'indice de demande 2030 des 4 régions + bonus si le risque est faible + petit bonus si le métier est ouvert aux débutants.",
   "niveaux": {
-   "fort": "Métier recherché en 2030 et peu menacé.",
+   "fort": "Parmi les métiers les mieux placés pour 2030.",
    "moyen": "Métier correct, avec des points de vigilance.",
-   "faible": "Peu de demande en 2030 ou risque fort."
+   "faible": "Moins de débouchés ou plus de risque que la plupart des autres métiers."
   }
  },
  {
@@ -80,7 +92,7 @@
   "terme": "Niveau (fort, moyen, faible)",
   "categorie": "indicateur",
   "court": "Les indicateurs sont donnés en 3 niveaux, sans chiffre. Le sens dépend de l'indicateur.",
-  "detail": "Pour la demande, la demande 2030 et l'avenir, fort est une bonne nouvelle (vert). Pour l'exposition et le risque, faible est une bonne nouvelle (vert). Les niveaux d'un domaine ou d'un sous-domaine sont la moyenne de ceux de ses métiers.",
+  "detail": "Pour la demande, la demande 2030, l'ouverture aux débutants et l'avenir, fort est une bonne nouvelle (vert). Pour l'exposition et le risque, faible est une bonne nouvelle (vert). Les niveaux d'un domaine ou d'un sous-domaine sont la moyenne de ceux de ses métiers.",
   "niveaux": null
  },
  {

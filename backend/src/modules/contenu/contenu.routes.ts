@@ -50,7 +50,8 @@ contenuRoutes.get('/sous-domaines', valider({ query: z.object({ domaine: texte }
 
 // ---------------------------------------------------------------- métiers (filtres et tri)
 const RANG: Record<Niveau, number> = { faible: 1, moyen: 2, fort: 3 };
-const TRIS = ['nom', 'avenir', 'risque', 'exposition'] as const;
+const TRIS = ['nom', 'avenir', 'debutants', 'risque', 'exposition'] as const;
+const niveau = z.enum(['faible', 'moyen', 'fort']).optional();
 
 contenuRoutes.get(
   '/metiers',
@@ -60,21 +61,27 @@ contenuRoutes.get(
       sousDomaine: texte,
       acces: z.enum(['junior', 'expérimenté', 'doctorat']).optional(),
       secteur: texte,
-      /** avenir : fort d'abord ; risque et exposition : faible d'abord ; nom : alphabétique. */
+      /** Ouverture aux débutants. */
+      debutants: niveau,
+      /** avenir et debutants : fort d'abord ; risque et exposition : faible d'abord ; nom : alphabétique. */
       tri: z.enum(TRIS).optional(),
     }),
   }),
   async (_req, res) => {
-    const { domaine, sousDomaine, acces, secteur, tri } = res.locals['query'];
+    const { domaine, sousDomaine, acces, secteur, debutants, tri } = res.locals['query'];
     let liste = (await catalogue()).metiers.filter(
       (m) =>
         (!domaine || m.domaines.includes(domaine)) &&
         (!sousDomaine || m.sousDomaine === sousDomaine) &&
         (!acces || m.acces === acces) &&
-        (!secteur || m.secteurs.includes(secteur)),
+        (!secteur || m.secteurs.includes(secteur)) &&
+        (!debutants || m.niveaux.debutants === debutants),
     );
     if (tri === 'nom') liste = [...liste].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
-    if (tri === 'avenir') liste = [...liste].sort((a, b) => RANG[b.niveaux.avenir] - RANG[a.niveaux.avenir]);
+    if (tri === 'avenir' || tri === 'debutants') {
+      const cle: 'avenir' | 'debutants' = tri;
+      liste = [...liste].sort((a, b) => RANG[b.niveaux[cle]] - RANG[a.niveaux[cle]]);
+    }
     if (tri === 'risque' || tri === 'exposition') {
       const cle: 'risque' | 'exposition' = tri;
       liste = [...liste].sort((a, b) => RANG[a.niveaux[cle]] - RANG[b.niveaux[cle]]);
@@ -135,6 +142,7 @@ contenuRoutes.get('/secteurs', async (_req, res) => res.json((await catalogue())
 contenuRoutes.get('/parametres', async (_req, res) => res.json((await catalogue()).parametres));
 contenuRoutes.get('/ues', async (_req, res) => res.json((await catalogue()).ues));
 contenuRoutes.get('/ees', async (_req, res) => res.json((await catalogue()).ees));
+contenuRoutes.get('/sources', async (_req, res) => res.json((await catalogue()).sources));
 
 contenuRoutes.get('/parcours', valider({ query: z.object({ cible: texte }) }), async (_req, res) => {
   const { cible } = res.locals['query'];

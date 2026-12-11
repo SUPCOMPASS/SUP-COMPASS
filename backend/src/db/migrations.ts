@@ -30,6 +30,16 @@ async function lireMigrations(): Promise<Migration[]> {
   );
 }
 
+/** Migration qui met à jour le contenu de référence (ex. 004_maj_metiers_v41.sql), rejouée aussi par le seed. */
+export const MISE_A_JOUR_CONTENU = /^\d{3}_maj_.+\.sql$/;
+
+async function contenuCharge(client: pg.ClientBase): Promise<boolean> {
+  const { rows } = await client.query<{ n: number }>(
+    'SELECT count(*)::int AS n FROM domaine', // table créée par 002, toujours avant une mise à jour du contenu
+  );
+  return (rows[0]?.n ?? 0) > 0;
+}
+
 /** Le fichier gère-t-il lui-même sa transaction (BEGIN; … COMMIT;) ? */
 const aSaTransaction = (sql: string) => /^\s*BEGIN\s*;/im.test(sql);
 
@@ -69,6 +79,13 @@ export async function migrer(client: pg.ClientBase, log = console.info): Promise
         text: 'INSERT INTO schema_migrations (version, nom, somme) VALUES ($1, $2, $3)',
         values: [m.version, m.nom, m.somme],
       };
+      if (MISE_A_JOUR_CONTENU.test(m.fichier) && !(await contenuCharge(client))) {
+        // Base sans contenu : rien à mettre à jour, le seed rejouera cette mise à jour après le contenu.
+        await client.query(noter);
+        log(`  ✓ migration ${m.fichier} (base vide : appliquée par le seed)`);
+        nombre++;
+        continue;
+      }
       if (aSaTransaction(m.sql)) {
         await client.query(m.sql);
         await client.query(noter);
