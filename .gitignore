@@ -1,20 +1,28 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+# Dépendances
+node_modules/
 
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+# Builds et caches
+dist/
+out-tsc/
+tmp/
+.angular/
+.sass-cache/
+*.tsbuildinfo
+coverage/
+__screenshots__/
 
-# Node
-/node_modules
-/backend/node_modules/
-/backend/dist/
-/backend/.env
-npm-debug.log
-yarn-error.log
+# Variables d'environnement (secrets) : seul backend/.env.example est versionné
+.env
+.env.*
+!.env.example
 
-# IDEs and editors
+# Journaux
+*.log
+npm-debug.log*
+yarn-error.log*
+testem.log
+
+# Éditeurs (on garde la configuration VS Code partagée)
 .idea/
 .project
 .classpath
@@ -22,45 +30,13 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
-
-# Visual Studio Code
+.history/
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-!.vscode/mcp.json
-.history/*
 
-# Miscellaneous
-/.angular/cache
-# Cache Angular du front (ne doit jamais être commité)
-.angular/
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-__screenshots__/
-
-# System files
+# Système
 .DS_Store
 Thumbs.db
-
-# Dependencies
-node_modules/
-backend/node_modules/
-
-# Build outputs
-backend/dist/
-frontend/dist/
-
-# Logs
-*.log
-
-# Environment files
-/backend/.env
-/backend/.env.*
-!/backend/.env.example
-
