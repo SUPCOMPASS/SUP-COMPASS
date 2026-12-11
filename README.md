@@ -30,6 +30,7 @@ Le projet est ouvert : de futurs contributeurs peuvent mettre à jour les donné
 Documentation complémentaire :
 
 - [`docs/GUIDE_EXECUTION_TESTS.md`](docs/GUIDE_EXECUTION_TESTS.md) : la checklist pas à pas pour lancer et tester le site.
+- [`docs/RAPPORT_DECOUVERTE.md`](docs/RAPPORT_DECOUVERTE.md) : découvrir le développement web avec ce projet (pour débutants).
 
 ---
 
