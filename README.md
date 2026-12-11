@@ -1,369 +1,319 @@
-# 🎓 SUPCOMPASS
-### Academic & Professional Orientation Platform
+# SUP'COMPASS
 
-SUPCOMPASS is a web platform designed primarily for **SUP'COM students**, helping them explore academic opportunities, discover professional careers, and make informed decisions about their academic and professional future.
+**Plateforme d'orientation académique et professionnelle pour les étudiants de SUP'COM.**
 
-The project aims to centralize useful information about academic domains, specializations, educational institutions, professions, and possible career pathways.
+SUP'COMPASS aide un étudiant à choisir sa voie après le tronc commun. Le site permet :
 
-It is an open and evolving project intended to welcome future contributors who wish to improve the platform, update its information, or introduce new features.
+- d'explorer les 11 domaines de l'ingénierie du numérique et leurs combinaisons ;
+- de découvrir les métiers qui en découlent (demande, avenir, ouverture aux débutants, exposition à l'IA) ;
+- de comparer les écoles partenaires (doubles diplômes et mobilités) ;
+- de situer son propre profil grâce à l'Atlas des compétences et au quiz d'orientation.
 
----
-
-## 🎯 Target Users
-
-- **SUP'COM Students:** Explore academic specializations, educational opportunities, and professional careers.
-- **Other Students:** Access structured academic and professional orientation information.
-- **Administrators:** Manage platform information and maintain its content.
-- **Future Contributors:** Improve the application, update information, fix issues, and develop new functionalities.
+Le projet est ouvert : de futurs contributeurs peuvent mettre à jour les données, corriger des erreurs ou ajouter des fonctionnalités.
 
 ---
 
-## ✨ Main Features
+## Sommaire
 
-The platform is organized around the following functional modules:
+1. [Fonctionnalités](#fonctionnalités)
+2. [Technologies](#technologies)
+3. [Architecture](#architecture)
+4. [Arborescence du dépôt](#arborescence-du-dépôt)
+5. [Installation](#installation)
+6. [Lancement](#lancement)
+7. [Commandes utiles](#commandes-utiles)
+8. [Base de données](#base-de-données)
+9. [API](#api)
+10. [Mise en production](#mise-en-production)
+11. [Contribuer](#contribuer)
 
-| Module | Description |
+Documentation complémentaire :
+
+- [`docs/GUIDE_EXECUTION_TESTS.md`](docs/GUIDE_EXECUTION_TESTS.md) : la checklist pas à pas pour lancer et tester le site.
+
+---
+
+## Fonctionnalités
+
+| Page (adresse) | Ce qu'on y trouve |
 |---|---|
-| Authentication | User registration, login, and account management. |
-| Academic Domains | Explore academic fields and specializations. |
-| Professional Careers | Discover professions, career opportunities, and required skills. |
-| Educational Institutions | Explore universities and educational institutions. |
-| Combinations | Understand relationships between academic domains and careers. |
-| Orientation | Help students explore suitable academic and professional directions. |
-| Pathways | Discover possible academic and professional journeys. |
-| Favorites | Save interesting information for later consultation. |
-| Administration | Manage users and platform information. |
+| Accueil (`/`) | Présentation, accès rapide aux domaines, à l'Atlas et au quiz |
+| Carte des domaines (`/domaines`) | Rosace des 11 domaines ; un clic sur un domaine ou sur un lien ouvre un résumé à droite |
+| Fiche domaine (`/domaines/domaine/:id`) et fiche combinaison (`/domaines/combo/:id`) | L'essentiel d'abord, puis les métiers, les formations liées et le parcours conseillé |
+| Explorateur des métiers (`/metiers`, `/metiers/:id`) | Filtres, tri, niveaux (fort / moyen / faible) et fiche détaillée |
+| Atlas des compétences (`/atlas`) | Profil réglable sur un radar ou avec des curseurs ; classement des domaines en direct |
+| Quiz d'orientation (`/quiz`) | 16 affirmations et des ambitions facultatives ; donne un domaine conseillé |
+| Écoles et doubles diplômes (`/double-diplome`, `/double-diplome/:id`) | Écoles partenaires, programmes, filières, domaines préparés |
+| Comptes (`/connexion`, `/inscription`, `/mot-de-passe-oublie`, `/profil`) | Domaines favoris et résultats de l'Atlas enregistrés |
+| Administration (`/admin`) | Gestion du contenu (écoles, programmes, domaines, combinaisons, métiers, glossaire, parcours) et des messages de contact |
+| Pages d'information (`/a-propos`, `/contact`, `/confidentialite`) | Présentation, formulaire de contact, données personnelles |
 
-*Note: Some modules are still under development. Their implementation and integration will progress throughout the project.*
+Sur tout le site, chaque terme technique ouvre une infobulle tirée du glossaire.
+
+Les métiers et les domaines s'affichent avec des niveaux (fort / moyen / faible), jamais des notes chiffrées. Seul l'Atlas affiche un pourcentage de compatibilité.
 
 ---
 
-## 🛠️ Technologies & Dependencies
+## Technologies
 
-SUPCOMPASS uses the following technologies:
-
-| Component | Technology | Purpose |
+| Partie | Technologie | Rôle |
 |---|---|---|
-| Frontend | Angular | User interface and navigation |
-| Language | TypeScript | Frontend and backend development |
-| Backend | Node.js | Server-side execution |
-| Framework | Express.js | REST API development |
-| Database | PostgreSQL | Persistent data storage |
-| Database Driver | pg | PostgreSQL connectivity |
-| Validation | zod | Request validation |
-| Dev database | Docker (postgres:16) | Isolated local PostgreSQL |
-| Configuration | dotenv | Environment variables |
-| Authentication | JWT / bcrypt | Authentication and password security |
-| Version Control | Git / GitHub | Collaboration and source code management |
-
-### Development Tools
-
-- Visual Studio Code: Code editor.
-- pgAdmin 4 (optional): Database administration (server `localhost`, port `5433`, user `supcompass`).
-- Postman: API testing.
-- Git: Version control.
-- GitHub: Repository hosting and collaboration.
-- Figma: Interface design and prototyping.
+| Frontend | Angular 22 (composants autonomes, signaux, SSR) | Interface et navigation |
+| Backend | Node.js 22+, Express 5 | API REST (JSON) |
+| Langage | TypeScript | Utilisé partout, front comme back |
+| Base de données | PostgreSQL 16 (lancé dans Docker en développement) | Contenu du site et données des utilisateurs |
+| Validation | zod | Contrôle des données reçues par l'API |
+| Sécurité | bcrypt, JWT | Mots de passe chiffrés, sessions |
+| Tests | Vitest (front), node:test + supertest (API) | Tests automatiques |
+| Qualité | ESLint, Prettier | Règles de code et mise en forme |
 
 ---
 
-## 🏗️ Project Architecture
-
-SUPCOMPASS follows a client-server architecture:
+## Architecture
 
 ```text
-             SUPCOMPASS
-                  |
-        +---------+---------+
-        |                   |
-     FRONTEND            BACKEND
-     Angular          Node.js / Express
-        |                   |
-        +------ REST API ----+
-                            |
-                       PostgreSQL
-                         Database
+ Navigateur ──HTTP──▶ Angular (port 4200) ──/api/…──▶ Express (port 3000) ──SQL──▶ PostgreSQL (port 5433, Docker)
+                          ▲                                   │
+                          └──────────────── JSON ◀────────────┘
 ```
 
-**Frontend:** Displays information, manages navigation, and communicates with the backend.
-
-**Backend:** Handles HTTP requests, business logic, authentication, and database operations.
-
-**Database:** Stores user accounts and the platform's academic and professional information.
+1. **PostgreSQL** stocke tout :
+   - le contenu (domaines, métiers, écoles, quiz…) ;
+   - les données des utilisateurs (comptes, favoris, résultats, messages).
+2. **Express** lit la base et répond en JSON. Le contenu public est rassemblé une fois dans un « catalogue » gardé en mémoire. Ce catalogue est reconstruit toutes les 5 minutes, et aussitôt après chaque modification faite dans l'admin.
+3. **Angular** ne parle qu'à l'API (adresse dans `frontend/src/app/core/config/api.config.ts`). Chaque page affiche un squelette de chargement, puis le contenu, ou un message d'erreur avec un bouton « Réessayer ».
+4. **La connexion** renvoie un jeton JWT. Le navigateur le garde et l'envoie avec chaque requête (`Authorization: Bearer <jeton>`). L'Atlas et le quiz marchent sans compte : un compte sert seulement à enregistrer ses résultats et ses favoris.
 
 ---
 
-## 📂 Project Structure
+## Arborescence du dépôt
 
 ```text
 SUP-COMPASS/
+├── package.json            Scripts communs : npm run dev, npm test, npm run db:*
+├── docker-compose.yml      PostgreSQL 16 de développement (port 5433)
+├── .editorconfig, .prettierrc, .gitignore
+├── .vscode/                Tâches et lancement partagés pour VS Code
 │
-├── package.json           # One command for everything: npm run dev, npm test, db:* scripts
-├── docker-compose.yml     # PostgreSQL 16 for development (Docker, port 5433)
+├── frontend/               Application Angular
+│   ├── angular.json        Configuration du build (SSR, pré-rendu, styles, fichiers publics)
+│   ├── public/             Fichiers servis tels quels : favicon, robots.txt, assets/ecoles/*.jpg
+│   └── src/
+│       ├── index.html, main.ts, main.server.ts, server.ts   Points d'entrée (navigateur et SSR)
+│       ├── styles.css      Styles communs (couleurs, typographie, boutons, étiquettes)
+│       ├── testing/        Outils partagés par les tests
+│       └── app/
+│           ├── app.ts, app.html, app.routes.ts   Composant racine et table des routes
+│           ├── core/       Le socle, chargé une seule fois
+│           │   ├── config/        Adresse de l'API
+│           │   ├── guards/        Accès réservé (connecté, admin)
+│           │   ├── interceptors/  Ajout du jeton JWT aux requêtes
+│           │   ├── layout/        Barre de navigation et pied de page
+│           │   ├── models/        Types des données (Domaine, Metier, Ecole…)
+│           │   ├── services/      Appels à l'API et état partagé (données, compte, quiz, profil)
+│           │   ├── data/          Identité visuelle des domaines (couleurs, icônes)
+│           │   └── utils/         Calculs purs (compatibilité de l'Atlas, niveaux, filières…)
+│           ├── shared/components/ Briques réutilisables (cartes, badges, infobulle, rosace, logo…)
+│           └── features/          Une fonctionnalité = un dossier (pages/ + components/)
+│               ├── home/              Accueil
+│               ├── orientation/       Carte des domaines, fiches, Atlas, quiz
+│               ├── metiers/           Explorateur et fiches métiers
+│               ├── double-diplome/    Écoles et programmes
+│               ├── authentification/  Connexion, inscription, mot de passe oublié
+│               ├── profil/            Espace personnel
+│               ├── admin/             Administration
+│               └── pages-statiques/   À propos, contact, confidentialité, page 404
 │
-├── frontend/              # Angular application (SSR + prerendering)
-│   └── src/app/core/      # ApiService, AuthService, DataService, ProfileService, models
-│
-├── backend/               # Express + TypeScript REST API
+├── backend/                API Express
+│   ├── .env.example        Modèle de configuration, à copier en .env
 │   ├── src/
-│   │   ├── app.ts         # Express app: CORS, JSON, routes, error handler
-│   │   ├── server.ts      # HTTP server start / graceful shutdown
-│   │   ├── config/        # env.ts (validated .env), database.ts (pg pool)
-│   │   ├── db/            # cli.ts: db:migrate, db:seed, db:setup, db:reset
-│   │   ├── middleware/    # auth (JWT, admin role), valider (zod), erreurs (JSON errors)
-│   │   └── modules/
-│   │       ├── auth/      # register, login, account
-│   │       ├── contenu/   # public read routes + catalogue (rebuilt from the database)
-│   │       ├── moi/       # favorites and saved Atlas results of the logged-in user
-│   │       ├── messages/  # contact form
-│   │       └── admin/     # content CRUD (admin role)
-│   ├── test/              # API tests (node:test + supertest, on a separate test database)
-│   └── .env.example       # copy to .env
+│   │   ├── server.ts       Démarre le serveur HTTP
+│   │   ├── app.ts          Monte les middlewares et les routes
+│   │   ├── config/         Variables d'environnement validées, connexion PostgreSQL
+│   │   ├── db/             Commandes db:migrate, db:seed, db:setup, db:reset
+│   │   ├── middlewares/    Authentification (JWT, rôle admin), validation (zod), erreurs JSON
+│   │   ├── utils/          Erreurs HTTP prêtes à l'emploi (404, 409…)
+│   │   └── modules/        Un module par partie de l'API, chacun en 3 couches :
+│   │       │                 *.routes.ts (adresses + validation) → *.controller.ts (requête/réponse)
+│   │       │                 → *.service.ts (SQL et règles)
+│   │       ├── auth/       Inscription, connexion, compte
+│   │       ├── contenu/    Lecture publique ; catalogue.service.ts construit le catalogue depuis la base
+│   │       ├── moi/        Favoris et résultats de l'utilisateur connecté
+│   │       ├── messages/   Formulaire de contact
+│   │       └── admin/      Gestion du contenu ; admin.ressources.ts décrit chaque ressource modifiable
+│   └── test/               Tests de l'API (sur une base de test séparée)
 │
 ├── database/
-│   ├── migrations/        # versioned schema changes (001, 002, 003…)
-│   ├── seeds/             # reference content (contenu_atlas_v4.sql) + complements.sql
-│   └── docker/            # creates the supcompass_test database in the container
+│   ├── migrations/         Évolutions du schéma, numérotées (001_…, 002_…). Une migration appliquée ne se modifie jamais.
+│   ├── seeds/              Contenu de référence (contenu_atlas_v4.sql) et compléments (complements.sql)
+│   └── docker/             Crée la base de test au premier démarrage du conteneur
 │
-├── data/v4/               # reference JSON (source data, used by the catalogue test)
-└── docs/                  # run & test guide (French)
+├── data/v4/                Données de référence en JSON (source du contenu, comparées par les tests de l'API)
+└── docs/                   Guide d'exécution et de test
 ```
-
-### How it works (in short)
-
-```text
- Browser ──HTTP──▶ Angular (port 4200) ──fetch /api/…──▶ Express (port 3000) ──SQL──▶ PostgreSQL (port 5433)
-                        ▲                                      │
-                        └──────────── JSON ◀───────────────────┘
-```
-
-1. **PostgreSQL** stores everything: site content (domains, jobs, schools, quiz…) **and** user data
-   (accounts, favorites, saved results, contact messages).
-2. **Express** reads the database and answers in JSON. Content is rebuilt once into a "catalogue" kept in memory
-   (5 min, and refreshed right after every admin change), so public pages are fast.
-3. **Angular** only talks to the API (`frontend/src/app/core/config/api.config.ts`). Every page shows a loading
-   skeleton, then the content, or an error message with a **Réessayer** (retry) button.
-4. **Login** returns a JWT token; the browser keeps it and sends it as `Authorization: Bearer <token>`.
-   The quiz and the Atlas work without an account; an account is only needed to save results and favorites.
 
 ---
 
-## 🗄️ Database
+## Installation
 
-PostgreSQL 16. In development it runs in **Docker** (container `supcompass-db-1`, host port **5433**), so it never
-touches a PostgreSQL already installed on your machine (usually port 5432).
+### Prérequis
 
-| Kind | Where | Notes |
-|---|---|---|
-| Schema | `database/migrations/*.sql` | Applied in order and recorded in `schema_migrations` (name + checksum). An applied migration must never be edited: add a new file instead. |
-| Reference content | `database/seeds/contenu_atlas_v4.sql` + `complements.sql` | Replayable: reloading it **keeps** accounts, favorites, results, messages and the school ranks entered by the admin. |
-| Accounts | `backend/.env` | The admin account is created / updated from `ADMIN_*`. A demo student is created outside production only. |
+- **Node.js 22 ou plus**, avec npm : <https://nodejs.org>
+- **Docker Desktop**, pour la base de développement : <https://www.docker.com/products/docker-desktop/>
+  - Sous Windows, Docker Desktop a besoin de WSL 2. Dans un terminal administrateur, lance `wsl --install`, redémarre, puis installe Docker Desktop et ouvre-le une fois.
+- **Git**
 
-Database commands (from the project root):
-
-| Command | Effect |
-|---|---|
-| `npm run db:up` / `npm run db:down` | Start / stop the PostgreSQL container |
-| `npm run db:migrate` | Apply the new migrations |
-| `npm run db:seed` | Migrate, then reload the reference content (user data is kept) |
-| `npm run db:setup` | Migrate, load the content only if the database is empty, create the accounts (run by `npm run dev`) |
-| `npm run db:reset` | **Development only**: erase everything and rebuild. Refused when `NODE_ENV=production`. |
-
----
-
-## ⚙️ Installation & Setup
-
-### Prerequisites
-
-- **Node.js 22+** and npm.
-- **Docker Desktop** (for the development database): <https://www.docker.com/products/docker-desktop/>.
-  On Windows, Docker Desktop needs WSL 2: in an administrator terminal run `wsl --install`, restart,
-  then install Docker Desktop and start it once (whale icon in the taskbar).
-- Git.
-
-### 1. Clone and install
+### 1. Cloner et installer
 
 ```bash
 git clone https://github.com/SUPCOMPASS/SUP-COMPASS.git
 cd SUP-COMPASS
-npm install          # also installs backend/ and frontend/
+npm install          # installe aussi backend/ et frontend/
 ```
 
-### 2. Configure the backend
+### 2. Configurer le backend
 
 ```bash
 cp backend/.env.example backend/.env
 ```
 
-Then edit `backend/.env`:
+Puis modifie `backend/.env` :
 
-- `JWT_SECRET`: a long random string. Generate one with
-  `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`.
-- `ADMIN_EMAIL` / `ADMIN_PASSWORD` (12 characters minimum): the admin account.
+- `JWT_SECRET` : une longue chaîne aléatoire. Pour en générer une : `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`
+- `ADMIN_EMAIL` et `ADMIN_PASSWORD` (12 caractères minimum) : le compte administrateur.
 
-**Never commit `backend/.env`** (it is ignored by Git). Only `.env.example` is versioned.
+`backend/.env` contient des secrets : il est ignoré par Git et ne doit jamais être commité. Seul `.env.example` est versionné.
 
 ---
 
-## ▶️ Running the Application
+## Lancement
 
-Docker Desktop must be running. Then, from the project root:
+Docker Desktop doit être ouvert. Puis, à la racine du dépôt :
 
 ```bash
 npm run dev
 ```
 
-This single command starts the database container, applies the migrations, loads the content the first time,
-then starts the API (<http://localhost:3000/api>) and the site (<http://localhost:4200>). `Ctrl+C` stops both
-(the database container keeps running; `npm run db:down` stops it).
+Cette commande :
 
-Accounts:
+1. démarre le conteneur PostgreSQL ;
+2. applique les migrations ;
+3. charge le contenu la première fois ;
+4. lance l'API (<http://localhost:3000/api>) et le site (<http://localhost:4200>).
 
-| Email | Password | Role |
+`Ctrl+C` arrête l'API et le site. La base continue de tourner ; `npm run db:down` l'arrête.
+
+| Compte | Mot de passe | Rôle |
 |---|---|---|
-| `etudiant@supcom.tn` | `etudiant1234` | student (development only) |
-| value of `ADMIN_EMAIL` | value of `ADMIN_PASSWORD` in `backend/.env` | admin (admin area) |
+| `etudiant@supcom.tn` | `etudiant1234` | Étudiant de démonstration (hors production) |
+| valeur de `ADMIN_EMAIL` | valeur de `ADMIN_PASSWORD` | Administrateur |
 
-📋 Step-by-step run & test checklist (in French): [`docs/GUIDE_EXECUTION_TESTS.md`](docs/GUIDE_EXECUTION_TESTS.md)
+---
 
-### Other commands (project root)
+## Commandes utiles
 
-| Command | Description |
+À lancer depuis la racine :
+
+| Commande | Effet |
 |---|---|
-| `npm test` | API tests (backend, on the `supcompass_test` database) then frontend unit tests |
-| `npm run build` | Compile the backend and build the frontend for production |
-| `npm --prefix frontend run lint` | ESLint (TypeScript, Angular and template accessibility rules) |
-| `npm --prefix frontend run format:check` | Prettier check |
+| `npm run dev` | Base + API + site, rechargés à chaque modification |
+| `npm test` | Tests de l'API (base `supcompass_test`), puis tests du frontend |
+| `npm run build` | Compile le backend et construit le frontend pour la production |
+| `npm --prefix frontend run lint` | ESLint (TypeScript, Angular, accessibilité des gabarits) |
+| `npm --prefix frontend run format:check` | Vérification Prettier du frontend |
+| `npm run db:up` / `npm run db:down` | Démarre / arrête le conteneur PostgreSQL |
+| `npm run db:migrate` | Applique les nouvelles migrations |
+| `npm run db:seed` | Migre, puis recharge le contenu de référence (les données des utilisateurs sont gardées) |
+| `npm run db:setup` | Migre, charge le contenu seulement si la base est vide, crée les comptes (lancé par `npm run dev`) |
+| `npm run db:reset` | **Développement uniquement** : efface tout et reconstruit (refusé si `NODE_ENV=production`) |
 
-### API endpoints
+---
 
-All routes start with `/api`. Errors are always JSON: `{ "erreur": "CODE", "message": "readable message" }`
-(+ `details: [{ champ, message }]` for validation errors). Codes: 400 invalid data, 401 not logged in,
-403 not allowed, 404 not found, 409 conflict, 503 database unavailable.
+## Base de données
 
-| Route | Access | Description |
+PostgreSQL 16. En développement, la base tourne dans Docker (conteneur `supcompass-db-1`, port **5433** sur la machine). Elle ne gêne donc jamais un PostgreSQL déjà installé, qui utilise en général le port 5432.
+
+| Quoi | Où | À savoir |
 |---|---|---|
-| `GET /sante` | Public | API and database status |
-| `GET /domaines`, `/domaines/:id`, `/sous-domaines?domaine=` | Public | Domains and sub-domains |
-| `GET /combinaisons`, `/combinaisons/:id` | Public | Combinations of two domains |
-| `GET /metiers?domaine=&sousDomaine=&acces=&secteur=&tri=`, `/metiers/:id` | Public | Jobs (filters, sort by `nom`, `avenir`, `risque`, `exposition`) |
-| `GET /ecoles?type=&domaine=`, `/ecoles/:id`, `/programmes?ecole=&type=`, `/programmes/:id` | Public | Schools, double degrees (DD) and exchanges (MND) |
-| `GET /quiz`, `/criteres`, `/ambitions` | Public | Atlas quiz (statements, scale, ambitions) |
-| `GET /parcours?cible=`, `/ues`, `/ees`, `/options` | Public | Study plan and recommended paths |
-| `GET /glossaire`, `/regions`, `/secteurs`, `/parametres` | Public | Reference data |
-| `POST /messages` | Public | Contact form |
-| `POST /auth/inscription`, `POST /auth/connexion` | Public | Returns `{ token, user }` (passwords hashed with bcrypt) |
-| `POST /auth/mot-de-passe-oublie` | Public | Same neutral answer whether the account exists or not |
-| `GET /auth/moi`, `PATCH /auth/moi/mot-de-passe`, `DELETE /auth/moi` | Logged in | Account |
-| `GET` / `POST /moi/favoris`, `DELETE /moi/favoris/:domaineId` | Logged in | Favorite domains (each user only sees their own) |
-| `GET` / `POST /moi/resultats`, `DELETE /moi/resultats/:id` | Logged in | Saved Atlas results |
-| `POST` / `PUT /:id` / `DELETE /:id` on `/admin/ecoles`, `/admin/programmes`, `/admin/domaines`, `/admin/combinaisons`, `/admin/metiers`, `/admin/glossaire`, `/admin/parcours` | Admin | Content management (validated; deleting something still in use returns 409 with an explanation) |
-| `GET /admin/messages`, `PATCH /admin/messages/:id`, `DELETE /admin/messages/:id` | Admin | Contact messages |
+| Schéma | `database/migrations/*.sql` | Appliquées dans l'ordre et enregistrées dans `schema_migrations` (nom + somme de contrôle). On n'en modifie jamais une déjà appliquée : on en ajoute une nouvelle. Les fichiers `NNN_maj_*.sql` mettent aussi à jour le contenu et sont rejoués par le seed. |
+| Contenu de référence | `database/seeds/contenu_atlas_v4.sql` + `complements.sql` | Rejouable sans perdre les comptes, favoris, résultats, messages ni les rangs saisis par l'admin |
+| Comptes | `backend/.env` | Le compte admin est créé ou mis à jour à partir de `ADMIN_*` |
 
-### Production (hosting chosen later)
-
-- Any hosted **PostgreSQL 16**: set `DATABASE_URL` (and `DATABASE_SSL=true` if the host requires it),
-  `NODE_ENV=production`, a new `JWT_SECRET`, `CORS_ORIGIN` = the site address, and the `ADMIN_*` values.
-- Deploy: `npm --prefix backend run build`, then `npm --prefix backend run db:migrate:prod` and
-  `npm --prefix backend run db:seed:prod` (content + admin account; no demo student in production),
-  then `npm --prefix backend start`.
-- Frontend: provide the production API address with `{ provide: API_URL, useValue: 'https://…/api' }`
-  in `frontend/src/app/app.config.ts`, then `npm --prefix frontend run build`.
-
-### Frontend features
-
-- All sitemap pages: home, domains map (11 blocks, one arrow per combination), domain and combination pages
-  (key facts first, details folded), job explorer and job pages, atlas (sliders + optional ambitions), quiz
-  (16 statements + optional ambitions), double degree list + school page (programmes, tracks, prepared domains),
-  login / register / forgot password, profile, admin area, about, contact, privacy, 404.
-- Levels only (strong / medium / weak) on jobs and domains, with a glossary tooltip on every term; only the
-  atlas shows a match percentage.
-- Reusable components (`shared/components`): navbar, footer, page header, level badge, glossary tooltip,
-  demand grid, job card, course name, cards, roadmap, empty state, loader, async state (loading skeleton /
-  error + retry).
-- Complete routing with lazy loading, route guards (logged-in user, admin) and page titles.
-- Dynamic data from the API: display, creation, update and deletion (admin area, favorites, saved results,
-  contact messages).
-- UX: loading skeletons and spinners, error messages, light CSS transitions, responsive menu (mobile / tablet).
-- Accessibility: skip link, focus management after navigation, ARIA labels and live regions, keyboard-usable
-  map and tabs, `prefers-reduced-motion` support.
-
-### Technical choices
-
-- **Angular**: standalone components, signals for state, built-in router with lazy loading and guards,
-  SSR + prerendering for fast first display and good SEO, TypeScript everywhere (shared with the backend).
-- **Express 5 + TypeScript**: small and well known; async errors are handled natively. Input validation with
-  **zod** (French messages), passwords with **bcrypt**, sessions with **JWT**, gzip responses.
-- **PostgreSQL in Docker** for development: the same version as production, isolated from any local install,
-  started automatically by `npm run dev`.
-- **Versioned migrations + replayable seed**: the schema evolves safely, and the reference content can be
-  reloaded at any time without losing user data.
-- **Quality**: API tests (25, real database), Angular unit tests (Vitest), ESLint, Prettier.
-
-### Lighthouse (production build)
-
-Measured on the previous version of the frontend (same pages, data served by a mock API); to be measured again
-with the real API.
-
-| Page | Performance | Accessibility | Best practices | SEO |
-|---|---|---|---|---|
-| `/` | 96 | 100 | 100 | 100 |
-| `/domaines/domaine/ia` | 96 | 100 | 100 | 100 |
-| `/double-diplome` | 88 | 100 | 100 | 100 |
-| `/atlas` | 88 | 100 | 100 | 100 |
+Pour explorer la base avec pgAdmin : serveur `localhost`, port `5433`, utilisateur `supcompass`.
 
 ---
 
-## 🤝 Contributing
+## API
 
-SUPCOMPASS is an evolving collaborative project. Future contributors are welcome.
+Toutes les routes commencent par `/api`.
 
-You can contribute by:
+Les erreurs sont toujours en JSON : `{ "erreur": "CODE", "message": "message lisible" }`. Les erreurs de validation ajoutent `details: [{ champ, message }]`.
 
-- Improving the user interface.
-- Developing new modules.
-- Updating academic and professional information.
-- Adding educational institutions and career opportunities.
-- Improving database structures.
-- Fixing bugs and improving performance.
-- Adding documentation and tests.
+Codes utilisés :
 
-### Contribution Workflow
+| Code | Signification |
+|---|---|
+| 400 | Données invalides |
+| 401 | Non connecté |
+| 403 | Non autorisé |
+| 404 | Introuvable |
+| 409 | Conflit |
+| 503 | Base indisponible |
 
-1. Clone the repository.
-2. Pull the latest changes from `main`.
-3. Create a branch for your work.
-4. Implement and test your modifications.
-5. Commit your changes with a descriptive message.
-6. Push your branch to GitHub.
-7. Submit a Pull Request for review.
-
-Example:
-
-```bash
-git pull origin main
-
-git checkout -b feature/new-functionality
-
-git add .
-
-git commit -m "Add new functionality"
-
-git push origin feature/new-functionality
-```
-
-Avoid pushing unfinished changes directly to the `main` branch.
+| Route | Accès | Description |
+|---|---|---|
+| `GET /sante` | Public | État de l'API et de la base |
+| `GET /domaines`, `/domaines/:id`, `/sous-domaines?domaine=` | Public | Domaines et sous-domaines |
+| `GET /combinaisons`, `/combinaisons/:id` | Public | Combinaisons de deux domaines |
+| `GET /metiers?domaine=&sousDomaine=&acces=&secteur=&debutants=&tri=`, `/metiers/:id` | Public | Métiers (tri par `nom`, `avenir`, `debutants`, `risque`, `exposition`) |
+| `GET /ecoles?type=&domaine=`, `/ecoles/:id`, `/programmes?ecole=&type=`, `/programmes/:id` | Public | Écoles, doubles diplômes (DD) et mobilités (MND) |
+| `GET /quiz`, `/criteres`, `/ambitions` | Public | Atlas et quiz |
+| `GET /parcours?cible=`, `/ues`, `/ees`, `/options` | Public | Plan d'études et parcours conseillés |
+| `GET /glossaire`, `/regions`, `/secteurs`, `/parametres`, `/sources` | Public | Référentiels |
+| `POST /messages` | Public | Formulaire de contact |
+| `POST /auth/inscription`, `POST /auth/connexion` | Public | Renvoie `{ token, user }` |
+| `POST /auth/mot-de-passe-oublie` | Public | Même réponse neutre, que le compte existe ou non |
+| `GET /auth/moi`, `PATCH /auth/moi/mot-de-passe`, `DELETE /auth/moi` | Connecté | Compte |
+| `GET` / `POST /moi/favoris`, `DELETE /moi/favoris/:domaineId` | Connecté | Domaines favoris |
+| `GET` / `POST /moi/resultats`, `DELETE /moi/resultats/:id` | Connecté | Résultats de l'Atlas |
+| `POST`, `PUT /:id`, `DELETE /:id` sur `/admin/ecoles`, `/admin/programmes`, `/admin/domaines`, `/admin/combinaisons`, `/admin/metiers`, `/admin/glossaire`, `/admin/parcours` | Admin | Gestion du contenu. Supprimer un élément encore utilisé renvoie 409 avec une explication. |
+| `GET /admin/messages`, `PATCH /admin/messages/:id`, `DELETE /admin/messages/:id` | Admin | Messages de contact |
 
 ---
 
-## 👥 Project Information
+## Mise en production
 
-**Project:** SUPCOMPASS  
-**Domain:** Academic & Professional Orientation  
-**Institution:** SUP'COM  
-**Architecture:** Angular + Node.js + PostgreSQL  
-**Repository:** [SUPCOMPASS/SUP-COMPASS](https://github.com/SUPCOMPASS/SUP-COMPASS)
+L'hébergement n'est pas encore choisi.
+
+**Base de données.** N'importe quel PostgreSQL 16 hébergé convient. Dans le `.env` du serveur, renseigne :
+
+- `DATABASE_URL`, et `DATABASE_SSL=true` si l'hébergeur l'exige ;
+- `NODE_ENV=production` ;
+- un nouveau `JWT_SECRET` ;
+- `CORS_ORIGIN`, l'adresse du site ;
+- les valeurs `ADMIN_*`.
+
+**Backend.** Lance dans l'ordre :
+
+1. `npm --prefix backend run build` ;
+2. `npm --prefix backend run db:migrate:prod` ;
+3. `npm --prefix backend run db:seed:prod` (contenu et compte admin, sans étudiant de démonstration) ;
+4. `npm --prefix backend start`.
+
+**Frontend.** Déclare l'adresse de l'API de production dans `frontend/src/app/app.config.ts` avec `{ provide: API_URL, useValue: 'https://…/api' }`, puis lance `npm --prefix frontend run build`.
 
 ---
 
-*SUPCOMPASS — Explore your opportunities. Discover your potential. Build your future.*
+## Contribuer
+
+1. Récupère la dernière version : `git pull origin main`.
+2. Crée une branche : `git checkout -b feature/ma-fonctionnalite`.
+3. Fais tes modifications, puis vérifie que `npm test` et `npm --prefix frontend run lint` passent.
+4. Commite avec un message clair (par exemple `feat(metiers): filtre par secteur`), puis pousse ta branche.
+5. Ouvre une Pull Request sur GitHub.
+
+Évite de pousser des modifications inachevées directement sur `main`.
+
+---
+
+*Projet SUP'COMPASS, SUP'COM. Dépôt : [SUPCOMPASS/SUP-COMPASS](https://github.com/SUPCOMPASS/SUP-COMPASS).*
