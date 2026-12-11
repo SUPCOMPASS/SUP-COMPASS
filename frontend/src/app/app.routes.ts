@@ -140,19 +140,19 @@ export const routes: Routes = [
     path: 'a-propos',
     title: `À propos | ${TITRE}`,
     loadComponent: () =>
-      import('./features/pages-statiques/a-propos/a-propos').then((m) => m.APropos),
+      import('./features/pages-statiques/pages/a-propos/a-propos').then((m) => m.APropos),
   },
   {
     path: 'contact',
     title: `Contact | ${TITRE}`,
     loadComponent: () =>
-      import('./features/pages-statiques/contact/contact').then((m) => m.Contact),
+      import('./features/pages-statiques/pages/contact/contact').then((m) => m.Contact),
   },
   {
     path: 'confidentialite',
     title: `Confidentialité | ${TITRE}`,
     loadComponent: () =>
-      import('./features/pages-statiques/confidentialite/confidentialite').then(
+      import('./features/pages-statiques/pages/confidentialite/confidentialite').then(
         (m) => m.Confidentialite,
       ),
   },
@@ -160,6 +160,6 @@ export const routes: Routes = [
     path: '**',
     title: `Page introuvable | ${TITRE}`,
     loadComponent: () =>
-      import('./features/pages-statiques/not-found/not-found').then((m) => m.NotFound),
+      import('./features/pages-statiques/pages/not-found/not-found').then((m) => m.NotFound),
   },
 ];

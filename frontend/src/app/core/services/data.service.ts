@@ -19,7 +19,7 @@ import {
   Ue,
 } from '../models/models';
 import { ApiService } from './api.service';
-import { Collection } from './collection';
+import { Collection } from '../utils/collection';
 
 /** Ressources de contenu (listes) servies par l'API. */
 export type Ressource =

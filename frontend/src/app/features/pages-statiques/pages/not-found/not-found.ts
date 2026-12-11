@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { EmptyState } from '../../../shared/components/empty-state/empty-state';
+import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 
 /** Page 404 : message d'erreur et lien de retour vers l'accueil. */
 @Component({

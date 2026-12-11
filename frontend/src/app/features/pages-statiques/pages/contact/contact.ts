@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { MessageContact } from '../../../core/models/models';
-import { ApiService } from '../../../core/services/api.service';
-import { PageHeader } from '../../../shared/components/page-header/page-header';
+import { MessageContact } from '../../../../core/models/models';
+import { ApiService } from '../../../../core/services/api.service';
+import { PageHeader } from '../../../../shared/components/page-header/page-header';
 
 type FieldErrors = { nom?: string; email?: string; message?: string };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService } from '../../../core/services/auth.service';
-import { Logo } from '../logo/logo';
+import { AuthService } from '../../services/auth.service';
+import { Logo } from '../../../shared/components/logo/logo';
 
 @Component({
   selector: 'app-navbar',

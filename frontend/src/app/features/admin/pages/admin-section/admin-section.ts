@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { Collection } from '../../../../core/services/collection';
+import { Collection } from '../../../../core/utils/collection';
 import { DataService, RessourceAdmin } from '../../../../core/services/data.service';
 import { AsyncState } from '../../../../shared/components/async-state/async-state';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';

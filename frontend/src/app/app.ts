@@ -9,8 +9,8 @@ import {
   RouterOutlet,
 } from '@angular/router';
 
-import { FooterComponent } from './shared/components/footer/footer';
-import { NavbarComponent } from './shared/components/navbar/navbar';
+import { FooterComponent } from './core/layout/footer/footer';
+import { NavbarComponent } from './core/layout/navbar/navbar';
 import { AuthService } from './core/services/auth.service';
 import { DataService } from './core/services/data.service';
 import { QuizService } from './core/services/quiz.service';
