@@ -32,3 +32,14 @@ UPDATE ecole SET rang_min = 15, rang_max = 30, deadline = 'Mars 2027'
 UPDATE ecole SET photo = 'assets/ecoles/telecom-paris.jpg',
                  photo_credit = 'Photo : Strawhat42, CC BY 4.0, via Wikimedia Commons'
  WHERE id = 'telecom-paris' AND photo IS NULL;
+UPDATE ecole e SET photo = 'assets/ecoles/' || x.id || '.jpg', photo_credit = x.credit
+  FROM (VALUES
+    ('imt-atlantique',   'Photo : llorenzi, CC BY-SA 3.0, via Wikimedia Commons'),
+    ('telecom-sudparis', 'Photo : Strawhat42, CC BY 4.0, via Wikimedia Commons'),
+    ('eurecom',          'Photo : Chakidd, CC0, via Wikimedia Commons'),
+    ('centralesupelec',  'Photo : SupelecCentrale, CC0, via Wikimedia Commons'),
+    ('uni-passau',       'Photo : Tobias K., CC0, via Wikimedia Commons'),
+    ('unitn',            'Photo : Robiminer, CC BY-SA 3.0, via Wikimedia Commons'),
+    ('univ-rennes',      'Photo : Sylenius, CC BY-SA 3.0, via Wikimedia Commons')
+  ) AS x(id, credit)
+ WHERE e.id = x.id AND e.photo IS NULL;
