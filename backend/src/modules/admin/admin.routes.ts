@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { pool, transaction } from '../../config/database.js';
-import { introuvable } from '../../lib/http-error.js';
-import { authentifier, exigerAdmin } from '../../middleware/auth.js';
-import { valider } from '../../middleware/valider.js';
+import { introuvable } from '../../utils/http-error.js';
+import { authentifier, exigerAdmin } from '../../middlewares/auth.js';
+import { valider } from '../../middlewares/valider.js';
 import { catalogue, invaliderCatalogue } from '../contenu/catalogue.js';
 import { RESSOURCES, identifiant } from './ressources.js';
 

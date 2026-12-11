@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
 import { estProduction } from '../config/env.js';
-import { HttpError } from '../lib/http-error.js';
+import { HttpError } from '../utils/http-error.js';
 
 /** Route inconnue → 404 JSON (jamais la page HTML d'Express). */
 export const routeInconnue: RequestHandler = (req, res) => {

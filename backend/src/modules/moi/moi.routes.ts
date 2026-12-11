@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { pool } from '../../config/database.js';
-import { introuvable } from '../../lib/http-error.js';
-import { authentifier, utilisateur } from '../../middleware/auth.js';
-import { valider } from '../../middleware/valider.js';
+import { introuvable } from '../../utils/http-error.js';
+import { authentifier, utilisateur } from '../../middlewares/auth.js';
+import { valider } from '../../middlewares/valider.js';
 
 /** /api/moi : données de l'utilisateur connecté (chacun ne voit et ne modifie que les siennes). */
 export const moiRoutes = Router();

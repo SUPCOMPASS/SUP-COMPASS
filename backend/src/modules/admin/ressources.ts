@@ -1,6 +1,6 @@
 import type pg from 'pg';
 import { z } from 'zod';
-import { conflit, introuvable } from '../../lib/http-error.js';
+import { conflit, introuvable } from '../../utils/http-error.js';
 import type { Catalogue } from '../contenu/catalogue.js';
 
 /**

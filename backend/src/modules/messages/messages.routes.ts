@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { pool } from '../../config/database.js';
-import { valider } from '../../middleware/valider.js';
+import { valider } from '../../middlewares/valider.js';
 
 /** POST /api/messages : formulaire de contact (public). La lecture se fait dans /api/admin/messages. */
 export const messagesRoutes = Router();

@@ -1,7 +1,7 @@
 import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
-import { introuvable } from '../../lib/http-error.js';
-import { valider } from '../../middleware/valider.js';
+import { introuvable } from '../../utils/http-error.js';
+import { valider } from '../../middlewares/valider.js';
 import { catalogue } from './catalogue.js';
 import type { Niveau } from './niveaux.js';
 

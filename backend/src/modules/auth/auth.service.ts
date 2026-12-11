@@ -2,7 +2,7 @@ import bcrypt from 'bcrypt';
 import jwt, { type SignOptions } from 'jsonwebtoken';
 import { pool } from '../../config/database.js';
 import { env } from '../../config/env.js';
-import { HttpError, conflit, nonAuthentifie } from '../../lib/http-error.js';
+import { HttpError, conflit, nonAuthentifie } from '../../utils/http-error.js';
 
 export type Role = 'student' | 'admin';
 

@@ -1,5 +1,5 @@
 import type { RequestHandler } from 'express';
-import { interdit, nonAuthentifie } from '../lib/http-error.js';
+import { interdit, nonAuthentifie } from '../utils/http-error.js';
 import { utilisateurDuJeton, type Utilisateur } from '../modules/auth/auth.service.js';
 
 declare global {

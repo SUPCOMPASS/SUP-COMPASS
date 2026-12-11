@@ -1,6 +1,6 @@
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
-import { requeteInvalide } from '../lib/http-error.js';
+import { requeteInvalide } from '../utils/http-error.js';
 
 // Messages d'erreur de validation par défaut en français.
 z.config(z.locales.fr());

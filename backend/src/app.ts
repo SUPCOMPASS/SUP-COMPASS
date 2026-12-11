@@ -3,7 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import { verifierBase } from './config/database.js';
 import { env } from './config/env.js';
-import { gestionErreurs, routeInconnue } from './middleware/erreurs.js';
+import { gestionErreurs, routeInconnue } from './middlewares/erreurs.js';
 import { adminRoutes } from './modules/admin/admin.routes.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { contenuRoutes } from './modules/contenu/contenu.routes.js';

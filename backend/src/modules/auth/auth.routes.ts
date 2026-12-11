@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { authentifier, utilisateur } from '../../middleware/auth.js';
-import { valider } from '../../middleware/valider.js';
+import { authentifier, utilisateur } from '../../middlewares/auth.js';
+import { valider } from '../../middlewares/valider.js';
 import {
   changerMotDePasse,
   connecter,
