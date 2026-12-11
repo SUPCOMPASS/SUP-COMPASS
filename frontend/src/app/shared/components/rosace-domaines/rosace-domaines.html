@@ -1,0 +1,117 @@
+<svg
+  class="rosace"
+  [attr.viewBox]="'0 0 ' + vue.taille + ' ' + vue.taille"
+  [attr.role]="interactif() ? 'group' : null"
+  [attr.aria-label]="
+    interactif() ? 'Carte des ' + noeuds().length + ' domaines et de leurs combinaisons' : null
+  "
+  [attr.aria-hidden]="interactif() ? null : 'true'"
+  [style.--sel]="couleurSelection()"
+>
+  <defs>
+    <filter [attr.id]="uid + '-ombre'" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#14325c" flood-opacity="0.24" />
+    </filter>
+    @for (l of liens(); track l.combinaison.id) {
+      <linearGradient
+        [attr.id]="uid + '-l-' + l.combinaison.id"
+        gradientUnits="userSpaceOnUse"
+        [attr.x1]="l.pa.x"
+        [attr.y1]="l.pa.y"
+        [attr.x2]="l.pb.x"
+        [attr.y2]="l.pb.y"
+      >
+        <stop offset="0" [attr.stop-color]="l.ca" />
+        <stop offset="1" [attr.stop-color]="l.cb" />
+      </linearGradient>
+    }
+    @for (n of noeuds(); track n.domaine.id) {
+      <radialGradient [attr.id]="uid + '-d-' + n.domaine.id" cx="36%" cy="30%" r="78%">
+        <stop offset="0" [style.stop-color]="'color-mix(in oklab, ' + n.couleur + ' 68%, #fff)'" />
+        <stop offset="0.55" [attr.stop-color]="n.couleur" />
+        <stop offset="1" [style.stop-color]="'color-mix(in oklab, ' + n.couleur + ' 84%, #000)'" />
+      </radialGradient>
+    }
+  </defs>
+
+  @if (centre(); as texte) {
+    <g class="centre" aria-hidden="true">
+      <circle [attr.cx]="c.x" [attr.cy]="c.y" r="62" [attr.filter]="'url(#' + uid + '-ombre)'" />
+      <text [attr.x]="c.x" [attr.y]="c.y + 7" text-anchor="middle">{{ texte }}</text>
+    </g>
+  }
+
+  <g class="roue">
+    <g class="cordes" aria-hidden="true">
+      @for (l of liens(); track l.combinaison.id; let i = $index) {
+        @if (visible(l)) {
+          <path
+            class="corde"
+            [class.management]="l.management"
+            [class.on]="actif(l) && !choisie(l)"
+            [class.choisie]="choisie(l)"
+            [class.off]="focus() && !actif(l)"
+            [attr.d]="l.d"
+            [attr.stroke]="'url(#' + uid + '-l-' + l.combinaison.id + ')'"
+            pathLength="1"
+            [style.animation-delay.ms]="200 + i * 45"
+          />
+        }
+      }
+      @if (interactif()) {
+        @for (l of liens(); track l.combinaison.id) {
+          @if (visible(l) && (!selection() || actif(l))) {
+            <path class="zone" [attr.d]="l.d" (click)="choisirLien(l, $event)">
+              <title>{{ l.combinaison.nom }}</title>
+            </path>
+          }
+        }
+      }
+    </g>
+
+    @for (n of noeuds(); track n.domaine.id) {
+      <g
+        class="noeud"
+        [class.on]="enAvant(n.domaine.id)"
+        [class.dim]="estompe(n.domaine.id)"
+        [attr.transform]="'translate(' + n.p.x + ' ' + n.p.y + ')'"
+        [attr.tabindex]="interactif() ? 0 : null"
+        [attr.role]="interactif() ? 'button' : null"
+        [attr.aria-label]="interactif() ? libelle(n) : null"
+        [attr.aria-pressed]="interactif() ? selection() === n.domaine.id : null"
+        (click)="choisir(n.domaine.id)"
+        (keydown.enter)="choisir(n.domaine.id)"
+        (keydown.escape)="effacer()"
+        (keydown.space)="choisir(n.domaine.id); $event.preventDefault()"
+      >
+        <g class="contre">
+          <g class="relief">
+            <circle class="halo" [attr.r]="vue.disque + 11" [attr.fill]="n.couleur" />
+            <circle
+              class="disque"
+              [attr.r]="vue.disque"
+              [attr.fill]="'url(#' + uid + '-d-' + n.domaine.id + ')'"
+              [attr.filter]="'url(#' + uid + '-ombre)'"
+            />
+            <svg
+              [lucideIcon]="n.icone"
+              [size]="30"
+              color="#fff"
+              [strokeWidth]="1.7"
+              x="-15"
+              y="-15"
+              aria-hidden="true"
+            ></svg>
+            @if (noms()) {
+              <text class="nom" text-anchor="middle" [attr.y]="vue.disque + 22">
+                @for (ligne of n.lignes; track $index) {
+                  <tspan x="0" [attr.dy]="$index ? '1.15em' : 0">{{ ligne }}</tspan>
+                }
+              </text>
+            }
+          </g>
+        </g>
+      </g>
+    }
+  </g>
+</svg>

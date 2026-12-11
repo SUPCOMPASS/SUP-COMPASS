@@ -15,11 +15,14 @@
 }
 
 <div class="head">
-  <div>
-    <h1>{{ heading() }}</h1>
-    @if (subtitle()) {
-      <p class="sub">{{ subtitle() }}</p>
-    }
+  <div class="titre">
+    <ng-content select="[visuel]" />
+    <div>
+      <h1>{{ heading() }}</h1>
+      @if (subtitle()) {
+        <p class="sub">{{ subtitle() }}</p>
+      }
+    </div>
   </div>
   <div class="actions">
     <ng-content />

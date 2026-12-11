@@ -3,91 +3,36 @@
 }
 .map-layout {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
-svg {
-  width: 100%;
-  height: auto;
-  display: block;
+.map-card {
+  padding: 18px 22px 16px;
+  /* Fond très doux : met la rosace en valeur sans l'encadrer. */
+  background: radial-gradient(circle at 50% 46%, #fff 0%, #fff 48%, var(--soft) 100%);
+}
+.map-card app-rosace-domaines {
+  max-width: 640px;
+  margin: 0 auto;
 }
 .legend {
   margin: 8px 0 0;
   font-size: 13px;
   color: var(--mute);
+  text-align: center;
 }
-
-.node {
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-  outline: none;
+.preview-card {
+  position: sticky;
+  top: 84px;
 }
-.node rect:not(.couleur) {
-  fill: var(--bg);
-  stroke: var(--blue);
-  stroke-width: 2;
-  transition:
-    fill 0.2s ease,
-    stroke 0.2s ease;
+.preview-tete {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
-.node.passerelle rect:not(.couleur) {
-  stroke-dasharray: 5 4;
-}
-.node text {
-  fill: var(--navy);
-  font-family: 'Poppins', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 13px;
-  pointer-events: none;
-}
-.node:hover rect:not(.couleur),
-.node:focus-visible rect:not(.couleur) {
-  fill: var(--tint);
-}
-.node:focus-visible rect:not(.couleur) {
-  stroke: var(--org);
-  stroke-width: 3.5;
-}
-.node.on rect:not(.couleur) {
-  fill: var(--navy);
-  stroke: var(--navy);
-}
-.node.on text {
-  fill: #fff;
-}
-.node.dim {
-  opacity: 0.3;
-}
-
-.lien {
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 1.8;
-  opacity: 0.55;
-  transition:
-    opacity 0.2s ease,
-    stroke 0.2s ease;
-}
-.lien.passerelle {
-  stroke-width: 1;
-  stroke-dasharray: 3 4;
-  opacity: 0.45;
-}
-.lien.on {
-  stroke: var(--org);
-  stroke-width: 3;
-  opacity: 1;
-}
-.lien.passerelle.on {
-  stroke-width: 1.8;
-}
-.lien.dim {
-  opacity: 0.12;
-}
-
 .preview-titre {
-  margin: 10px 0 6px;
+  margin: 6px 0 6px;
   font-size: 20px;
 }
 .badges {
@@ -100,10 +45,42 @@ svg {
   margin: 18px 0 6px;
   font-size: 15px;
 }
-.combis {
+/* Liste de choix : chaque ligne résume l'élément dans ce panneau (la fiche s'ouvre avec « Voir la fiche »). */
+.choix-liste {
+  list-style: none;
   margin: 0;
-  padding-left: 18px;
-  line-height: 1.8;
+  padding: 0;
+}
+.choix {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.choix:hover {
+  background: var(--soft);
+  color: var(--navy);
+}
+.choix:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.duo {
+  display: flex;
+  flex: none;
+}
+.duo > :nth-child(2) {
+  margin-left: -12px;
 }
 .tous-metiers {
   margin: 18px 0 0;
@@ -115,11 +92,12 @@ svg {
   .map-layout {
     grid-template-columns: 1fr;
   }
+  .preview-card {
+    position: static;
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .node,
-  .lien,
-  .node rect {
-    transition: none;
+@media (max-width: 600px) {
+  .map-card {
+    padding: 10px 8px 12px;
   }
 }

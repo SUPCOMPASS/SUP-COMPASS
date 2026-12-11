@@ -89,6 +89,7 @@
                 @for (d of favoris(); track d.id) {
                   <div class="fav">
                     <app-domain-card
+                      [domaine]="d.id"
                       [nom]="d.nom"
                       [resume]="d.resume"
                       [tags]="d.competences.slice(0, 2)"

@@ -5,15 +5,61 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
+  align-items: flex-start;
+  gap: 20px 28px;
   margin-bottom: 14px;
+}
+/* Badges, « À savoir » et lignes d'infos : espacement vertical régulier. */
+.resume {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.resume .badges-row {
+  gap: 8px 10px;
 }
 .infos {
   margin: 0;
   font-size: 14px;
+  line-height: 1.7;
+}
+app-demande-grille {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 .liste-tags {
   list-style: none;
   margin: 0;
+}
+/* « À savoir » : la réalité du marché en une phrase, sous les badges. */
+.a-savoir {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.a-savoir-icone {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--blue);
+  color: var(--blue);
+  font:
+    700 11px/1 Georgia,
+    serif;
+  font-style: italic;
 }

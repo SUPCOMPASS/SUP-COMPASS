@@ -1,0 +1,160 @@
+:host {
+  display: block;
+  --duree-tour: 220s;
+}
+.rosace {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Rotation très lente au repos ; les disques tournent en sens inverse pour rester droits. */
+.roue {
+  transform-box: view-box;
+  transform-origin: 300px 300px;
+  animation: tourner var(--duree-tour) linear infinite;
+}
+.contre {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: tourner var(--duree-tour) linear infinite reverse;
+}
+:host(.fige) .roue,
+:host(.fige) .contre,
+.rosace:hover .roue,
+.rosace:hover .contre,
+.rosace:focus-within .roue,
+.rosace:focus-within .contre {
+  animation-play-state: paused;
+}
+@keyframes tourner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Cordes : très fines et transparentes au repos (une rosace discrète). */
+.corde {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.3;
+  transition:
+    opacity 0.25s ease,
+    stroke-width 0.25s ease;
+}
+.corde.on {
+  stroke: var(--sel);
+  stroke-width: 2.8;
+  opacity: 0.95;
+}
+.corde.management.on {
+  stroke-width: 2;
+  stroke-dasharray: 0.012 0.012;
+}
+/* Combinaison choisie : sa propre couleur (dégradé des deux domaines), plus épaisse. */
+.corde.choisie {
+  stroke-width: 4.2;
+  opacity: 1;
+}
+.corde.off {
+  opacity: 0.06;
+}
+:host(.dessiner) .corde {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dessiner 1.1s ease-out forwards;
+}
+@keyframes dessiner {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Zone cliquable large autour de chaque corde. */
+.zone {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  cursor: pointer;
+  pointer-events: stroke;
+}
+
+/* Disques : relief léger (dégradé, ombre), soulèvement au survol, halo quand choisi. */
+.noeud {
+  outline: none;
+  transition: opacity 0.25s ease;
+}
+:host(.interactive) .noeud {
+  cursor: pointer;
+}
+.relief {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 0.2s ease;
+}
+:host(.interactive) .noeud:hover .relief,
+.noeud:focus-visible .relief,
+.noeud.on .relief {
+  transform: translateY(-3px) scale(1.07);
+}
+.halo {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.noeud.on .halo {
+  opacity: 0.2;
+}
+.noeud:focus-visible .disque {
+  stroke: var(--org);
+  stroke-width: 3;
+}
+.noeud.dim {
+  opacity: 0.32;
+}
+.nom {
+  fill: var(--navy);
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  pointer-events: none;
+  /* Contour blanc : le nom reste lisible quand une corde passe dessous. */
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.centre circle {
+  fill: var(--navy);
+}
+.centre text {
+  fill: #fff;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 600px) {
+  .nom {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roue,
+  .contre,
+  :host(.dessiner) .corde {
+    animation: none;
+  }
+  :host(.dessiner) .corde {
+    stroke-dashoffset: 0;
+  }
+  .corde,
+  .noeud,
+  .relief,
+  .halo {
+    transition: none;
+  }
+}

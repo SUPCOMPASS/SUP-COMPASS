@@ -27,3 +27,18 @@
   margin: 0 0 14px;
   color: var(--ink);
 }
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 6px 0 10px;
+}
+.note-prudence {
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--blue);
+  border-radius: 4px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 13.5px;
+}

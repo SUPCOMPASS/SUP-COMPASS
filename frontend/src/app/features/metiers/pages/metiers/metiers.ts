@@ -1,18 +1,32 @@
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
-import { Acces, Metier, Niveau } from '../../../../core/models/models';
+import { DomainePastille } from '../../../../shared/components/domaine-pastille/domaine-pastille';
+import { Acces, Metier, Niveau, Source } from '../../../../core/models/models';
+import { ApiService } from '../../../../core/services/api.service';
 import { DataService } from '../../../../core/services/data.service';
 import { RANG_NIVEAU, trierParAvenir } from '../../../../core/utils/niveaux';
+import { estNouveau } from '../../../../core/utils/nouveaux';
 import { AsyncState } from '../../../../shared/components/async-state/async-state';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
 import { MetierCard } from '../../../../shared/components/metier-card/metier-card';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
 
-type Tri = 'domaine' | 'avenir' | 'risque' | 'exposition' | 'tn' | 'tn2030' | 'eu' | 'gcc' | 'nom';
+type Tri =
+  | 'domaine'
+  | 'avenir'
+  | 'debutants'
+  | 'risque'
+  | 'exposition'
+  | 'tn'
+  | 'tn2030'
+  | 'eu'
+  | 'gcc'
+  | 'nom';
 
 export const TRIS: { id: Tri; label: string }[] = [
   { id: 'domaine', label: 'Par domaine et sous-domaine' },
   { id: 'avenir', label: 'Meilleur avenir d’abord' },
+  { id: 'debutants', label: 'Plus ouverts aux débutants' },
   { id: 'risque', label: 'Plus faible risque IA d’abord' },
   { id: 'exposition', label: 'Moins exposés à l’IA d’abord' },
   { id: 'tn', label: 'Plus demandés en Tunisie' },
@@ -28,12 +42,26 @@ export const ACCES: { id: Acces; label: string }[] = [
   { id: 'doctorat', label: 'Avec un doctorat' },
 ];
 
+/** Filtre « Ouverts aux débutants ». */
+export const DEBUTANTS: { id: Niveau; label: string }[] = [
+  { id: 'fort', label: 'Très ouverts' },
+  { id: 'moyen', label: 'Assez ouverts' },
+  { id: 'faible', label: 'Peu ouverts' },
+];
+
+/** Sources des niveaux (marché de l'emploi et IA), sans les documents de l'école et des partenaires. */
+export const estSourceDesNiveaux = (id: string) => {
+  const n = Number(id.slice(1));
+  return (n >= 16 && n <= 32) || (n >= 41 && n <= 53);
+};
+
 const desc = (n: Niveau) => -RANG_NIVEAU[n];
 const asc = (n: Niveau) => RANG_NIVEAU[n];
 
 /** Clé de tri d'un métier (plus petit = premier). */
 const CLES: Record<Exclude<Tri, 'domaine' | 'nom'>, (m: Metier) => number> = {
   avenir: (m) => desc(m.niveaux.avenir),
+  debutants: (m) => desc(m.niveaux.debutants),
   risque: (m) => asc(m.niveaux.risque),
   exposition: (m) => asc(m.niveaux.exposition),
   tn: (m) => desc(m.niveaux.demande.actuelle.tn),
@@ -57,21 +85,25 @@ export function trierMetiers(metiers: readonly Metier[], tri: Tri): Metier[] {
  */
 @Component({
   selector: 'app-metiers',
-  imports: [PageHeader, AsyncState, EmptyState, MetierCard, InfoBulle],
+  imports: [DomainePastille, PageHeader, AsyncState, EmptyState, MetierCard, InfoBulle],
   templateUrl: './metiers.html',
   styleUrl: './metiers.css',
 })
 export class Metiers {
   protected readonly data = inject(DataService);
+  private readonly api = inject(ApiService);
 
   /** ?domaine=ia (lien depuis une fiche). */
   readonly domaine = input<string>();
 
   protected readonly tris = TRIS;
   protected readonly accesListe = ACCES;
+  protected readonly debutantsListe = DEBUTANTS;
+  protected readonly estNouveau = estNouveau;
   protected readonly filtreDomaine = linkedSignal(() => this.domaine() ?? '');
   protected readonly filtreAcces = signal('');
   protected readonly filtreSecteur = signal('');
+  protected readonly filtreDebutants = signal('');
   protected readonly recherche = signal('');
   protected readonly tri = signal<Tri>('domaine');
 
@@ -79,6 +111,7 @@ export class Metiers {
     const domaine = this.filtreDomaine();
     const acces = this.filtreAcces();
     const secteur = this.filtreSecteur();
+    const debutants = this.filtreDebutants();
     const texte = this.recherche().trim().toLowerCase();
     return this.data.metiers
       .items()
@@ -87,6 +120,7 @@ export class Metiers {
           (!domaine || m.domaines.includes(domaine)) &&
           (!acces || m.acces === acces) &&
           (!secteur || m.secteurs.includes(secteur)) &&
+          (!debutants || m.niveaux.debutants === debutants) &&
           (!texte || `${m.nom} ${m.resume}`.toLowerCase().includes(texte)),
       );
   });
@@ -105,6 +139,19 @@ export class Metiers {
     });
   });
 
+  /** Sources de la section « D'où viennent ces niveaux ? », chargées à la première ouverture. */
+  protected readonly sources = signal<Source[] | null>(null);
+  protected readonly sourcesErreur = signal(false);
+
+  protected chargerSources(event: Event): void {
+    if (!(event.target as HTMLDetailsElement).open || this.sources()) return;
+    this.sourcesErreur.set(false);
+    this.api.get<Source[]>('/sources').then(
+      (s) => this.sources.set(s.filter((x) => x.url && estSourceDesNiveaux(x.id))),
+      () => this.sourcesErreur.set(true),
+    );
+  }
+
   protected valeur(event: Event): string {
     return (event.target as HTMLInputElement | HTMLSelectElement).value;
   }
@@ -117,6 +164,7 @@ export class Metiers {
     this.filtreDomaine.set('');
     this.filtreAcces.set('');
     this.filtreSecteur.set('');
+    this.filtreDebutants.set('');
     this.recherche.set('');
     this.tri.set('domaine');
   }

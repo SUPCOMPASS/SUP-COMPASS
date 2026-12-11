@@ -4,19 +4,22 @@ import { GlossaireService } from '../../../core/services/glossaire.service';
 import { InfoBulle } from '../info-bulle/info-bulle';
 
 /** Indicateurs affichés en badge (identifiant = terme du glossaire). */
-export type Indicateur = 'avenir' | 'risque' | 'exposition' | 'demande' | 'demande2030';
+export type Indicateur =
+  'avenir' | 'risque' | 'exposition' | 'debutants' | 'demande' | 'demande2030';
 export type CouleurNiveau = 'vert' | 'orange' | 'gris' | 'rouge';
 
 export const LIBELLE_INDICATEUR: Record<Indicateur, string> = {
   avenir: 'Avenir',
   risque: 'Risque IA',
   exposition: 'Exposition IA',
+  debutants: 'Débutants',
   demande: 'Demande',
   demande2030: 'Demande 2030',
 };
 
 /**
- * Couleur d'un niveau (table couleur_niveau) : pour l'avenir et la demande, « fort » est bon (vert) ;
+ * Couleur d'un niveau (table couleur_niveau) : pour l'avenir, la demande et l'ouverture aux débutants,
+ * « fort » est bon (vert) ;
  * pour l'exposition et le risque, « fort » est mauvais (rouge).
  */
 export function couleurNiveau(indicateur: Indicateur, niveau: Niveau): CouleurNiveau {

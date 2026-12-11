@@ -1,23 +1,21 @@
-<span class="ib">
+<span class="ib" (mouseenter)="ouvrir()" (mouseleave)="fermer()">
   <button
+    #declencheur
     type="button"
     class="ib-terme"
     [class.avec-bulle]="contenu()"
     [attr.aria-describedby]="contenu() ? idBulle : null"
+    [attr.aria-expanded]="contenu() ? ouvert() : null"
     (click)="basculer()"
-    (keydown.escape)="etat.set('ferme')"
-    (blur)="etat.set('auto')"
+    (focus)="ouvrir()"
+    (blur)="fermer(true)"
+    (keydown.escape)="fermer(true)"
   >
     <ng-content>{{ nom() }}</ng-content>
   </button>
   @if (contenu()) {
-    <span
-      role="tooltip"
-      class="ib-bulle"
-      [id]="idBulle"
-      [class.ouvert]="etat() === 'ouvert'"
-      [class.ferme]="etat() === 'ferme'"
-      >{{ contenu() }}</span
-    >
+    <span #bulle role="tooltip" class="ib-bulle" popover="manual" [id]="idBulle">{{
+      contenu()
+    }}</span>
   }
 </span>

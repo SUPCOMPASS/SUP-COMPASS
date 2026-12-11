@@ -5,14 +5,27 @@
         [heading]="c.nom"
         [subtitle]="c.resume"
         [crumbs]="[{ label: 'Domaines', link: '/domaines' }, { label: c.nom }]"
-      />
+      >
+        <span visuel class="duo">
+          @for (d of domaines(); track d.id) {
+            <app-domaine-pastille [domaine]="d.id" [nom]="d.nom" taille="lg" mode="seul" />
+          }
+        </span>
+      </app-page-header>
 
       <div class="card synthese">
         <div>
           <p class="passerelle">
             <app-info-bulle terme="combinaison">Combinaison</app-info-bulle> de
             @for (d of domaines(); track d.id; let last = $last) {
-              <a [routerLink]="['/domaines/domaine', d.id]">{{ d.nom }}</a>{{ last ? '' : ' et ' }}
+              <a [routerLink]="['/domaines/domaine', d.id]" class="lien-domaine"
+                ><app-domaine-pastille
+                  [domaine]="d.id"
+                  [nom]="d.nom"
+                  taille="xs"
+                  mode="ligne"
+                  complet /></a
+              >{{ last ? '' : ' et ' }}
             }
           </p>
           <div class="badges-row">

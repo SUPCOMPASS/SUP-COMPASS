@@ -1,0 +1,46 @@
+:host {
+  --diagonale: #3b6ea5;
+  --cardinale: #14325c;
+  --coeur: #fff;
+  --sup: #3b6ea5;
+  --compass: #14325c;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+:host(.sombre) {
+  --diagonale: #7fa8da;
+  --cardinale: #eef3fa;
+  --coeur: #14325c;
+  --sup: #7fa8da;
+  --compass: #eef3fa;
+}
+.rose {
+  display: block;
+  flex: none;
+}
+.diagonale {
+  fill: var(--diagonale);
+}
+.cardinale {
+  fill: var(--cardinale);
+}
+.nord {
+  fill: #f28c28;
+}
+.coeur {
+  fill: var(--coeur);
+}
+.nom {
+  font:
+    700 1em/1 'Poppins',
+    sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sup {
+  color: var(--sup);
+}
+.compass {
+  color: var(--compass);
+}

@@ -68,6 +68,12 @@
 }
 .tags-row a.tag {
   text-decoration: none;
+  border: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+.tags-row a.tag:hover,
+.tags-row a.tag:focus-visible {
+  border-color: var(--blue);
 }
 .sous-titre {
   font-size: 15px;

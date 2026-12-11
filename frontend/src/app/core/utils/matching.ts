@@ -15,6 +15,33 @@ export function centrer(valeurs: readonly number[]): number[] {
   return valeurs.map((v) => v - moyenne);
 }
 
+/** Réponses prudentes : écart moyen aux moyennes visé, facteur maximal, seuil du message (ATLAS.md §3.4). */
+export const ECART_VISE = 0.98;
+export const AMPLIFICATION_MAX = 2.5;
+export const SEUIL_PRUDENCE = 1.5;
+
+/**
+ * Facteur d'amplification des réponses : k = min(2,5 ; max(1 ; 0,98 / moyenne(|cᵢ|))),
+ * cᵢ = note − moyenne. Vaut 1 pour des réponses franches ou toutes égales.
+ */
+export function facteurAmplification(valeurs: readonly number[]): number {
+  const c = centrer(valeurs);
+  const ecart = c.reduce((s, x) => s + Math.abs(x), 0) / Math.max(c.length, 1);
+  if (ecart === 0) return 1;
+  return Math.min(AMPLIFICATION_MAX, Math.max(1, ECART_VISE / ecart));
+}
+
+/**
+ * Réponses amplifiées : moyenne + k × (note − moyenne). Comme compat() compare des valeurs
+ * centrées, cela revient à c' = k × c ; les réponses franches (k = 1) ne changent pas.
+ */
+export function amplifier(valeurs: readonly number[]): number[] {
+  const k = facteurAmplification(valeurs);
+  if (k === 1) return [...valeurs];
+  const moyenne = valeurs.reduce((a, b) => a + b, 0) / valeurs.length;
+  return valeurs.map((v) => moyenne + k * (v - moyenne));
+}
+
 /** Compatibilité (0 à 100) entre les notes de l'étudiant et le profil d'un domaine. */
 export function compat(notes: readonly number[], profil: readonly number[]): number {
   if (!notes.length) return 0;
@@ -30,6 +57,7 @@ export type DomaineScore = { domaine: Domaine; score: number; match: number };
 /**
  * Score de chaque domaine : compat(compétences) si les ambitions sont ignorées (null),
  * sinon 0,5 × compat(compétences) + 0,5 × compat(ambitions). Ignorer ≠ mettre à 0.
+ * Les réponses prudentes sont d'abord amplifiées (compétences et ambitions, séparément).
  * Trié du plus proche au plus lointain (Management compris).
  */
 export function classerDomaines(
@@ -38,12 +66,13 @@ export function classerDomaines(
   ambitions: readonly number[] | null = null,
   poidsAmbitions = POIDS_AMBITIONS,
 ): DomaineScore[] {
+  const n = amplifier(notes);
+  const a = ambitions ? amplifier(ambitions) : null;
   return domaines
     .map((domaine) => {
-      const comp = compat(notes, domaine.profil);
-      const score = ambitions
-        ? (1 - poidsAmbitions) * comp +
-          poidsAmbitions * compat(ambitions, domaine.profilAmbitions ?? [])
+      const comp = compat(n, domaine.profil);
+      const score = a
+        ? (1 - poidsAmbitions) * comp + poidsAmbitions * compat(a, domaine.profilAmbitions ?? [])
         : comp;
       return { domaine, score, match: Math.round(score) };
     })

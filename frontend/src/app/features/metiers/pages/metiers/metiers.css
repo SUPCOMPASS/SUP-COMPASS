@@ -23,8 +23,6 @@
 .groupe-titre {
   font-size: 20px;
   margin: 0 0 6px;
-  padding-left: 10px;
-  border-left: 5px solid var(--blue);
 }
 .sous-titre {
   display: flex;
@@ -33,4 +31,23 @@
   font-size: 15px;
   color: var(--mute);
   margin: 14px 0 8px;
+}
+.methode {
+  margin-top: 26px;
+}
+.methode-lignes {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.methode-sources {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--mute);
+  columns: 2 280px;
+  column-gap: 24px;
+}
+.methode-sources li {
+  break-inside: avoid;
+  margin-bottom: 3px;
 }

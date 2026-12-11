@@ -42,6 +42,15 @@
         </select>
       </div>
       <div class="field">
+        <label for="f-debutants">Ouverts aux débutants</label>
+        <select id="f-debutants" (change)="filtreDebutants.set(valeur($event))">
+          <option value="" [selected]="!filtreDebutants()">Tous</option>
+          @for (d of debutantsListe; track d.id) {
+            <option [value]="d.id" [selected]="filtreDebutants() === d.id">{{ d.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
         <label for="f-secteur">Secteur</label>
         <select id="f-secteur" (change)="filtreSecteur.set(valeur($event))">
           <option value="" [selected]="!filtreSecteur()">Tous les secteurs</option>
@@ -75,8 +84,14 @@
     } @else if (tri() === 'domaine') {
       @for (g of groupes(); track g.domaine.id) {
         <section class="groupe">
-          <h2 class="groupe-titre" [style.border-color]="g.domaine.couleur">
-            {{ g.domaine.nom }}
+          <h2 class="groupe-titre">
+            <app-domaine-pastille
+              [domaine]="g.domaine.id"
+              [nom]="g.domaine.nom"
+              taille="sm"
+              mode="ligne"
+              complet
+            />
           </h2>
           @for (s of g.sous; track s.sousDomaine.id) {
             <h3 class="sous-titre">
@@ -85,7 +100,7 @@
             </h3>
             <div class="grid-metiers">
               @for (m of s.metiers; track m.id) {
-                <app-metier-card [metier]="m" [resume]="false" />
+                <app-metier-card [metier]="m" [resume]="false" [nouveau]="estNouveau(m.id)" />
               }
             </div>
           }
@@ -94,9 +109,33 @@
     } @else {
       <div class="grid-metiers">
         @for (m of tries(); track m.id) {
-          <app-metier-card [metier]="m" [resume]="false" />
+          <app-metier-card [metier]="m" [resume]="false" [nouveau]="estNouveau(m.id)" />
         }
       </div>
     }
+
+    <details class="repli methode" (toggle)="chargerSources($event)">
+      <summary>D’où viennent ces niveaux ?</summary>
+      <div class="repli-corps">
+        <ul class="plain-list methode-lignes">
+          <li>Estimation SUP’COMPASS de décembre 2026, à partir des offres d’emploi 2025-2026.</li>
+          <li>
+            L’avenir est un classement entre métiers : un quart en fort, près d’un tiers en faible.
+          </li>
+          <li>Ces niveaux seront remplacés par les relevés d’offres au fil de leur collecte.</li>
+        </ul>
+        @if (sources(); as liste) {
+          <ul class="methode-sources">
+            @for (s of liste; track s.id) {
+              <li>
+                <a [href]="s.url" target="_blank" rel="noopener">{{ s.titre }}</a>
+              </li>
+            }
+          </ul>
+        } @else if (sourcesErreur()) {
+          <p class="compte">Sources indisponibles pour le moment.</p>
+        }
+      </div>
+    </details>
   </app-async-state>
 </section>

@@ -1,37 +1,31 @@
 :host {
   display: block;
 }
+
+/* Accueil visuel : titre, une phrase, deux boutons ; la rosace des domaines à droite. */
 .hero {
   max-width: 1150px;
   margin: auto;
-  padding: 75px 25px;
+  padding: 56px 25px 40px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 50px;
-}
-.welcome-tag {
-  display: inline-block;
-  background: var(--tint);
-  color: var(--navy);
-  padding: 7px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
+  gap: 40px;
 }
 .hero h1 {
-  font-size: clamp(30px, 4vw, 43px);
-  line-height: 1.35;
-  margin: 22px 0;
+  font-size: clamp(32px, 4.4vw, 50px);
+  line-height: 1.15;
+  margin: 0 0 16px;
 }
 .hero h1 span {
-  display: block;
   color: var(--blue);
 }
 .hero-description {
   color: var(--mute);
-  line-height: 1.8;
-  max-width: 540px;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 460px;
+  margin: 0;
 }
 .hero-actions {
   display: flex;
@@ -39,93 +33,36 @@
   gap: 14px;
   margin-top: 28px;
 }
-
 .hero-visual {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.visual-circle {
-  position: relative;
-  width: 380px;
-  max-width: 100%;
-  height: 330px;
-  border: 2px dashed var(--line);
+  display: block;
+  width: 100%;
+  max-width: 470px;
+  justify-self: center;
   border-radius: 50%;
+  aspect-ratio: 1;
 }
-.center-circle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 700;
-  font-size: 13px;
+.hero-visual:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 6px;
 }
-.domain-circle {
-  position: absolute;
-  padding: 12px 18px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--navy);
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 5px 20px rgba(20, 50, 92, 0.08);
-  animation: float 4s ease-in-out infinite;
+.hero-visual app-rosace-domaines {
+  --duree-tour: 140s;
 }
-.domain-one {
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.domain-two {
-  top: 50%;
-  right: -25px;
-  animation-delay: 0.6s;
-}
-.domain-three {
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  animation-delay: 1.2s;
-}
-.domain-four {
-  top: 50%;
-  left: -25px;
-  animation-delay: 1.8s;
-}
-@keyframes float {
-  50% {
-    margin-top: -6px;
-  }
+.rosace-attente {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.domains-section,
-.double-section {
+.domains-section {
   max-width: 1150px;
   margin: auto;
-  padding: 50px 25px;
+  padding: 36px 25px 50px;
 }
-.section-heading {
+.section-titre {
   text-align: center;
-  margin-bottom: 35px;
-}
-.section-heading h2,
-.atlas-content h2 {
   font-size: 27px;
-}
-.section-heading p {
-  color: var(--mute);
+  margin: 0 0 28px;
 }
 .domains-grid {
   display: grid;
@@ -134,54 +71,81 @@
 }
 .section-action {
   text-align: center;
-  margin-top: 30px;
+  margin-top: 28px;
 }
 
 .atlas-section {
   background: var(--soft);
-  padding: 60px max(25px, calc((100% - 1100px) / 2));
+  padding: 56px max(25px, calc((100% - 1100px) / 2));
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 50px;
+  gap: 40px;
+}
+.atlas-content h2 {
+  font-size: 27px;
+  margin: 0 0 10px;
 }
 .atlas-content p {
   color: var(--mute);
-  line-height: 1.8;
-}
-.atlas-content .btn {
-  margin-top: 15px;
+  line-height: 1.7;
+  margin: 0 0 18px;
 }
 .atlas-visual {
-  display: flex;
-  justify-content: center;
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 330px;
 }
-.radar-placeholder {
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  border: 3px dashed var(--blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--navy);
-  font-family: 'Poppins', sans-serif;
-  font-weight: 700;
-  background: rgba(242, 140, 40, 0.08);
+.atlas-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.atlas-visual .grille {
+  fill: none;
+  stroke: var(--line);
+}
+.atlas-visual .axe {
+  stroke: var(--line);
+}
+.atlas-visual .etiquette {
+  fill: var(--mute);
+  font-size: 11px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.atlas-visual .profil {
+  fill: rgba(242, 140, 40, 0.28);
+  stroke: var(--org);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.atlas-visual .sommet {
+  fill: var(--org);
 }
 
+.double-section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 50px 25px;
+}
 .double-card {
   background: var(--tint);
-  padding: 35px;
+  padding: 30px 35px;
   border-radius: var(--radius);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 25px;
 }
+.double-card h2 {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
 .double-card p {
   color: var(--mute);
-  margin-bottom: 0;
+  margin: 0;
 }
 
 @media (max-width: 800px) {
@@ -189,21 +153,15 @@
   .atlas-section {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* Petits écrans : les bulles restent dans le cercle (pas de défilement horizontal) */
-  .domain-two {
-    right: 0;
-  }
-  .domain-four {
-    left: 0;
-  }
   .hero {
-    padding: 40px 20px;
+    padding: 32px 20px 20px;
+    gap: 24px;
+  }
+  .hero-visual {
+    max-width: 340px;
   }
   .domains-grid {
     grid-template-columns: 1fr;
-  }
-  .hero-visual {
-    margin: 30px 0;
   }
   .double-card {
     flex-direction: column;

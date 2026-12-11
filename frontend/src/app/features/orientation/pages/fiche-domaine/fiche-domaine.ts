@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { DomainePastille } from '../../../../shared/components/domaine-pastille/domaine-pastille';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
@@ -23,6 +24,7 @@ import { FormationsLiees } from '../../components/formations-liees/formations-li
 @Component({
   selector: 'app-fiche-domaine',
   imports: [
+    DomainePastille,
     RouterLink,
     PageHeader,
     Roadmap,

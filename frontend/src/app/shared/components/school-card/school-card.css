@@ -5,6 +5,9 @@ article {
   height: 100%;
   position: relative;
 }
+app-ecole-visuel {
+  margin: -8px -8px 14px;
+}
 h3 a {
   color: inherit;
   text-decoration: none;
@@ -15,6 +18,26 @@ h3 a::after {
   position: absolute;
   inset: 0;
   border-radius: var(--radius);
+}
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+/* Le bouton passe au-dessus du lien étiré de la carte. */
+.site {
+  position: relative;
+  z-index: 1;
 }
 .deadline {
   color: var(--mute);

@@ -61,3 +61,10 @@ ul.tags-row {
     grid-template-columns: 1fr;
   }
 }
+/* Pastilles de l'en-tête (domaine, ou les deux domaines d'une combinaison) plus petites sur téléphone. */
+@media (max-width: 600px) {
+  app-domaine-pastille[visuel],
+  [visuel] app-domaine-pastille {
+    zoom: 0.72;
+  }
+}

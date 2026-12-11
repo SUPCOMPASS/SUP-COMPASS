@@ -1,0 +1,17 @@
+<figure class="cadre">
+  @if (src(); as s) {
+    <img
+      [src]="s"
+      [alt]="format() === 'bandeau' ? 'Bâtiment de ' + ecole().nom : ''"
+      [attr.loading]="format() === 'vignette' ? 'lazy' : null"
+      decoding="async"
+    />
+    @if (ecole().photoCredit && format() === 'bandeau') {
+      <figcaption class="credit">{{ ecole().photoCredit }}</figcaption>
+    }
+  } @else {
+    <div class="neutre" aria-hidden="true">
+      <span>{{ initiales() }}</span>
+    </div>
+  }
+</figure>

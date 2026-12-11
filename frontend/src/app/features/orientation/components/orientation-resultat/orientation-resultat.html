@@ -22,8 +22,20 @@
           }
         }
       </p>
+      @if (domainesIds().length) {
+        <div class="pastilles">
+          @for (id of domainesIds(); track id) {
+            <app-domaine-pastille [domaine]="id" taille="md" />
+          }
+        </div>
+      }
       <p class="titre">{{ nom() }}</p>
       <p class="resume">{{ resume() }}</p>
+      @if (prudent()) {
+        <p class="note-prudence">
+          Tes réponses sont très prudentes, on a accentué tes différences.
+        </p>
+      }
       <a class="btn" [routerLink]="lien()"
         >Voir la fiche<span class="sr-only"> {{ nom() }}</span></a
       >

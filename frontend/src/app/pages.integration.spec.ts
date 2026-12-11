@@ -17,6 +17,7 @@ import ues from '../../../data/v4/ues.json';
 import { testProviders } from '../testing/test-providers';
 import { DataService } from './core/services/data.service';
 import { QuizService } from './core/services/quiz.service';
+import { METIERS_NOUVEAUX, estNouveau } from './core/utils/nouveaux';
 import { FicheEcole } from './features/double-diplome/pages/fiche-ecole/fiche-ecole';
 import { FicheMetier } from './features/metiers/pages/fiche-metier/fiche-metier';
 import { Metiers } from './features/metiers/pages/metiers/metiers';
@@ -84,15 +85,61 @@ describe('Pages avec les données de référence', () => {
     expect(el.querySelectorAll('app-metier-card').length).toBeGreaterThan(0);
   });
 
-  it('fiche métier : badges et domaines', async () => {
-    const el = await afficher(FicheMetier, { id: 'ia-data-analyst' });
-    expect(el.querySelector('h1')?.textContent).toBeTruthy();
-    expect(el.querySelectorAll('app-niveau-badge').length).toBe(3 + 8);
+  it('fiche métier : 4 badges (dont Débutants), « À savoir » et demande par région', async () => {
+    const el = await afficher(FicheMetier, { id: 'ia-data-scientist' });
+    expect(el.querySelector('h1')?.textContent).toContain('Data scientist');
+    expect(el.querySelectorAll('.badges-row app-niveau-badge').length).toBe(4);
+    expect(el.querySelectorAll('app-niveau-badge').length).toBe(4 + 8);
+    const debutants = el.querySelectorAll('.badges-row .nb')[3]!;
+    expect(debutants.textContent).toContain('Débutants');
+    expect(debutants.textContent).toContain('faible');
+    expect(el.querySelector('.a-savoir')?.textContent).toContain('entrée très encombrée');
   });
 
-  it('explorateur des métiers : tous les métiers, groupés par sous-domaine', async () => {
+  it('niveaux seulement : aucun chiffre dans les badges des pages', async () => {
+    const pages: [Type<unknown>, Record<string, unknown>][] = [
+      [Metiers, {}],
+      [FicheDomaine, { id: 'rt' }],
+      [FicheCombinaison, { id: 'ia-cy' }],
+      [FicheMetier, { id: 'rt-6g' }],
+    ];
+    for (const [page, entrees] of pages) {
+      TestBed.resetTestingModule();
+      const el = await afficher(page, entrees);
+      const badges = [...el.querySelectorAll('.nb')].map((b) => b.textContent ?? '');
+      expect(badges.length).toBeGreaterThan(0);
+      expect(badges.filter((t) => /d/.test(t))).toEqual([]);
+    }
+  });
+
+  it('explorateur des métiers : les 141 métiers, badge Débutants, repère « nouveau »', async () => {
     const el = await afficher(Metiers);
-    expect(el.querySelectorAll('app-metier-card').length).toBe((metiers as any[]).length);
+    expect((metiers as any[]).length).toBe(141);
+    expect(el.querySelectorAll('app-metier-card').length).toBe(141);
+    expect(el.querySelectorAll('app-metier-card .nb').length).toBe(141 * 5);
+    const nouveaux = (metiers as any[]).filter((m) => estNouveau(m.id)).length;
+    expect(el.querySelectorAll('.mc-nouveau').length).toBe(nouveaux);
+    expect([...METIERS_NOUVEAUX].every((id) => (metiers as any[]).some((m) => m.id === id))).toBe(
+      true,
+    );
+    expect(el.querySelector('details.methode summary')?.textContent).toContain(
+      'D’où viennent ces niveaux',
+    );
+  });
+
+  it('explorateur : filtre « Ouverts aux débutants »', async () => {
+    TestBed.configureTestingModule({ imports: [Metiers], providers: testProviders });
+    chargerDonnees();
+    const fixture = TestBed.createComponent(Metiers);
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+    const select = el.querySelector<HTMLSelectElement>('#f-debutants')!;
+    select.value = 'fort';
+    select.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    const forts = (metiers as any[]).filter((m) => m.niveaux.debutants === 'fort').length;
+    expect(forts).toBeGreaterThan(0);
+    expect(el.querySelectorAll('app-metier-card').length).toBe(forts);
   });
 
   it('fiche école : programmes, filières et champs à compléter signalés', async () => {
@@ -104,6 +151,7 @@ describe('Pages avec les données de référence', () => {
   it('quiz : 16 affirmations puis l’écran des ambitions', async () => {
     const el = await afficher(Quiz);
     expect(el.textContent).toContain('Question 1 sur 16');
+    expect(el.querySelector('.conseil')?.textContent).toContain('Utilise toute l’échelle');
   });
 
   it('Atlas pré-rempli : résultat avec lien vers la fiche, ambitions repliées', async () => {
@@ -111,14 +159,14 @@ describe('Pages avec les données de référence', () => {
     chargerDonnees();
     TestBed.inject(QuizService).enregistrer(
       {
-        materiel: 3,
+        materiel: 1.5,
         maths: 5,
         equipe: 3,
         concret: 2.5,
-        code: 5,
-        creativite: 4,
+        code: 4.5,
+        creativite: 4.5,
         rigueur: 3.5,
-        recherche: 5,
+        recherche: 4.5,
       },
       null,
     );

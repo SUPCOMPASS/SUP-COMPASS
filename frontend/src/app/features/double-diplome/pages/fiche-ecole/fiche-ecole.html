@@ -13,14 +13,16 @@
         }
       </app-page-header>
 
-      <div class="tags-row">
-        <span class="tag">{{ e.pays }}</span>
+      <app-ecole-visuel id="bandeau-ecole" [ecole]="e" format="bandeau" />
+
+      <ul class="etiquettes" aria-label="Informations">
+        <li class="etiquette">{{ e.pays }}</li>
         @for (t of e.types; track t) {
-          <span class="tag">{{ t === 'DD' ? 'Double diplôme' : 'Mobilité' }}</span>
+          <li class="etiquette">{{ t === 'DD' ? 'Double diplôme' : 'Mobilité' }}</li>
         }
-        <span class="tag tag-orange">Rang {{ e.rangMin ?? '—' }}–{{ e.rangMax ?? '—' }}</span>
-        <span class="tag">Date limite : {{ e.deadline ?? '—' }}</span>
-      </div>
+        <li class="etiquette rang">Rang {{ e.rangMin ?? '—' }}–{{ e.rangMax ?? '—' }}</li>
+        <li class="etiquette">Date limite : {{ e.deadline ?? '—' }}</li>
+      </ul>
 
       @if (domaines().length) {
         <p class="domaines">

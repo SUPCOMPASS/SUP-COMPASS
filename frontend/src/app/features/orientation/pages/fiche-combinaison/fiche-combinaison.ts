@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
+import { DomainePastille } from '../../../../shared/components/domaine-pastille/domaine-pastille';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { DataService } from '../../../../core/services/data.service';
@@ -22,6 +23,7 @@ import {
 @Component({
   selector: 'app-fiche-combinaison',
   imports: [
+    DomainePastille,
     RouterLink,
     PageHeader,
     Roadmap,
@@ -35,7 +37,7 @@ import {
     FormationsLiees,
   ],
   templateUrl: './fiche-combinaison.html',
-  styleUrl: '../fiche-domaine/fiche-domaine.css',
+  styleUrls: ['../fiche-domaine/fiche-domaine.css', './fiche-combinaison.css'],
 })
 export class FicheCombinaison {
   protected readonly data = inject(DataService);

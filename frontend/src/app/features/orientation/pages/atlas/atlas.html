@@ -153,9 +153,14 @@
             <li class="rank-row">
               <span class="rank-num">{{ i + 1 }}</span>
               <div>
-                <a [routerLink]="['/domaines/domaine', item.domaine.id]" class="domaine-link">{{
-                  item.domaine.nom
-                }}</a>
+                <a [routerLink]="['/domaines/domaine', item.domaine.id]" class="domaine-link"
+                  ><app-domaine-pastille
+                    [domaine]="item.domaine.id"
+                    [nom]="item.domaine.nom"
+                    taille="xs"
+                    mode="ligne"
+                    complet
+                /></a>
                 <div class="progress-bar" aria-hidden="true">
                   <div class="progress-fill" [style.width.%]="item.match"></div>
                 </div>

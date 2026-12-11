@@ -167,6 +167,24 @@ textarea {
   background: #fde9d2;
   color: #8a4a0a;
 }
+/* Étiquette d'information, non cliquable : discrète, sans fond ni graisse de bouton. */
+.etiquette {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mute);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  cursor: default;
+}
+.etiquette.rang {
+  border-color: #f1cfa6;
+  color: #8a4a0a;
+}
 .tags-row {
   display: flex;
   flex-wrap: wrap;

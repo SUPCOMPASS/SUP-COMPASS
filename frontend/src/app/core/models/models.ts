@@ -17,6 +17,8 @@ export type Niveaux = {
   exposition: Niveau;
   risque: Niveau;
   avenir: Niveau;
+  /** Ouverture aux débutants : facilité à décrocher le métier en sortie d'école. */
+  debutants: Niveau;
   demande: Demande;
 };
 
@@ -28,6 +30,7 @@ export type NiveauxAgreges = Niveaux & {
   expositionRepartition: Repartition;
   risqueRepartition: Repartition;
   avenirRepartition: Repartition;
+  debutantsRepartition: Repartition;
 };
 
 // ---------- Atlas des compétences ----------
@@ -141,6 +144,8 @@ export type Metier = {
   missions: string[];
   competences: string[];
   employeursTypes: string[];
+  /** « À savoir » : la réalité du marché en une phrase. */
+  aSavoir: string | null;
   niveaux: Niveaux;
   /** UE utiles au métier (score interne au calcul : ne pas l'afficher en chiffres). */
   uesCles: { code: string; score: number }[];
@@ -228,6 +233,10 @@ export type Ecole = {
   rangMin: number | null;
   rangMax: number | null;
   deadline: string | null;
+  /** Image du site (assets/ecoles/…) ou URL ; null = visuel neutre aux couleurs du site. */
+  photo: string | null;
+  /** Auteur et licence de la photo, affichés sous l'image. */
+  photoCredit: string | null;
 };
 
 export type Filiere = {
@@ -284,6 +293,8 @@ export type TermeGlossaire = {
 };
 
 export type Region = { id: RegionId; nom: string };
+/** Source citée (GET /sources). */
+export type Source = { id: string; titre: string; url: string | null; fiabilite: string };
 export type Secteur = { id: string; nom: string };
 export type Parametre = { cle: string; valeur: unknown; description: string };
 

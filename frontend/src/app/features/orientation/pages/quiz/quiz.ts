@@ -4,7 +4,13 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { DataService } from '../../../../core/services/data.service';
 import { ProfileService } from '../../../../core/services/profile.service';
 import { QuizService } from '../../../../core/services/quiz.service';
-import { NOTE_NEUTRE, classerDomaines, orienter } from '../../../../core/utils/matching';
+import {
+  NOTE_NEUTRE,
+  SEUIL_PRUDENCE,
+  classerDomaines,
+  facteurAmplification,
+  orienter,
+} from '../../../../core/utils/matching';
 import { AsyncState } from '../../../../shared/components/async-state/async-state';
 import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
@@ -78,6 +84,14 @@ export class Quiz {
       this.data.quizAtlas()?.poidsAmbitions,
     ),
   );
+  /** Réponses très prudentes (compétences ou ambitions) : accentuées, et signalées sur le résultat. */
+  protected readonly prudent = computed(() => {
+    const a = this.ambitionsCalcul();
+    return (
+      facteurAmplification(this.notes()) > SEUIL_PRUDENCE ||
+      (a !== null && facteurAmplification(a) > SEUIL_PRUDENCE)
+    );
+  });
   protected readonly orientation = computed(() =>
     orienter(this.notes(), this.classement(), this.data.combinaisons.items()),
   );

@@ -1,5 +1,4 @@
 .ib {
-  position: relative;
   display: inline-block;
 }
 .ib-terme {
@@ -21,15 +20,22 @@
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/*
+ * Infobulle : couche supérieure (popover), position fixe calculée à l'ouverture.
+ * Fermée, elle n'occupe aucune place (pas de débordement horizontal sur téléphone).
+ */
 .ib-bulle {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  transform: translateX(-50%);
-  z-index: 50;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  display: none;
+  z-index: 1000;
+  box-sizing: border-box;
   width: max-content;
-  max-width: min(280px, 80vw);
-  padding: 8px 10px;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 8px 11px;
+  border: 0;
   border-radius: 8px;
   background: var(--navy);
   color: #fff;
@@ -39,20 +45,21 @@
     sans-serif;
   text-align: left;
   white-space: normal;
-  box-shadow: 0 6px 18px rgba(20, 50, 92, 0.2);
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.12s ease;
+  overflow-wrap: break-word;
+  box-shadow: 0 6px 18px rgba(20, 50, 92, 0.22);
   pointer-events: none;
 }
-.ib:hover .ib-bulle:not(.ferme),
-.ib:focus-within .ib-bulle:not(.ferme),
 .ib-bulle.ouvert {
-  visibility: visible;
-  opacity: 1;
+  display: block;
+  animation: apparaitre 0.12s ease;
+}
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ib-bulle {
-    transition: none;
+  .ib-bulle.ouvert {
+    animation: none;
   }
 }

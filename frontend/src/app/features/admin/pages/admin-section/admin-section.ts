@@ -66,7 +66,8 @@ const CONFIGS: Record<RessourceAdmin, SectionConfig> = {
     idFrom: (v) => slug(v['nom']).slice(0, 8).replace(/-$/, ''),
     nouveau: (data) => ({
       icone: 'compass',
-      couleur: '#1E3A8A',
+      // Icône et couleur affichées : core/data/domaine-visuel.ts (ces deux champs ne servent plus).
+      couleur: '#5F6B7C',
       statut: 'nouveau',
       type: 'technique',
       ordre: data.domaines.items().length + 1,
@@ -78,7 +79,7 @@ const CONFIGS: Record<RessourceAdmin, SectionConfig> = {
     fields: [
       { key: 'nom', label: 'Nom', kind: 'text' },
       { key: 'resume', label: 'Résumé', kind: 'text' },
-      { key: 'couleur', label: 'Couleur', kind: 'text', hint: 'Format #RRGGBB' },
+
       { key: 'type', label: 'Type', kind: 'select', options: ['technique', 'passerelle'] },
       { key: 'enBref', label: 'En bref', kind: 'lines', hint: 'Une phrase par ligne' },
       {
@@ -163,6 +164,19 @@ const CONFIGS: Record<RessourceAdmin, SectionConfig> = {
       { key: 'niveaux.avenir', label: 'Avenir', kind: 'select', options: NIVEAUX },
       { key: 'niveaux.risque', label: 'Risque', kind: 'select', options: NIVEAUX },
       { key: 'niveaux.exposition', label: 'Exposition à l’IA', kind: 'select', options: NIVEAUX },
+      {
+        key: 'niveaux.debutants',
+        label: 'Ouverture aux débutants',
+        kind: 'select',
+        options: NIVEAUX,
+      },
+      {
+        key: 'aSavoir',
+        label: 'À savoir',
+        kind: 'text',
+        optional: true,
+        hint: 'La réalité du marché en une phrase',
+      },
       { key: 'missions', label: 'Missions', kind: 'lines', hint: LIGNES },
       { key: 'competences', label: 'Compétences', kind: 'lines', hint: LIGNES },
     ],
@@ -205,6 +219,20 @@ const CONFIGS: Record<RessourceAdmin, SectionConfig> = {
       { key: 'rangMax', label: 'Rang maximum', kind: 'number', optional: true },
       { key: 'deadline', label: 'Date limite', kind: 'text', optional: true },
       { key: 'siteWeb', label: 'Site officiel', kind: 'text', optional: true, hint: 'https://…' },
+      {
+        key: 'photo',
+        label: 'Photo',
+        kind: 'text',
+        optional: true,
+        hint: 'assets/ecoles/nom.jpg ou https://… (image libre de droits)',
+      },
+      {
+        key: 'photoCredit',
+        label: 'Crédit de la photo',
+        kind: 'text',
+        optional: true,
+        hint: 'Auteur, licence (ex. CC BY 4.0)',
+      },
     ],
   },
   programmes: {

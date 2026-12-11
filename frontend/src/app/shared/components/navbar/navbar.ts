@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { Logo } from '../logo/logo';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, Logo],
   // Échap ferme le menu mobile, où que soit le focus.
   host: { '(document:keydown.escape)': 'closeMenu()' },
   templateUrl: './navbar.html',

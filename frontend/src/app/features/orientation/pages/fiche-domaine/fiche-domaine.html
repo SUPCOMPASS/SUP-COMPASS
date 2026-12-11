@@ -6,6 +6,7 @@
         [subtitle]="d.resume"
         [crumbs]="[{ label: 'Domaines', link: '/domaines' }, { label: d.nom }]"
       >
+        <app-domaine-pastille visuel [domaine]="d.id" [nom]="d.nom" taille="lg" mode="seul" />
         @if (auth.user()) {
           <button
             type="button"

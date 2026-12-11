@@ -1,37 +1,38 @@
 <section class="hero" aria-labelledby="titre-hero">
   <div class="hero-content">
-    <span class="welcome-tag">Bienvenue sur SUP'COMPASS</span>
-    <h1 id="titre-hero">
-      Par où commencer ?
-      <span>Trouve ton domaine à SUP'COM.</span>
-    </h1>
+    <h1 id="titre-hero">Trouve ton domaine à <span>SUP’COM</span></h1>
     <p class="hero-description">
-      Explore les domaines technologiques, découvre les différentes spécialités et identifie les
-      parcours qui correspondent à tes ambitions professionnelles.
+      Un quiz court, puis les 11 domaines, leurs métiers et leurs parcours.
     </p>
     <div class="hero-actions">
-      <a routerLink="/atlas" class="btn">Essayer l'atlas</a>
+      <a routerLink="/quiz" class="btn">Faire le quiz</a>
       <a routerLink="/domaines" class="btn btn-outline">Explorer les domaines</a>
     </div>
   </div>
 
-  <!-- Illustration décorative -->
-  <div class="hero-visual" aria-hidden="true">
-    <div class="visual-circle">
-      <div class="center-circle">SUP'COM</div>
-      <div class="domain-circle domain-one">IA & Data</div>
-      <div class="domain-circle domain-two">Cyber</div>
-      <div class="domain-circle domain-three">Embarqué</div>
-      <div class="domain-circle domain-four">Réseaux</div>
-    </div>
-  </div>
+  <a
+    class="hero-visual"
+    routerLink="/domaines"
+    aria-label="Ouvrir la carte des domaines"
+    title="Ouvrir la carte des domaines"
+  >
+    @if (data.status() === 'ready') {
+      <app-rosace-domaines
+        [domaines]="data.domaines.items()"
+        [combinaisons]="data.combinaisons.items()"
+        [interactif]="false"
+        [noms]="false"
+        centre="SUP’COM"
+        dessiner
+      />
+    } @else {
+      <span class="rosace-attente" aria-hidden="true"></span>
+    }
+  </a>
 </section>
 
 <section class="domains-section" aria-labelledby="titre-domaines">
-  <div class="section-heading">
-    <h2 id="titre-domaines">Explore les domaines</h2>
-    <p>Découvre les principales spécialités technologiques enseignées à SUP'COM.</p>
-  </div>
+  <h2 id="titre-domaines" class="section-titre">Explore les domaines</h2>
 
   <app-async-state
     [status]="data.status()"
@@ -43,6 +44,7 @@
     <div class="domains-grid">
       @for (domaine of vedettes(); track domaine.id) {
         <app-domain-card
+          [domaine]="domaine.id"
           [nom]="domaine.nom"
           [resume]="domaine.resume"
           [tags]="domaine.competences.slice(0, 2)"
@@ -53,35 +55,47 @@
   </app-async-state>
 
   <div class="section-action">
-    <a routerLink="/domaines" class="btn btn-outline">Voir tous les domaines</a>
+    <a routerLink="/domaines" class="btn btn-outline">Voir les 11 domaines</a>
   </div>
 </section>
 
 <section class="atlas-section" aria-labelledby="titre-atlas">
   <div class="atlas-content">
-    <span class="welcome-tag">Outil d'orientation</span>
-    <h2 id="titre-atlas">Découvre le domaine qui te correspond.</h2>
-    <p>
-      Évalue tes préférences, explore tes centres d'intérêt et découvre les domaines technologiques
-      qui correspondent le mieux à ton profil.
-    </p>
-    <a routerLink="/quiz" class="btn">Commencer le quiz</a>
+    <h2 id="titre-atlas">Atlas des compétences</h2>
+    <p>Place tes 8 compétences et compare ton profil à celui de chaque domaine.</p>
+    <a routerLink="/atlas" class="btn">Ouvrir l’Atlas</a>
   </div>
-  <div class="atlas-visual" aria-hidden="true">
-    <div class="radar-placeholder"><span>ATLAS</span></div>
-  </div>
+  <a class="atlas-visual" routerLink="/atlas" aria-label="Ouvrir l’Atlas des compétences">
+    <svg viewBox="0 0 260 260" aria-hidden="true">
+      @for (g of radar.grille; track $index) {
+        <polygon class="grille" [attr.points]="g" />
+      }
+      @for (a of radar.axes; track a.label) {
+        <line
+          class="axe"
+          [attr.x1]="radar.c"
+          [attr.y1]="radar.c"
+          [attr.x2]="a.fin.x"
+          [attr.y2]="a.fin.y"
+        />
+        <text class="etiquette" [attr.x]="a.x" [attr.y]="a.y" [attr.text-anchor]="a.ancre">
+          {{ a.label }}
+        </text>
+      }
+      <polygon class="profil" [attr.points]="radar.profil" />
+      @for (s of radar.sommets; track $index) {
+        <circle class="sommet" [attr.cx]="s.x" [attr.cy]="s.y" r="3.2" />
+      }
+    </svg>
+  </a>
 </section>
 
 <section class="double-section" aria-labelledby="titre-double">
-  <div class="section-heading">
-    <h2 id="titre-double">Double diplôme</h2>
-    <p>Découvre les possibilités de mobilité académique et les établissements partenaires.</p>
-  </div>
   <div class="double-card">
     <div>
-      <h3>Prépare ton parcours international.</h3>
-      <p>Explore les écoles, les pays, les domaines et les conditions d'admission.</p>
+      <h2 id="titre-double">Double diplôme</h2>
+      <p>Les écoles partenaires, leurs filières et leurs conditions.</p>
     </div>
-    <a routerLink="/double-diplome" class="btn">Explorer les écoles</a>
+    <a routerLink="/double-diplome" class="btn">Voir les écoles</a>
   </div>
 </section>

@@ -38,3 +38,15 @@ dd {
     grid-template-columns: 1fr;
   }
 }
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+#bandeau-ecole {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}

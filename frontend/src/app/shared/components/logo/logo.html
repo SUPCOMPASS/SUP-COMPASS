@@ -1,0 +1,20 @@
+<svg
+  class="rose"
+  viewBox="0 0 64 64"
+  [attr.width]="taille()"
+  [attr.height]="taille()"
+  aria-hidden="true"
+  focusable="false"
+>
+  @for (p of rose.diagonales; track p) {
+    <polygon class="diagonale" [attr.points]="p" />
+  }
+  @for (p of rose.cardinales; track p) {
+    <polygon class="cardinale" [attr.points]="p" />
+  }
+  <polygon class="nord" [attr.points]="rose.nord" />
+  <circle class="coeur" cx="32" cy="32" r="3.2" />
+</svg>
+@if (!iconeSeule()) {
+  <span class="nom"><span class="sup">SUP’</span><span class="compass">COMPASS</span></span>
+}

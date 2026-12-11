@@ -28,6 +28,11 @@
           >
             <div class="progress-fill" [style.width.%]="progression()"></div>
           </div>
+          @if (etape() === 0) {
+            <p class="conseil">
+              Utilise toute l’échelle, les réponses franches donnent un meilleur résultat.
+            </p>
+          }
 
           <fieldset class="question">
             <legend>{{ question()?.texte }}</legend>
@@ -122,7 +127,7 @@
       @case ('resultat') {
         <div class="card resultat" aria-live="polite">
           <h2>Ton orientation</h2>
-          <app-orientation-resultat [orientation]="orientation()" />
+          <app-orientation-resultat [orientation]="orientation()" [prudent]="prudent()" />
 
           @if (aDesAmbitions()) {
             <label class="interrupteur">

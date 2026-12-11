@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { DomainePastille } from '../../../../shared/components/domaine-pastille/domaine-pastille';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
 import { DataService } from '../../../../core/services/data.service';
@@ -27,7 +28,7 @@ export const formatNote = (n: number) => (Math.round(n * 10) / 10).toString().re
 
 @Component({
   selector: 'app-atlas',
-  imports: [RouterLink, PageHeader, AsyncState, InfoBulle, OrientationResultat],
+  imports: [DomainePastille, RouterLink, PageHeader, AsyncState, InfoBulle, OrientationResultat],
   templateUrl: './atlas.html',
   styleUrl: './atlas.css',
 })

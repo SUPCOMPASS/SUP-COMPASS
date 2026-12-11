@@ -1,0 +1,12 @@
+/* Styles propres à la combinaison (le reste vient de la fiche domaine). */
+.duo {
+  display: inline-flex;
+  flex: none;
+}
+.duo app-domaine-pastille + app-domaine-pastille {
+  margin-left: -14px;
+}
+.lien-domaine {
+  display: inline-flex;
+  vertical-align: middle;
+}

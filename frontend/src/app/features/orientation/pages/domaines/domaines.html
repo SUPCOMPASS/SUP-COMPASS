@@ -1,7 +1,7 @@
 <section class="page">
   <app-page-header
     heading="Carte des domaines"
-    subtitle="Clique sur un domaine pour voir avec quels domaines il se combine. Clique une 2e fois pour ouvrir sa fiche."
+    subtitle="Clique sur un domaine pour voir avec quels domaines il se combine."
   />
 
   <app-async-state
@@ -14,115 +14,61 @@
   >
     <div class="map-layout">
       <div class="card map-card">
-        <svg
-          [attr.viewBox]="'0 0 ' + vue.largeur + ' ' + vue.hauteur"
-          role="group"
-          aria-label="Carte des 11 domaines et de leurs combinaisons"
-        >
-          <defs>
-            <marker
-              id="fleche"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M0,0L10,5L0,10z" fill="#3B6EA5" />
-            </marker>
-            <marker
-              id="fleche-on"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M0,0L10,5L0,10z" fill="#F28C28" />
-            </marker>
-          </defs>
-
-          <g aria-hidden="true">
-            @for (l of liens(); track l.combinaison.id) {
-              <path
-                class="lien"
-                [class.passerelle]="l.passerelle"
-                [class.on]="lienActif(l)"
-                [class.dim]="selectedId() && !lienActif(l)"
-                [attr.d]="l.d"
-                [attr.marker-start]="
-                  l.passerelle ? null : lienActif(l) ? 'url(#fleche-on)' : 'url(#fleche)'
-                "
-                [attr.marker-end]="
-                  l.passerelle ? null : lienActif(l) ? 'url(#fleche-on)' : 'url(#fleche)'
-                "
-              />
-            }
-          </g>
-
-          @for (b of blocs(); track b.domaine.id) {
-            <g
-              class="node"
-              [class.passerelle]="b.domaine.type === 'passerelle'"
-              [class.on]="selectedId() === b.domaine.id"
-              [class.dim]="estAttenue(b.domaine.id)"
-              tabindex="0"
-              role="button"
-              [attr.aria-label]="
-                'Domaine ' +
-                b.domaine.nom +
-                (selectedId() === b.domaine.id
-                  ? ' (sélectionné : appuie encore pour ouvrir la fiche)'
-                  : '')
-              "
-              [attr.aria-pressed]="selectedId() === b.domaine.id"
-              (click)="choisir(b.domaine.id)"
-              (keydown.enter)="choisir(b.domaine.id)"
-              (keydown.space)="choisir(b.domaine.id); $event.preventDefault()"
-            >
-              <rect
-                [attr.x]="b.centre.x - bloc.largeur / 2"
-                [attr.y]="b.centre.y - bloc.hauteur / 2"
-                [attr.width]="bloc.largeur"
-                [attr.height]="bloc.hauteur"
-                rx="14"
-              />
-              <rect
-                class="couleur"
-                [attr.x]="b.centre.x - bloc.largeur / 2"
-                [attr.y]="b.centre.y - bloc.hauteur / 2"
-                width="7"
-                [attr.height]="bloc.hauteur"
-                rx="3"
-                [attr.fill]="b.domaine.couleur"
-              />
-              @let l = lignes(b.domaine.nom);
-              @for (ligne of l; track $index) {
-                <text
-                  [attr.x]="b.centre.x + 3"
-                  [attr.y]="b.centre.y + 5 + ($index - (l.length - 1) / 2) * 15"
-                  text-anchor="middle"
-                >
-                  {{ ligne }}
-                </text>
-              }
-            </g>
-          }
-        </svg>
+        <app-rosace-domaines
+          [domaines]="data.domaines.items()"
+          [combinaisons]="data.combinaisons.items()"
+          [(selection)]="selectedId"
+          [(lien)]="comboId"
+        />
         <p class="legend">
-          Flèche :
+          Chaque courbe est une
           <app-info-bulle terme="combinaison">combinaison</app-info-bulle> de deux domaines.
-          Pointillés : <app-info-bulle terme="passerelle">Management</app-info-bulle>, qui se
-          combine avec tous les domaines.
+          <app-info-bulle terme="passerelle">Management</app-info-bulle> se combine avec tous : ses
+          liens apparaissent quand tu le choisis.
         </p>
       </div>
 
       <div class="card preview-card" aria-live="polite">
-        @if (selection(); as d) {
-          <span class="tag">{{ d.type === 'passerelle' ? 'Passerelle' : 'Domaine' }}</span>
-          <h2 class="preview-titre">{{ d.nom }}</h2>
+        @if (combinaison(); as c) {
+          <div class="preview-tete">
+            <div class="duo">
+              @for (d of domainesCombinaison(); track d.id) {
+                <app-domaine-pastille [domaine]="d.id" [nom]="d.nom" taille="md" mode="seul" />
+              }
+            </div>
+            <div>
+              <span class="tag"
+                ><app-info-bulle terme="combinaison">Combinaison</app-info-bulle></span
+              >
+              <h2 class="preview-titre">{{ c.nom }}</h2>
+            </div>
+          </div>
+          <p>{{ c.resume }}</p>
+          <div class="badges">
+            <app-niveau-badge indicateur="avenir" [niveau]="c.niveaux.avenir" />
+            <app-niveau-badge indicateur="risque" [niveau]="c.niveaux.risque" />
+            <app-niveau-badge indicateur="exposition" [niveau]="c.niveaux.exposition" />
+          </div>
+          <a class="btn" [routerLink]="['/domaines/combo', c.id]">Voir la fiche</a>
+          <h3 class="combis-titre">Les deux domaines</h3>
+          <ul class="choix-liste">
+            @for (d of domainesCombinaison(); track d.id) {
+              <li>
+                <button type="button" class="choix" (click)="choisirDomaine(d.id)">
+                  <app-domaine-pastille [domaine]="d.id" taille="xs" mode="seul" />
+                  {{ d.nom }}
+                </button>
+              </li>
+            }
+          </ul>
+        } @else if (selection(); as d) {
+          <div class="preview-tete">
+            <app-domaine-pastille [domaine]="d.id" [nom]="d.nom" taille="md" mode="seul" />
+            <div>
+              <span class="tag">{{ d.type === 'passerelle' ? 'Passerelle' : 'Domaine' }}</span>
+              <h2 class="preview-titre">{{ d.nom }}</h2>
+            </div>
+          </div>
           <p>{{ d.resume }}</p>
           <div class="badges">
             <app-niveau-badge indicateur="avenir" [niveau]="d.niveaux.avenir" />
@@ -132,10 +78,12 @@
           <a class="btn" [routerLink]="['/domaines/domaine', d.id]">Voir la fiche</a>
           @if (combinaisonsSelection().length) {
             <h3 class="combis-titre">Se combine avec</h3>
-            <ul class="combis">
+            <ul class="choix-liste">
               @for (c of combinaisonsSelection(); track c.id) {
                 <li>
-                  <a [routerLink]="['/domaines/combo', c.id]">{{ c.nom }}</a>
+                  <button type="button" class="choix" (click)="choisirCombinaison(c)">
+                    {{ c.nom }}
+                  </button>
                 </li>
               }
             </ul>
@@ -143,7 +91,7 @@
         } @else {
           <h2 class="preview-titre">Choisis un domaine</h2>
           <p>
-            Clique sur un bloc : ses combinaisons s’allument en orange. Un 2e clic ouvre sa fiche.
+            Clique sur un disque pour voir un domaine, ou sur une courbe pour voir une combinaison.
           </p>
         }
       </div>

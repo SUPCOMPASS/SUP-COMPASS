@@ -7,10 +7,11 @@ import { EmptyState } from '../../../../shared/components/empty-state/empty-stat
 import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
 import { ProgrammeBloc } from '../../components/programme-bloc/programme-bloc';
+import { EcoleVisuel } from '../../../../shared/components/ecole-visuel/ecole-visuel';
 
 @Component({
   selector: 'app-fiche-ecole',
-  imports: [RouterLink, PageHeader, EmptyState, AsyncState, InfoBulle, ProgrammeBloc],
+  imports: [RouterLink, PageHeader, EmptyState, AsyncState, InfoBulle, ProgrammeBloc, EcoleVisuel],
   templateUrl: './fiche-ecole.html',
   styleUrl: './fiche-ecole.css',
 })

@@ -1,0 +1,62 @@
+:host {
+  display: block;
+}
+.cadre {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--tint);
+}
+:host(.vignette) .cadre {
+  aspect-ratio: 16 / 7;
+  border-radius: calc(var(--radius) - 4px);
+}
+:host(.bandeau) .cadre {
+  aspect-ratio: 16 / 5;
+  max-height: 300px;
+  border-radius: var(--radius);
+}
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 3px 9px;
+  border-top-left-radius: 8px;
+  background: rgba(20, 40, 70, 0.62);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.4;
+}
+/* Visuel neutre : dégradé aux couleurs du site, initiales de l'école, trame discrète. */
+.neutre {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.18) 0 18%, transparent 19%),
+    radial-gradient(circle at 10% 110%, rgba(255, 255, 255, 0.12) 0 30%, transparent 31%),
+    linear-gradient(135deg, var(--navy), var(--blue));
+}
+.neutre span {
+  color: rgba(255, 255, 255, 0.92);
+  font:
+    700 28px/1 'Poppins',
+    sans-serif;
+  letter-spacing: 0.06em;
+}
+:host(.bandeau) .neutre span {
+  font-size: 44px;
+}
+@media (max-width: 600px) {
+  :host(.bandeau) .cadre {
+    aspect-ratio: 16 / 7;
+  }
+}

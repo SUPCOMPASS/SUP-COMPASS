@@ -19,12 +19,6 @@
   font-weight: 700;
   margin-bottom: 18px;
 }
-.logo-sup {
-  color: white;
-}
-.logo-compass {
-  color: var(--org);
-}
 .footer-brand p {
   color: #d5dfeb;
   line-height: 1.7;
