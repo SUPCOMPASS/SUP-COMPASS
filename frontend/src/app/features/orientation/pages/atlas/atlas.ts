@@ -23,6 +23,11 @@ const CY = 150;
 const RADIUS = 105;
 const LABEL_RADIUS = 125;
 
+/** Pas des notes réglées sur le radar (comme les curseurs). */
+const PAS = 0.5;
+/** Rayon (repère SVG) autour du centre où l'axe se choisit au premier mouvement. */
+const PRES_DU_CENTRE = 10;
+
 /** Note affichée avec une décimale, à la française (3,5). */
 export const formatNote = (n: number) => (Math.round(n * 10) / 10).toString().replace('.', ',');
 
@@ -103,6 +108,18 @@ export class Atlas {
   );
 
   protected readonly userPolygon = computed(() => this.polygon(this.valeurs()));
+
+  /** Axes du radar (du centre à la note 5) : rails sur lesquels glissent les poignées. */
+  protected readonly axes = computed(() => this.criteres().map((_, i) => this.point(i, MAX_NOTE)));
+  /** Poignées déplaçables : un sommet du profil par critère. */
+  protected readonly poignees = computed(() =>
+    this.criteres().map((c, i) => ({ id: c.id, label: c.label, ...this.point(i, this.note(i)) })),
+  );
+  /** Critère en cours de déplacement (glisser sur le radar). */
+  protected readonly glisse = signal<number | null>(null);
+  protected readonly c = { x: CX, y: CY };
+  /** Appui au centre : axe pas encore choisi. */
+  private enAttente = false;
   protected readonly topPolygon = computed(() => this.polygon(this.topDomaine()?.profil ?? []));
 
   /** Note actuelle du critère n° `index`. */
@@ -115,10 +132,104 @@ export class Atlas {
   }
 
   protected updateScore(index: number, event: Event): void {
+    this.fixerNote(index, Number((event.target as HTMLInputElement).value));
+  }
+
+  private fixerNote(index: number, valeur: number): void {
+    const v = Math.min(MAX_NOTE, Math.max(0, Math.round(valeur / PAS) * PAS));
+    if (v === this.note(index)) return;
     const next = [...this.valeurs()];
-    next[index] = Number((event.target as HTMLInputElement).value);
+    next[index] = v;
     this.saved.set(false);
     this.scores.set(next);
+  }
+
+  // ------------------------------------------------------------ radar interactif
+  /**
+   * Appui sur le radar : on prend l'axe le plus proche de la direction pointée (ou la poignée
+   * touchée), on y place la note, puis on la suit tant que le doigt ou la souris reste appuyé.
+   */
+  protected appuyer(event: PointerEvent, index?: number): void {
+    const svg = (event.currentTarget as Element).closest('svg');
+    const p = svg ? versSvg(svg, event) : null;
+    if (!svg || !p) return;
+    event.preventDefault();
+    try {
+      svg.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointeur déjà relâché : le glisser s'arrête au prochain pointerup.
+    }
+    // Près du centre, les sommets à 0 se superposent : l'axe sera choisi par la direction du geste.
+    if (Math.hypot(p.x - CX, p.y - CY) < PRES_DU_CENTRE) {
+      this.enAttente = true;
+      return;
+    }
+    const i = index ?? this.axeLePlusProche(p);
+    if (i === null) return;
+    this.glisse.set(i);
+    this.fixerNote(i, this.projeter(i, p));
+  }
+
+  protected deplacer(event: PointerEvent): void {
+    const p = versSvg(event.currentTarget as SVGSVGElement, event);
+    if (!p) return;
+    if (this.enAttente && Math.hypot(p.x - CX, p.y - CY) >= PRES_DU_CENTRE) {
+      this.enAttente = false;
+      this.glisse.set(this.axeLePlusProche(p));
+    }
+    const i = this.glisse();
+    if (i !== null) this.fixerNote(i, this.projeter(i, p));
+  }
+
+  protected relacher(): void {
+    this.enAttente = false;
+    this.glisse.set(null);
+  }
+
+  /** Clavier sur une poignée : flèches ±0,5 ; Début / Fin : 0 / 5. */
+  protected clavier(event: KeyboardEvent, index: number): void {
+    const n = this.note(index);
+    const cible: Record<string, number> = {
+      ArrowUp: n + PAS,
+      ArrowRight: n + PAS,
+      ArrowDown: n - PAS,
+      ArrowLeft: n - PAS,
+      PageUp: n + 1,
+      PageDown: n - 1,
+      Home: 0,
+      End: MAX_NOTE,
+    };
+    if (!(event.key in cible)) return;
+    event.preventDefault();
+    this.fixerNote(index, cible[event.key]);
+  }
+
+  /** Note correspondant à la projection du point sur l'axe n° `index`. */
+  private projeter(index: number, p: { x: number; y: number }): number {
+    const a = this.angle(index);
+    const distance = (p.x - CX) * Math.cos(a) + (p.y - CY) * Math.sin(a);
+    return (distance / RADIUS) * MAX_NOTE;
+  }
+
+  private axeLePlusProche(p: { x: number; y: number }): number | null {
+    const n = this.count();
+    if (!n || Math.hypot(p.x - CX, p.y - CY) < 4) return null;
+    const angle = Math.atan2(p.y - CY, p.x - CX);
+    let meilleur = 0;
+    let ecart = Infinity;
+    for (let i = 0; i < n; i++) {
+      const d = Math.abs(
+        Math.atan2(Math.sin(angle - this.angle(i)), Math.cos(angle - this.angle(i))),
+      );
+      if (d < ecart) [meilleur, ecart] = [i, d];
+    }
+    return meilleur;
+  }
+
+  private point(index: number, valeur: number): { x: number; y: number } {
+    const r = (RADIUS * valeur) / MAX_NOTE;
+    const a = this.angle(index);
+    return { x: +(CX + r * Math.cos(a)).toFixed(1), y: +(CY + r * Math.sin(a)).toFixed(1) };
   }
 
   protected updateAmbition(index: number, event: Event): void {
@@ -177,4 +288,12 @@ export class Atlas {
       })
       .join(' ');
   }
+}
+
+/** Position du pointeur dans le repère du SVG (viewBox), quel que soit son affichage. */
+function versSvg(svg: SVGSVGElement, event: PointerEvent): { x: number; y: number } | null {
+  const m = svg.getScreenCTM?.();
+  if (!m) return null;
+  const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
 }

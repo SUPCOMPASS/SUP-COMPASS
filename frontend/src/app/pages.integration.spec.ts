@@ -180,4 +180,23 @@ describe('Pages avec les données de référence', () => {
     expect(el.querySelectorAll('.ranking li').length).toBe(10);
     expect(el.querySelector('details.ambitions-bloc')?.hasAttribute('open')).toBe(false);
   });
+
+  it('Atlas : 8 points déplaçables sur le radar (clavier : flèches, Début, Fin)', async () => {
+    TestBed.configureTestingModule({ imports: [Atlas], providers: testProviders });
+    chargerDonnees();
+    const fixture = TestBed.createComponent(Atlas);
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+    const poignees = el.querySelectorAll<SVGGElement>('svg.radar g.poignee[role="slider"]');
+    expect(poignees.length).toBe(8);
+    const maths = poignees[1];
+    const curseur = el.querySelectorAll<HTMLInputElement>('.slider-group input[type="range"]')[1];
+    maths.dispatchEvent(new KeyboardEvent('keydown', { key: 'End' }));
+    await fixture.whenStable();
+    expect(maths.getAttribute('aria-valuenow')).toBe('5');
+    expect(curseur.value).toBe('5');
+    maths.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    await fixture.whenStable();
+    expect(maths.getAttribute('aria-valuenow')).toBe('4.5');
+  });
 });

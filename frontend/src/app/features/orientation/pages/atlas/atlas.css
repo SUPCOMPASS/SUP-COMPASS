@@ -19,6 +19,54 @@
   max-width: 400px;
   height: auto;
 }
+/* Radar interactif : on glisse les sommets du profil le long de leur axe. */
+.radar {
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+.radar.glisse {
+  cursor: grabbing;
+}
+.rail {
+  stroke: #dce3ec;
+  stroke-width: 1;
+}
+.rail.actif {
+  stroke: var(--org);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 3;
+}
+.poignee {
+  cursor: grab;
+  outline: none;
+}
+.poignee .zone {
+  fill: transparent;
+}
+.poignee .point {
+  fill: #fff;
+  stroke: var(--org);
+  stroke-width: 2.5;
+  transition:
+    r 0.12s ease,
+    fill 0.12s ease;
+}
+.poignee:hover .point,
+.poignee.actif .point {
+  r: 7.5;
+  fill: var(--org);
+}
+.poignee:focus-visible .point {
+  r: 7.5;
+  stroke: var(--navy);
+  stroke-width: 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .poignee .point {
+    transition: none;
+  }
+}
 .radar-label {
   font-size: 11px;
   fill: var(--mute);
