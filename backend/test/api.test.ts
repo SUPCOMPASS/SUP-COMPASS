@@ -7,7 +7,7 @@ import { creerApp } from '../src/app.js';
 import { pool } from '../src/config/database.js';
 import { env } from '../src/config/env.js';
 import { seedContenu } from '../src/db/seed.js';
-import { catalogue, invaliderCatalogue } from '../src/modules/contenu/catalogue.js';
+import { catalogue, invaliderCatalogue } from '../src/modules/contenu/catalogue.service.js';
 import { differences } from './comparer.js';
 
 const app = creerApp();

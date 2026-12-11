@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { pool } from '../../config/database.js';
 import { valider } from '../../middlewares/valider.js';
+import { envoyerMessage } from './messages.controller.js';
 
 /** POST /api/messages : formulaire de contact (public). La lecture se fait dans /api/admin/messages. */
 export const messagesRoutes = Router();
@@ -19,13 +19,5 @@ messagesRoutes.post(
         .max(5000, { error: 'Le message est trop long (5 000 caractères au maximum).' }),
     }),
   }),
-  async (_req, res) => {
-    const { nom, email, message } = res.locals['body'];
-    const { rows } = await pool.query(
-      `INSERT INTO message (nom, email, message) VALUES ($1, $2, $3)
-       RETURNING id::text, envoye_le AS "envoyeLe"`,
-      [nom, email, message],
-    );
-    res.status(201).json(rows[0]);
-  },
+  envoyerMessage,
 );

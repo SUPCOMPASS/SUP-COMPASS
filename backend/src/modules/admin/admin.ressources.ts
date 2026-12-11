@@ -1,7 +1,7 @@
 import type pg from 'pg';
 import { z } from 'zod';
 import { conflit, introuvable } from '../../utils/http-error.js';
-import type { Catalogue } from '../contenu/catalogue.js';
+import type { Catalogue } from '../contenu/catalogue.service.js';
 
 /**
  * Ressources gérées dans l'admin. Chacune décrit :
