@@ -1,5 +1,5 @@
-import { pool } from '../../config/database.js';
 import { agreger, type Niveau, type NiveauxMetier, REGIONS } from './niveaux.js';
+import { requetes, type Ligne } from './catalogue.requetes.js';
 
 /**
  * Catalogue du contenu : lit les tables PostgreSQL et reconstruit les objets que le front consomme,
@@ -13,8 +13,6 @@ import { agreger, type Niveau, type NiveauxMetier, REGIONS } from './niveaux.js'
  */
 const CACHE_MS = 5 * 60_000;
 
-type Ligne = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
-
 const TC_TYPES = ['tronc_commun', 'sciences_humaines', 'projet'];
 const SEMESTRES_TC = ['S1', 'S2', 'S3', 'S4'];
 const prio = (v: number) => (v >= 60 ? 3 : v >= 35 ? 2 : 1);
@@ -26,153 +24,6 @@ const parOrdre =
   <T>(ordre: string[], cle: (x: T) => string) =>
   (a: T, b: T) =>
     ordre.indexOf(cle(a)) - ordre.indexOf(cle(b));
-
-async function requetes() {
-  const q = (sql: string) => pool.query(sql).then((r) => r.rows as Ligne[]);
-  const [
-    criteres,
-    ambitions,
-    affirmations,
-    echelle,
-    parametres,
-    domaines,
-    sousDomaines,
-    metiers,
-    metierDomaines,
-    metierSecteurs,
-    scores,
-    demandes,
-    metierUes,
-    metierOptions,
-    combinaisons,
-    combinaisonDomaines,
-    combinaisonMetiers,
-    ues,
-    ees,
-    eeDomaines,
-    ueDomaines,
-    options,
-    optionDomaines,
-    ecoles,
-    programmes,
-    filieres,
-    filiereDomaines,
-    items,
-    calendriers,
-    bourses,
-    liens,
-    sources,
-    admissions,
-    parcours,
-    glossaire,
-    regions,
-    secteurs,
-    references,
-    regles,
-    flux,
-  ] = await Promise.all([
-    q('SELECT id, label, type, ordre FROM critere ORDER BY ordre'),
-    q('SELECT id, domaine_id, label, court FROM ambition ORDER BY ordre'),
-    q('SELECT id, critere_id, texte, ordre FROM quiz_affirmation ORDER BY ordre'),
-    q('SELECT valeur, label FROM quiz_echelle ORDER BY ordre'),
-    q('SELECT cle, valeur, description FROM parametre ORDER BY cle'),
-    q('SELECT * FROM domaine ORDER BY ordre'),
-    q(
-      `SELECT sd.* FROM sous_domaine sd JOIN domaine d ON d.id = sd.domaine_id ORDER BY d.ordre, sd.ordre`,
-    ),
-    q(`SELECT m.*, sd.domaine_id, i.libelle AS isco_libelle, i.verifie AS isco_verifie
-         FROM metier m JOIN sous_domaine sd ON sd.id = m.sous_domaine_id
-         JOIN domaine d ON d.id = sd.domaine_id
-         JOIN isco_exposition i ON i.isco = m.isco
-        ORDER BY d.ordre, sd.ordre, m.ordre NULLS LAST, m.nom`),
-    q('SELECT metier_id, domaine_id FROM metier_domaine ORDER BY metier_id, rang'),
-    q('SELECT metier_id, secteur_id FROM metier_secteur ORDER BY metier_id, secteur_id'),
-    q(
-      'SELECT metier_id, augmentation, tendance, exposition, risque, avenir, debutants, justification FROM v_score_courant',
-    ),
-    q(`SELECT metier_id, region_id, horizon, niveau FROM demande_metier
-        WHERE version = (SELECT version FROM modele_score ORDER BY publie_le DESC, version DESC LIMIT 1)`),
-    q(`SELECT mu.metier_id, mu.ue_code, mu.score FROM metier_ue mu JOIN ue u ON u.code = mu.ue_code
-        ORDER BY mu.metier_id, mu.score DESC, u.ordre NULLS LAST, u.code`),
-    q(
-      'SELECT metier_id, option_sigle, score FROM metier_option ORDER BY metier_id, score DESC, option_sigle',
-    ),
-    q('SELECT * FROM combinaison ORDER BY id'),
-    q('SELECT combinaison_id, domaine_id FROM combinaison_domaine'),
-    q('SELECT combinaison_id, metier_id FROM combinaison_metier'),
-    q('SELECT * FROM ue ORDER BY ordre NULLS LAST, semestre, code'),
-    q('SELECT e.* FROM ee e JOIN ue u ON u.code = e.ue_code ORDER BY u.ordre NULLS LAST, e.id'),
-    q('SELECT ee_id, domaine_id, poids FROM ee_domaine'),
-    q('SELECT ue_code, domaine_id, score FROM ue_domaine'),
-    q('SELECT sigle, nom FROM option_s5 ORDER BY ordre NULLS LAST, sigle'),
-    q('SELECT option_sigle, domaine_id, score FROM option_domaine'),
-    q(`SELECT id, nom, pays, ville, site_web, to_char(mis_a_jour, 'YYYY-MM-DD') AS mis_a_jour,
-              rang_min, rang_max, deadline, photo, photo_credit FROM ecole ORDER BY ordre NULLS LAST, nom`),
-    q('SELECT *, trim(type) AS type FROM programme ORDER BY ordre NULLS LAST, id'),
-    q('SELECT * FROM filiere ORDER BY id'),
-    q('SELECT filiere_id, domaine_id FROM filiere_domaine'),
-    q(
-      'SELECT programme_id, categorie, texte FROM programme_item ORDER BY programme_id, categorie, ordre',
-    ),
-    q(`SELECT programme_id, etape, to_char(date_limite, 'YYYY-MM-DD') AS date FROM programme_calendrier
-        ORDER BY programme_id, date_limite, etape`),
-    q('SELECT programme_id, type, detail FROM programme_bourse'),
-    q('SELECT programme_id, titre, url FROM programme_lien'),
-    q('SELECT programme_id, source_id FROM programme_source ORDER BY programme_id, source_id'),
-    q('SELECT * FROM admission_historique ORDER BY programme_id, annee_universitaire'),
-    q('SELECT * FROM parcours_etape ORDER BY cible_id, ordre'),
-    q('SELECT * FROM glossaire ORDER BY id'),
-    q('SELECT id, nom FROM region'),
-    q('SELECT id, nom FROM secteur ORDER BY id'),
-    q('SELECT id, titre, url, fiabilite FROM source ORDER BY length(id), id'),
-    q('SELECT categorie, texte FROM mobilite_regle ORDER BY ordre'),
-    q(
-      'SELECT annee_universitaire, dd, mnd, bourses_nationales, bourses_autres FROM mobilite_flux ORDER BY annee_universitaire',
-    ),
-  ]);
-  return {
-    criteres,
-    ambitions,
-    affirmations,
-    echelle,
-    parametres,
-    domaines,
-    sousDomaines,
-    metiers,
-    metierDomaines,
-    metierSecteurs,
-    scores,
-    demandes,
-    metierUes,
-    metierOptions,
-    combinaisons,
-    combinaisonDomaines,
-    combinaisonMetiers,
-    ues,
-    ees,
-    eeDomaines,
-    ueDomaines,
-    options,
-    optionDomaines,
-    ecoles,
-    programmes,
-    filieres,
-    filiereDomaines,
-    items,
-    calendriers,
-    bourses,
-    liens,
-    sources,
-    admissions,
-    parcours,
-    glossaire,
-    regions,
-    secteurs,
-    references,
-    regles,
-    flux,
-  };
-}
 
 /** Regroupe des lignes par une clé. */
 function grouper<T extends Ligne>(lignes: T[], cle: string): Map<string, T[]> {
