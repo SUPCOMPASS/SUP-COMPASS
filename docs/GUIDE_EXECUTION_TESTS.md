@@ -68,7 +68,7 @@ Résultat attendu dans le terminal : `[api] PostgreSQL connecté.`, puis `[web] 
 
 | Rôle | E-mail | Mot de passe |
 |---|---|---|
-| Étudiant (démonstration) | `etudiant@supcom.tn` | `etudiant1234` |
+| Étudiant (démonstration) | valeur de `DEMO_ETUDIANT_EMAIL` (`etudiant@supcom.tn` par défaut) | valeur de `DEMO_ETUDIANT_PASSWORD` dans `backend/.env` (`etudiant1234` dans `.env.example`) |
 | Administrateur | valeur de `ADMIN_EMAIL` (`admin@supcom.tn` par défaut) | valeur de `ADMIN_PASSWORD` dans `backend/.env` |
 
 ### Commandes utiles (à la racine)
@@ -77,7 +77,7 @@ Résultat attendu dans le terminal : `[api] PostgreSQL connecté.`, puis `[web] 
 |---|---|
 | `npm run db:seed` | Recharge le contenu de référence. Les comptes, favoris, résultats, messages et rangs des écoles sont gardés. |
 | `npm run db:reset` | Efface toute la base de développement et la reconstruit (refusé en production). |
-| `npm test` | Tests de l'API (25 tests, sur une base de test séparée), puis tests unitaires du site (18 fichiers, 53 tests). |
+| `npm test` | Tests de l'API (36 tests, sur une base de test séparée), puis tests unitaires du site (24 fichiers, 99 tests). |
 | `npm run build` | Compile l'API et construit le site de production. |
 | `npm --prefix frontend run lint` | Vérification ESLint (TypeScript, Angular, accessibilité). |
 
@@ -96,7 +96,8 @@ Cochez chaque ligne au fur et à mesure. Le résultat attendu est indiqué entre
 - [ ] **Métiers** (menu *Métiers*) : les métiers sont groupés par domaine puis sous-domaine. Filtrer par domaine, accès, secteur ; trier par risque IA ou demande. Cliquer sur un métier ouvre sa fiche (badges, demande, missions, UE clés).
 - [ ] **Quiz** (menu *Quiz*) : répondre aux 16 affirmations, puis l'écran des ambitions (qu'on peut passer). Le résultat donne un domaine ou une combinaison, avec un lien vers sa fiche, sans pourcentage. Management n'est jamais proposé seul.
 - [ ] **Atlas** (menu *Atlas*) : il est pré-rempli par le quiz (notes à une décimale). Bouger un curseur (le classement change en direct) ; ouvrir *Ambitions* et les activer.
-- [ ] **Double diplôme** : filtrer par type, par domaine puis par rang. Une école sans rang affiche « — » et n'est pas masquée. Ouvrir une fiche école : chaque programme montre ses filières et les domaines qu'elles préparent ; les informations manquantes sont signalées « à compléter ».
+- [ ] **Double diplôme** : la frise « Quand candidater ? » place chaque programme sur son mois d'appel (clic → fiche du programme). Filtrer par type, par domaine puis par rang : une école sans rang n'est pas masquée. Saisir une moyenne INDP1 (ex. 13,3) : les programmes au seuil plus haut sont grisés, pas masqués. Ouvrir « Règles à connaître » (deux règles d'exclusion mises en avant).
+- [ ] **Fiche programme** : sans défiler, on voit l'école, le badge DD ou Mobilité et 5 pastilles (places, moyenne min., TOEIC, appel, durée) ; une valeur inconnue s'affiche « — ». Les sections repliées donnent conditions, étapes, documents, bourses, filières, calendrier du dernier appel et infos encore manquantes.
 - [ ] **Contact** (pied de page) : envoyer un message vide (messages d'erreur sous chaque champ), puis un message valide (message de confirmation).
 - [ ] **Page 404** : ouvrir `/page-inexistante` (message et lien de retour).
 - [ ] **Page protégée** : ouvrir `/profil` (redirection vers la page de connexion).
@@ -115,7 +116,7 @@ Cochez chaque ligne au fur et à mesure. Le résultat attendu est indiqué entre
 ### C. Administrateur
 
 - [ ] Le lien **Admin** apparaît dans la barre de navigation.
-- [ ] **Écoles** : modifier le rang minimum, le rang maximum et la date limite d'une école (la fiche école et le filtre par rang en tiennent compte).
+- [ ] **Écoles** : modifier le rang minimum et le rang maximum d'une école (le filtre par rang de la page Double diplôme en tient compte).
 - [ ] **Métiers** : passer l'avenir d'un métier de « fort » à « moyen » (le badge change sur la fiche du domaine).
 - [ ] **Domaines** : ajouter un domaine, puis le supprimer (avec une étape de confirmation). Supprimer « IA & Data » est refusé avec une explication, car il a des métiers.
 - [ ] **Messages** : le message envoyé en A apparaît. Le marquer comme lu, puis le supprimer.
@@ -152,7 +153,7 @@ curl -X POST http://localhost:3000/api/auth/connexion -H "Content-Type: applicat
 ```
 
 La réponse contient `{ token, user }`. Le jeton s'envoie ensuite dans l'en-tête `Authorization: Bearer <token>`.
-La liste complète des routes se trouve dans le `README.md` (section *API endpoints*).
+La liste complète des routes se trouve dans le `README.md` (section *API*).
 
 ---
 
@@ -161,9 +162,11 @@ La liste complète des routes se trouve dans le `README.md` (section *API endpoi
 Depuis la racine :
 
 ```bash
-npm test                                   # API : 25 tests ; site : 18 fichiers, 53 tests
+npm test                                   # API : 36 tests ; site : 24 fichiers, 99 tests
 npm --prefix frontend run lint             # attendu : « All files pass linting. »
 npm --prefix frontend run format:check     # attendu : « All matched files use Prettier code style! »
+npm --prefix backend run format:check      # idem pour l'API
+npm --prefix backend run typecheck         # attendu : aucune erreur de type
 npm run build                              # attendu : build réussi, 12 pages pré-rendues
 ```
 
@@ -177,16 +180,9 @@ Les tests de l'API utilisent la base `supcompass_test`, remise à zéro à chaqu
 
 ### Scores Lighthouse (build de production)
 
-Ces scores ont été mesurés sur la version précédente du site (données servies par un mock API). Il faut les mesurer de nouveau avec l'API réelle.
+À mesurer sur le build de production, avec l'API et la base lancées : accueil `/`, fiche domaine `/domaines/domaine/ia`, double diplôme `/double-diplome` et Atlas `/atlas`.
 
-| Page | Performance | Accessibilité | Bonnes pratiques | SEO |
-|---|---|---|---|---|
-| Accueil `/` | 96 | 100 | 100 | 100 |
-| Fiche domaine `/domaines/domaine/ia` | 96 | 100 | 100 | 100 |
-| Double diplôme `/double-diplome` | 88 | 100 | 100 | 100 |
-| Atlas `/atlas` | 88 | 100 | 100 | 100 |
-
-Pour refaire la mesure : Chrome, F12, onglet *Lighthouse*, mode *Navigation*, puis *Analyser*. La mesure en
+Pour faire la mesure : Chrome, F12, onglet *Lighthouse*, mode *Navigation*, puis *Analyser*. La mesure en
 navigation privée évite que les extensions faussent le résultat.
 
 ---

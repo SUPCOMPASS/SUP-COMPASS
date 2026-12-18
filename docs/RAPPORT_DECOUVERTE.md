@@ -208,7 +208,7 @@ flowchart TD
     E --> F["6. app.ts (backend) envoie /api vers contenu.routes.ts"]
     F --> G["7. contenu.controller.ts : liste('domaines')"]
     G --> H["8. contenu.service.ts : lister('domaines')"]
-    H --> I["9. catalogue.service.ts :<br/>SELECT * FROM domaine ORDER BY ordre<br/>(si le catalogue n'est pas déjà en mémoire)"]
+    H --> I["9. catalogue.requetes.ts :<br/>SELECT * FROM domaine ORDER BY ordre<br/>(si le catalogue n'est pas déjà en mémoire)"]
     I --> J["10. Réponse JSON : les 11 domaines"]
     J --> K["11. Le signal data.domaines change"]
     K --> L["12. domaines.html redessine la rosace<br/>(composant rosace-domaines)"]
@@ -227,7 +227,7 @@ Les étapes en détail :
    app.use('/api', contenuRoutes);
    ```
 4. **Dans le module `contenu`**, la demande traverse trois couches : la route, puis le contrôleur, puis le service.
-5. **`catalogue.service.ts`** lit d'un coup toutes les tables du contenu et assemble les objets que le front attend.
+5. **`catalogue.requetes.ts`** lit d'un coup toutes les tables du contenu, puis **`catalogue.service.ts`** assemble les objets que le front attend.
 6. **Retour dans le navigateur.** La page n'a rien à « rafraîchir » à la main : elle est branchée sur un **signal** (voir 4.5), et Angular la redessine tout seul.
 
 ### 2.4 Deuxième trajet : enregistrer un résultat de l'Atlas (avec un compte)
@@ -371,6 +371,7 @@ Commandes à retenir : `npm run db:up` (démarrer), `npm run db:down` (arrêter)
 003_utilisateurs_et_complements.sql
 004_maj_metiers_v41.sql
 005_photos_ecoles.sql
+006_maj_mobilite_v42.sql
 ```
 
 Elles s'appliquent dans l'ordre, une seule fois chacune. La base retient lesquelles sont passées dans la table `schema_migrations`.
@@ -476,7 +477,7 @@ Chaque composant a aussi son propre fichier `.css`, qui ne s'applique qu'à lui.
 
 ### 4.3 TypeScript : le comportement
 
-Le **TypeScript** décrit ce qui se passe : réagir à un clic, calculer un classement, appeler l'API. Ses **types** décrivent la forme des données. Exemple dans `frontend/src/app/core/models/models.ts` :
+Le **TypeScript** décrit ce qui se passe : réagir à un clic, calculer un classement, appeler l'API. Ses **types** décrivent la forme des données. Exemple dans `frontend/src/app/core/models/domaines.model.ts` (un fichier par thème, tous réexportés par `models.ts`) :
 
 ```ts
 export type Domaine = {
@@ -656,7 +657,7 @@ SUP-COMPASS/
 | `backend/.env` | Secrets et réglages locaux | À l'installation ; pour changer de port ou de base |
 | `docker-compose.yml` | La base dans Docker | Rarement (version de PostgreSQL, port) |
 | `frontend/src/app/app.routes.ts` | Adresses du site | Pour ajouter une page |
-| `frontend/src/app/core/models/models.ts` | Types des données | Quand l'API renvoie un nouveau champ |
+| `frontend/src/app/core/models/*.model.ts` | Types des données, un fichier par thème | Quand l'API renvoie un nouveau champ |
 | `frontend/src/app/core/services/data.service.ts` | Chargement du contenu | Pour charger une nouvelle liste |
 | `frontend/src/app/core/services/api.service.ts` | Tous les appels HTTP | Presque jamais |
 | `frontend/src/app/core/utils/matching.ts` | Calcul de compatibilité de l'Atlas et du quiz | Pour changer la méthode de classement |
@@ -665,7 +666,7 @@ SUP-COMPASS/
 | `backend/src/modules/<module>/<module>.routes.ts` | Adresses de l'API et validation | Pour ajouter ou modifier une route |
 | `backend/src/modules/<module>/<module>.service.ts` | SQL et règles | Pour changer ce qui est lu ou écrit |
 | `backend/src/modules/contenu/catalogue.service.ts` | Construction du contenu public | Quand une table de contenu change |
-| `backend/src/modules/admin/admin.ressources.ts` | Ce que l'admin peut modifier, et comment | Pour rendre un champ modifiable dans l'admin |
+| `backend/src/modules/admin/ressources/*.ts` | Ce que l'admin peut modifier, et comment (un fichier par ressource) | Pour rendre un champ modifiable dans l'admin |
 | `database/migrations/NNN_*.sql` | Structure de la base | **Jamais** une migration déjà appliquée : on ajoute un nouveau fichier |
 | `database/seeds/complements.sql` | Compléments au contenu | Pour corriger ou compléter le contenu de départ |
 | `backend/test/api.test.ts` | Tests de l'API | À chaque nouvelle route |
@@ -732,10 +733,10 @@ Le calcul du classement se fait **dans le navigateur** (`matching.ts`), pas sur 
 
 | | |
 |---|---|
-| Ce que tu vois | `/double-diplome` : les écoles partenaires avec leur photo. `/double-diplome/:id` : programmes, filières, calendrier, bourses, liens. |
-| Fichiers front | `features/double-diplome/pages/ecoles/`, `fiche-ecole/` ; `features/double-diplome/components/programme-bloc/` ; `shared/components/school-card/`, `ecole-visuel/` ; photos dans `frontend/public/assets/ecoles/` |
-| Routes API | `GET /ecoles`, `GET /programmes` |
-| Tables | `ecole`, `programme`, `filiere`, `filiere_domaine`, `programme_item`, `programme_calendrier`, `programme_bourse`, `programme_lien`, `programme_source`, `admission_historique` |
+| Ce que tu vois | `/double-diplome` : la frise « Quand candidater ? », les règles à connaître et une carte par programme. `/double-diplome/:id` : la fiche d'une école. `/double-diplome/programme/:id` : la fiche d'un programme (pastilles, conditions, étapes, documents, bourses, filières, calendrier du dernier appel). |
+| Fichiers front | `features/double-diplome/pages/ecoles/`, `fiche-ecole/`, `fiche-programme/` ; `features/double-diplome/components/programme-carte/`, `frise-appels/`, `regles-mobilite/` ; `core/utils/programmes.ts` ; `shared/components/ecole-visuel/` ; photos dans `frontend/public/assets/ecoles/` |
+| Routes API | `GET /ecoles`, `GET /ecoles/:id`, `GET /programmes`, `GET /programmes/:id`, `GET /mobilite/regles` |
+| Tables | `ecole`, `programme`, `filiere`, `filiere_domaine`, `programme_item`, `programme_calendrier`, `programme_bourse`, `programme_lien`, `programme_source`, `admission_historique`, `mobilite_regle`, `mobilite_flux` |
 
 ### 6.7 Glossaire et infobulles
 
@@ -763,7 +764,7 @@ Le calcul du classement se fait **dans le navigateur** (`matching.ts`), pas sur 
 | Ce que tu vois | `/admin` (réservé au rôle admin) : un onglet par type de contenu (domaines, combinaisons, métiers, parcours, écoles, programmes, glossaire) pour créer, modifier, supprimer ; un onglet des messages de contact |
 | Fichiers front | `features/admin/pages/admin-layout/`, `admin-section/` (formulaire générique), `admin-messages/` ; `core/guards/auth.guard.ts` (`adminGuard`) ; `DataService.save()` et `remove()` |
 | Routes API | `POST /admin/<ressource>`, `PUT /admin/<ressource>/:id`, `DELETE /admin/<ressource>/:id` ; `GET /admin/messages`, `PATCH`/`DELETE /admin/messages/:id` |
-| Fichiers API | `backend/src/modules/admin/` (`admin.ressources.ts` décrit chaque ressource modifiable) ; `messages.service.ts` |
+| Fichiers API | `backend/src/modules/admin/` (`ressources/` décrit chaque ressource modifiable, un fichier par ressource) ; `messages.service.ts` |
 | Tables | Les tables de contenu ci-dessus, et `message` |
 
 Le formulaire de contact (`/contact`, `features/pages-statiques/pages/contact/`) envoie `POST /messages`, qui écrit dans la table `message`. L'admin lit ensuite ces messages dans son onglet.
