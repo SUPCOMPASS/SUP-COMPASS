@@ -20,6 +20,8 @@ const SEMESTRES_TC = ['S1', 'S2', 'S3', 'S4'];
 const prio = (v: number) => (v >= 60 ? 3 : v >= 35 ? 2 : 1);
 /** Un nombre écrit en texte ('10') redevient un nombre ; sinon le texte est gardé ('1 ou 2'). */
 const nombreOuTexte = (v: string | null) => (v !== null && /^\d+$/.test(v) ? Number(v) : v);
+/** NUMERIC (renvoyé en texte par pg) devient un nombre ; null reste null. */
+const nombreOuNull = (v: string | null) => (v === null ? null : Number(v));
 const parOrdre = <T>(ordre: string[], cle: (x: T) => string) => (a: T, b: T) =>
   ordre.indexOf(cle(a)) - ordre.indexOf(cle(b));
 
@@ -30,7 +32,7 @@ async function requetes() {
     metierDomaines, metierSecteurs, scores, demandes, metierUes, metierOptions, combinaisons,
     combinaisonDomaines, combinaisonMetiers, ues, ees, eeDomaines, ueDomaines, options, optionDomaines,
     ecoles, programmes, filieres, filiereDomaines, items, calendriers, bourses, liens, sources,
-    admissions, parcours, glossaire, regions, secteurs, references,
+    admissions, parcours, glossaire, regions, secteurs, references, regles, flux,
   ] = await Promise.all([
     q('SELECT id, label, type, ordre FROM critere ORDER BY ordre'),
     q('SELECT id, domaine_id, label, court FROM ambition ORDER BY ordre'),
@@ -78,13 +80,15 @@ async function requetes() {
     q('SELECT id, nom FROM region'),
     q('SELECT id, nom FROM secteur ORDER BY id'),
     q('SELECT id, titre, url, fiabilite FROM source ORDER BY length(id), id'),
+    q('SELECT categorie, texte FROM mobilite_regle ORDER BY ordre'),
+    q('SELECT annee_universitaire, dd, mnd, bourses_nationales, bourses_autres FROM mobilite_flux ORDER BY annee_universitaire'),
   ]);
   return {
     criteres, ambitions, affirmations, echelle, parametres, domaines, sousDomaines, metiers,
     metierDomaines, metierSecteurs, scores, demandes, metierUes, metierOptions, combinaisons,
     combinaisonDomaines, combinaisonMetiers, ues, ees, eeDomaines, ueDomaines, options, optionDomaines,
     ecoles, programmes, filieres, filiereDomaines, items, calendriers, bourses, liens, sources,
-    admissions, parcours, glossaire, regions, secteurs, references,
+    admissions, parcours, glossaire, regions, secteurs, references, regles, flux,
   };
 }
 
@@ -299,6 +303,13 @@ async function construire() {
       ecoleId: p.ecole_id,
       id: p.id,
       domaines: [...new Set(filieres.flatMap((f) => f.domaines))].sort(parOrdre(DOMS, (x: string) => x)),
+      anneeReference: p.annee_reference,
+      periodeAppel: p.periode_appel,
+      /** Seuils sur 20, session principale. */
+      moyenneIndp1Min: nombreOuNull(p.moyenne_indp1_min),
+      moyenneS3Min: nombreOuNull(p.moyenne_s3_min),
+      toeicMin: p.toeic_min,
+      stageIngenieur: p.stage_ingenieur as 'obligatoire' | 'facultatif' | null,
       ...(p.regles_communes ? { eligibiliteCommune: true, etapesCommunes: true } : {}),
     };
   });
@@ -322,6 +333,27 @@ async function construire() {
         photoCredit: e.photo_credit ?? null,
       };
     });
+  // ---------------------------------------------------------------- règlement commun des mobilités
+  const reglesDe = (categorie: string) =>
+    t.regles.filter((r) => r.categorie === categorie).map((r) => r.texte as string);
+  const mobilite = {
+    eligibilite: reglesDe('eligibilite'),
+    regles: reglesDe('regle'),
+    etapes: reglesDe('etape'),
+    // Une bourse est rangée en une ligne « type — pour : règle ».
+    bourses: reglesDe('bourse').map((texte) => {
+      const m = /^(.+?) — (.+?) : (.+)$/.exec(texte);
+      return m ? { type: m[1]!, pour: m[2]!, regle: m[3]! } : { type: texte, pour: null, regle: null };
+    }),
+    flux: t.flux.map((f) => ({
+      annee: f.annee_universitaire,
+      dd: f.dd,
+      mnd: f.mnd,
+      total: f.dd + f.mnd,
+      boursesNationales: f.bourses_nationales,
+      boursesAutres: f.bourses_autres,
+    })),
+  };
   const toutesFilieres = programmes.flatMap((p) => p.filieres.map((f) => ({ programmeId: p.id, ...f })));
 
   // ---------------------------------------------------------------- domaines et sous-domaines
@@ -430,7 +462,7 @@ async function construire() {
 
   return {
     criteres, ambitions, quiz, parametres, regions, secteurs, glossaire, ues, ees, options,
-    metiers, ecoles, programmes, sousDomaines, domaines, combinaisons, parcours,
+    metiers, ecoles, programmes, sousDomaines, domaines, combinaisons, parcours, mobilite,
     /** Sources citées (titre, lien, fiabilité). */
     sources: t.references.map((s) => ({ id: s.id, titre: s.titre, url: s.url, fiabilite: s.fiabilite })),
   };

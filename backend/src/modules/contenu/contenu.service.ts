@@ -69,8 +69,19 @@ export async function chercherEcoles(type?: 'DD' | 'MND', domaine?: string) {
   );
 }
 
-export async function chercherProgrammes(ecole?: string, type?: 'DD' | 'MND') {
-  return (await catalogue()).programmes.filter((p) => (!ecole || p.ecoleId === ecole) && (!type || p.type === type));
+export type StageIngenieur = 'obligatoire' | 'facultatif';
+
+export async function chercherProgrammes(ecole?: string, type?: 'DD' | 'MND', stage?: StageIngenieur) {
+  return (await catalogue()).programmes.filter(
+    (p) => (!ecole || p.ecoleId === ecole) && (!type || p.type === type) && (!stage || p.stageIngenieur === stage),
+  );
+}
+
+/** Une école avec ses programmes (fiche école) ; undefined si elle n'existe pas. */
+export async function trouverEcole(id: string) {
+  const { ecoles, programmes } = await catalogue();
+  const ecole = ecoles.find((e) => e.id === id);
+  return ecole && { ...ecole, programmes: programmes.filter((p) => p.ecoleId === id) };
 }
 
 export async function chercherParcours(cible?: string) {

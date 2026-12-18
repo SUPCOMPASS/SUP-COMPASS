@@ -7,6 +7,7 @@ import {
   chercherParcours,
   chercherProgrammes,
   lister,
+  trouverEcole,
   sousDomaines,
   trouver,
   type CleAvecId,
@@ -44,10 +45,17 @@ export const ecoles: RequestHandler = async (_req, res) => {
   res.json(await chercherEcoles(type, domaine));
 };
 
-/** GET /api/programmes?ecole=&type= */
+/** GET /api/ecoles/:id : l'école et ses programmes. */
+export const ecole: RequestHandler = async (_req, res) => {
+  const element = await trouverEcole(res.locals['params'].id);
+  if (!element) throw introuvable('École introuvable.');
+  res.json(element);
+};
+
+/** GET /api/programmes?ecole=&type=&stage= */
 export const programmes: RequestHandler = async (_req, res) => {
-  const { ecole, type } = res.locals['query'];
-  res.json(await chercherProgrammes(ecole, type));
+  const { ecole, type, stage } = res.locals['query'];
+  res.json(await chercherProgrammes(ecole, type, stage));
 };
 
 /** GET /api/parcours?cible= */

@@ -68,6 +68,12 @@ describe('Santé et erreurs', () => {
 
 describe('Contenu public', () => {
   it('le catalogue reproduit les données de référence data/v4', async () => {
+    // Programmes : le calendrier est servi dans l'ordre des dates ; la base n'a qu'un indicateur
+    // « règlement commun » (regles_communes) là où la référence en distingue deux (éligibilité, étapes).
+    const programmeComparable = ({ eligibiliteCommune: _e, etapesCommunes: _t, calendrier, ...p }: { calendrier: { date: string }[] }) => ({
+      ...p,
+      calendrier: [...calendrier].sort((a, b) => a.date.localeCompare(b.date)),
+    });
     invaliderCatalogue();
     const c = await catalogue();
     const sansSource = (ues: Record<string, unknown>[]) => ues.map(({ source: _s, ...u }) => u);
@@ -87,6 +93,8 @@ describe('Contenu public', () => {
       ['parcours', parId(c.parcours), parId(ref('parcours'))],
       ['ecoles', parId(c.ecoles.map(({ rangMin: _a, rangMax: _b, deadline: _c, photo: _p, photoCredit: _pc, ...e }) => e)), parId(ref('ecoles'))],
       ['quiz', c.quiz, ref('quizAtlas')],
+      ['programmes', parId(c.programmes.map(programmeComparable)), parId(ref('programmes').map(programmeComparable))],
+      ['mobilite', c.mobilite, (({ eligibilite, regles, etapes, bourses, flux }) => ({ eligibilite, regles, etapes, bourses, flux }))(ref('mobiliteRegles'))],
     ];
     // Même ordre d'affichage que la référence.
     assert.deepEqual(c.metiers.map((m) => m.id), ref('metiers').map((m: { id: string }) => m.id));
@@ -155,7 +163,7 @@ describe('Contenu public', () => {
   it('GET /api/sources : lecture publique avec titres et liens', async () => {
     const res = await request(app).get('/api/sources');
     assert.equal(res.status, 200);
-    assert.equal(res.body.length, 53);
+    assert.equal(res.body.length, 64);
     assert.ok(res.body.find((s: { id: string; url: string }) => s.id === 'S46' && s.url.startsWith('http')));
   });
 
@@ -178,6 +186,48 @@ describe('Contenu public', () => {
     assert.deepEqual([tp.rangMin, tp.rangMax, tp.deadline], [1, 15, 'Février 2027']);
     const autre = res.body.find((e: { id: string }) => e.id === 'eurecom');
     assert.deepEqual([autre.rangMin, autre.rangMax, autre.deadline], [null, null, null]);
+  });
+
+  it('programmes v4.2 : seuils, TOEIC et stage d’été (ENSTA)', async () => {
+    const res = await request(app).get('/api/programmes/ensta-paris-mnd');
+    assert.equal(res.status, 200);
+    assert.equal(res.body.moyenneIndp1Min, 13.5);
+    assert.equal(res.body.moyenneS3Min, 13.25);
+    assert.equal(res.body.toeicMin, 750);
+    assert.equal(res.body.stageIngenieur, 'obligatoire');
+    assert.equal(res.body.anneeReference, '2026-2027');
+  });
+
+  it('programmes v4.2 : Trente dure 12 mois', async () => {
+    assert.equal((await request(app).get('/api/programmes/unitn-dd')).body.dureeMois, 12);
+  });
+
+  it('programmes v4.2 : INP Toulouse a 2 filières (TSFOC, IBDIOT)', async () => {
+    const res = await request(app).get('/api/programmes/inp-toulouse-mnd');
+    assert.deepEqual(res.body.filieres.map((f: { code: string }) => f.code).sort(), ['IBDIOT', 'TSFOC']);
+  });
+
+  it('GET /api/programmes?stage=facultatif : uniquement des doubles diplômes', async () => {
+    const res = await request(app).get('/api/programmes').query({ stage: 'facultatif' });
+    assert.equal(res.status, 200);
+    assert.ok(res.body.length > 0);
+    assert.ok(res.body.every((p: { type: string; stageIngenieur: string }) => p.type === 'DD' && p.stageIngenieur === 'facultatif'));
+    assert.equal((await request(app).get('/api/programmes').query({ stage: 'peut-etre' })).status, 400);
+  });
+
+  it('GET /api/ecoles/:id : l’école avec ses programmes (champs v4.2 compris)', async () => {
+    const res = await request(app).get('/api/ecoles/ensta-paris');
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.body.programmes.map((p: { id: string }) => p.id), ['ensta-paris-mnd']);
+    assert.equal(res.body.programmes[0].toeicMin, 750);
+  });
+
+  it('GET /api/mobilite/regles : règlement commun, avec les règles d’exclusion', async () => {
+    const res = await request(app).get('/api/mobilite/regles');
+    assert.equal(res.status, 200);
+    assert.ok(res.body.regles.some((r: string) => r.startsWith('Un dossier incomplet')));
+    assert.ok(res.body.regles.some((r: string) => r.startsWith('Un désistement')));
+    assert.equal(res.body.bourses[0].type, 'MESRS (nationale)');
   });
 
   it('quiz : 16 affirmations, 11 ambitions, échelle 0-1-3-4-5', async () => {
@@ -300,6 +350,30 @@ describe('Administration', () => {
 
     assert.equal((await request(app).delete('/api/admin/ecoles/ecole-test').set(auth)).status, 204);
     assert.equal((await request(app).get('/api/ecoles/ecole-test')).status, 404);
+  });
+
+  it('programmes : les 6 champs v4.2 sont modifiables et validés', async () => {
+    const auth = { Authorization: `Bearer ${await connecter(env.ADMIN_EMAIL!, env.ADMIN_PASSWORD!)}` };
+    const programme = {
+      id: 'programme-test', ecoleId: 'eurecom', type: 'DD', intitule: 'Programme test',
+      anneeReference: '2026-2027', periodeAppel: 'Mi-mars', moyenneIndp1Min: 12.75, moyenneS3Min: 13, toeicMin: 800, stageIngenieur: 'facultatif',
+    };
+    const cree = await request(app).post('/api/admin/programmes').set(auth).send(programme);
+    assert.equal(cree.status, 201, JSON.stringify(cree.body));
+    const publique = (await request(app).get('/api/programmes/programme-test')).body;
+    assert.deepEqual(
+      [publique.anneeReference, publique.periodeAppel, publique.moyenneIndp1Min, publique.moyenneS3Min, publique.toeicMin, publique.stageIngenieur],
+      ['2026-2027', 'Mi-mars', 12.75, 13, 800, 'facultatif'],
+    );
+    for (const invalide of [{ moyenneIndp1Min: 21 }, { moyenneS3Min: -1 }, { toeicMin: 991 }, { stageIngenieur: 'parfois' }, { anneeReference: '2026' }]) {
+      const res = await request(app).put('/api/admin/programmes/programme-test').set(auth).send({ ...programme, ...invalide });
+      assert.equal(res.status, 400, JSON.stringify(invalide));
+    }
+    const vide = await request(app).put('/api/admin/programmes/programme-test').set(auth)
+      .send({ ...programme, moyenneIndp1Min: null, toeicMin: null, stageIngenieur: '' });
+    assert.equal(vide.status, 200);
+    assert.deepEqual([vide.body.moyenneIndp1Min, vide.body.toeicMin, vide.body.stageIngenieur], [null, null, null]);
+    assert.equal((await request(app).delete('/api/admin/programmes/programme-test').set(auth)).status, 204);
   });
 
   it('métiers : modification des niveaux reprise dans les niveaux du domaine', async () => {

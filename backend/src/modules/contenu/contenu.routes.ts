@@ -1,7 +1,7 @@
 import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
 import { valider } from '../../middlewares/valider.js';
-import { detail, ecoles, liste, listeSousDomaines, metiers, parcours, programmes } from './contenu.controller.js';
+import { detail, ecole, ecoles, liste, listeSousDomaines, metiers, parcours, programmes } from './contenu.controller.js';
 import { TRIS } from './contenu.service.js';
 
 /** /api : contenu public en lecture (domaines, métiers, écoles, quiz…). */
@@ -46,8 +46,14 @@ contenuRoutes.get('/metiers/:id', id, detail('metiers', 'Métier'));
 
 // ---------------------------------------------------------------- écoles et programmes
 contenuRoutes.get('/ecoles', valider({ query: z.object({ type: typeProgramme, domaine: texte }) }), ecoles);
-contenuRoutes.get('/ecoles/:id', id, detail('ecoles', 'École'));
-contenuRoutes.get('/programmes', valider({ query: z.object({ ecole: texte, type: typeProgramme }) }), programmes);
+contenuRoutes.get('/ecoles/:id', id, ecole);
+contenuRoutes.get(
+  '/programmes',
+  valider({
+    query: z.object({ ecole: texte, type: typeProgramme, stage: z.enum(['obligatoire', 'facultatif']).optional() }),
+  }),
+  programmes,
+);
 contenuRoutes.get('/programmes/:id', id, detail('programmes', 'Programme'));
 
 // ---------------------------------------------------------------- Atlas, quiz, plan d'études, référentiels
@@ -66,3 +72,6 @@ for (const cle of [
   contenuRoutes.get(`/${cle}`, liste(cle));
 }
 contenuRoutes.get('/parcours', valider({ query: z.object({ cible: texte }) }), parcours);
+
+// ---------------------------------------------------------------- règlement commun des mobilités
+contenuRoutes.get('/mobilite/regles', liste('mobilite'));
