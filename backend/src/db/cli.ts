@@ -25,7 +25,9 @@ export async function executer(commande: string, client: pg.ClientBase): Promise
   switch (commande) {
     case 'migrate': {
       const n = await migrer(client);
-      console.info(n ? `${n} migration(s) appliquée(s).` : 'Base à jour, aucune migration à appliquer.');
+      console.info(
+        n ? `${n} migration(s) appliquée(s).` : 'Base à jour, aucune migration à appliquer.',
+      );
       return;
     }
     case 'seed':
@@ -43,7 +45,8 @@ export async function executer(commande: string, client: pg.ClientBase): Promise
       await seedComptes(client);
       return;
     case 'reset':
-      if (estProduction) throw new Error('db:reset est interdit en production (NODE_ENV=production).');
+      if (estProduction)
+        throw new Error('db:reset est interdit en production (NODE_ENV=production).');
       await client.query('DROP SCHEMA public CASCADE');
       await client.query('CREATE SCHEMA public');
       console.info('  ✓ base vidée');

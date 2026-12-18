@@ -18,13 +18,16 @@ const MIGRATIONS = path.join(DOSSIER_DATABASE, 'migrations');
 
 /** Identifiants des métiers, dans l'ordre de l'INSERT INTO metier d'une mise à jour (vide s'il n'y en a pas). */
 function ordreDesMetiers(sql: string): string[] {
-  const bloc = /^INSERT INTO metier \([^)]*\) VALUES\s*\n([\s\S]*?)^ON CONFLICT/m.exec(sql)?.[1] ?? '';
+  const bloc =
+    /^INSERT INTO metier \([^)]*\) VALUES\s*\n([\s\S]*?)^ON CONFLICT/m.exec(sql)?.[1] ?? '';
   return [...bloc.matchAll(/^\s*\('([^']+)'/gm)].map((m) => m[1]!);
 }
 
 async function lireMisesAJour(): Promise<string[]> {
   const fichiers = (await readdir(MIGRATIONS)).filter((f) => MISE_A_JOUR_CONTENU.test(f)).sort();
-  return Promise.all(fichiers.map(async (f) => sansTransaction(await readFile(path.join(MIGRATIONS, f), 'utf8'))));
+  return Promise.all(
+    fichiers.map(async (f) => sansTransaction(await readFile(path.join(MIGRATIONS, f), 'utf8'))),
+  );
 }
 
 /** Retire le BEGIN; / COMMIT; du fichier : le seed s'exécute dans notre propre transaction. */
@@ -42,7 +45,12 @@ type Reference = { table: string; condition: string };
  * Pour chacune : la condition SQL qui garde une ligne seulement si ce qu'elle référence existe encore.
  */
 async function tablesDependantes(client: pg.ClientBase, contenu: string[]): Promise<Reference[]> {
-  const { rows } = await client.query<{ table: string; ref: string; cols: string[]; refcols: string[] }>(
+  const { rows } = await client.query<{
+    table: string;
+    ref: string;
+    cols: string[];
+    refcols: string[];
+  }>(
     `SELECT c.conrelid::regclass::text AS table, c.confrelid::regclass::text AS ref,
             ARRAY(SELECT attname FROM pg_attribute WHERE attrelid = c.conrelid AND attnum = ANY (c.conkey))::text[] AS cols,
             ARRAY(SELECT attname FROM pg_attribute WHERE attrelid = c.confrelid AND attnum = ANY (c.confkey))::text[] AS refcols
@@ -78,14 +86,20 @@ export async function seedContenu(client: pg.ClientBase, log = console.info): Pr
   const complements = await readFile(path.join(SEEDS, FICHIER_COMPLEMENTS), 'utf8');
   const misesAJour = await lireMisesAJour();
   const tables = [
-    ...new Set([...tablesInserees(contenu), ...misesAJour.flatMap(tablesInserees), ...tablesInserees(complements)]),
+    ...new Set([
+      ...tablesInserees(contenu),
+      ...misesAJour.flatMap(tablesInserees),
+      ...tablesInserees(complements),
+    ]),
   ];
 
   await client.query('BEGIN');
   try {
     const dependantes = await tablesDependantes(client, tables);
     for (const d of dependantes) {
-      await client.query(`CREATE TEMP TABLE "_sauve_${d.table}" ON COMMIT DROP AS SELECT * FROM ${d.table}`);
+      await client.query(
+        `CREATE TEMP TABLE "_sauve_${d.table}" ON COMMIT DROP AS SELECT * FROM ${d.table}`,
+      );
     }
     await client.query(
       `CREATE TEMP TABLE _sauve_ecole ON COMMIT DROP AS
@@ -104,7 +118,10 @@ export async function seedContenu(client: pg.ClientBase, log = console.info): Pr
     await client.query(complements);
     // Ordre d'affichage des métiers : celui de la dernière mise à jour qui les liste (la position
     // physique des lignes, utilisée par les compléments, n'est pas garantie après un UPDATE).
-    const ordre = misesAJour.map(ordreDesMetiers).filter((ids) => ids.length).at(-1);
+    const ordre = misesAJour
+      .map(ordreDesMetiers)
+      .filter((ids) => ids.length)
+      .at(-1);
     if (ordre) {
       await client.query(
         `UPDATE metier m SET ordre = x.n FROM unnest($1::text[]) WITH ORDINALITY AS x(id, n) WHERE x.id = m.id`,
@@ -135,7 +152,12 @@ export async function seedComptes(client: pg.ClientBase, log = console.info): Pr
        ON CONFLICT (email) DO UPDATE
          SET first_name = EXCLUDED.first_name, last_name = EXCLUDED.last_name,
              password_hash = EXCLUDED.password_hash, role = 'admin'`,
-      [env.ADMIN_PRENOM, env.ADMIN_NOM, env.ADMIN_EMAIL.toLowerCase(), await hacherMotDePasse(env.ADMIN_PASSWORD)],
+      [
+        env.ADMIN_PRENOM,
+        env.ADMIN_NOM,
+        env.ADMIN_EMAIL.toLowerCase(),
+        await hacherMotDePasse(env.ADMIN_PASSWORD),
+      ],
     );
     log(`  ✓ compte admin ${env.ADMIN_EMAIL}`);
   } else {

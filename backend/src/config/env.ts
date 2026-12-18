@@ -33,7 +33,10 @@ const schema = z.object({
 
   /** Compte administrateur créé ou mis à jour par `npm run db:seed`. */
   ADMIN_EMAIL: z.email().optional(),
-  ADMIN_PASSWORD: z.string().min(12, 'ADMIN_PASSWORD doit contenir au moins 12 caractères.').optional(),
+  ADMIN_PASSWORD: z
+    .string()
+    .min(12, 'ADMIN_PASSWORD doit contenir au moins 12 caractères.')
+    .optional(),
   ADMIN_PRENOM: z.string().default('Admin'),
   ADMIN_NOM: z.string().default("SUP'COMPASS"),
 

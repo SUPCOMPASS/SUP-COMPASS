@@ -28,7 +28,10 @@ export async function listerMessages() {
 
 /** Marque un message comme lu ou non lu ; undefined s'il n'existe pas. */
 export async function marquerLu(id: string, lu: boolean) {
-  const { rows } = await pool.query(`UPDATE message SET lu = $2 WHERE id = $1 RETURNING ${COLONNES}`, [id, lu]);
+  const { rows } = await pool.query(
+    `UPDATE message SET lu = $2 WHERE id = $1 RETURNING ${COLONNES}`,
+    [id, lu],
+  );
   return rows[0];
 }
 

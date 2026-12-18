@@ -4,7 +4,9 @@ import { HttpError } from '../utils/http-error.js';
 
 /** Route inconnue → 404 JSON (jamais la page HTML d'Express). */
 export const routeInconnue: RequestHandler = (req, res) => {
-  res.status(404).json({ erreur: 'ROUTE_INCONNUE', message: `Route inconnue : ${req.method} ${req.path}` });
+  res
+    .status(404)
+    .json({ erreur: 'ROUTE_INCONNUE', message: `Route inconnue : ${req.method} ${req.path}` });
 };
 
 /** Codes d'erreur PostgreSQL traduits en réponses compréhensibles. */
@@ -15,11 +17,19 @@ const ERREURS_PG: Record<string, { status: number; erreur: string; message: stri
     erreur: 'CONFLIT',
     message: 'Cet élément est lié à d’autres données (référence manquante ou encore utilisée).',
   },
-  '23514': { status: 400, erreur: 'VALIDATION', message: 'Une valeur ne respecte pas les règles de la base.' },
+  '23514': {
+    status: 400,
+    erreur: 'VALIDATION',
+    message: 'Une valeur ne respecte pas les règles de la base.',
+  },
   '23502': { status: 400, erreur: 'VALIDATION', message: 'Un champ obligatoire est manquant.' },
   '22P02': { status: 400, erreur: 'VALIDATION', message: 'Une valeur a un format invalide.' },
   '22001': { status: 400, erreur: 'VALIDATION', message: 'Un texte est trop long.' },
-  '57014': { status: 503, erreur: 'BASE_LENTE', message: 'La base de données a mis trop de temps à répondre.' },
+  '57014': {
+    status: 503,
+    erreur: 'BASE_LENTE',
+    message: 'La base de données a mis trop de temps à répondre.',
+  },
 };
 
 const CONNEXION_IMPOSSIBLE = ['ECONNREFUSED', 'ENOTFOUND', 'ETIMEDOUT', '57P01', '57P03'];
@@ -40,11 +50,15 @@ export const gestionErreurs: ErrorRequestHandler = (error, _req, res, _next) => 
 
   // JSON mal formé ou trop gros (body-parser d'Express).
   if (error?.type === 'entity.parse.failed') {
-    res.status(400).json({ erreur: 'VALIDATION', message: 'Le corps de la requête n’est pas un JSON valide.' });
+    res
+      .status(400)
+      .json({ erreur: 'VALIDATION', message: 'Le corps de la requête n’est pas un JSON valide.' });
     return;
   }
   if (error?.type === 'entity.too.large') {
-    res.status(413).json({ erreur: 'TROP_GROS', message: 'Les données envoyées sont trop volumineuses.' });
+    res
+      .status(413)
+      .json({ erreur: 'TROP_GROS', message: 'Les données envoyées sont trop volumineuses.' });
     return;
   }
 
@@ -55,7 +69,9 @@ export const gestionErreurs: ErrorRequestHandler = (error, _req, res, _next) => 
     return;
   }
   if (CONNEXION_IMPOSSIBLE.includes(code)) {
-    res.status(503).json({ erreur: 'BASE_INDISPONIBLE', message: 'La base de données est indisponible.' });
+    res
+      .status(503)
+      .json({ erreur: 'BASE_INDISPONIBLE', message: 'La base de données est indisponible.' });
     return;
   }
 

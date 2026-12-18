@@ -22,17 +22,54 @@ const prio = (v: number) => (v >= 60 ? 3 : v >= 35 ? 2 : 1);
 const nombreOuTexte = (v: string | null) => (v !== null && /^\d+$/.test(v) ? Number(v) : v);
 /** NUMERIC (renvoyé en texte par pg) devient un nombre ; null reste null. */
 const nombreOuNull = (v: string | null) => (v === null ? null : Number(v));
-const parOrdre = <T>(ordre: string[], cle: (x: T) => string) => (a: T, b: T) =>
-  ordre.indexOf(cle(a)) - ordre.indexOf(cle(b));
+const parOrdre =
+  <T>(ordre: string[], cle: (x: T) => string) =>
+  (a: T, b: T) =>
+    ordre.indexOf(cle(a)) - ordre.indexOf(cle(b));
 
 async function requetes() {
   const q = (sql: string) => pool.query(sql).then((r) => r.rows as Ligne[]);
   const [
-    criteres, ambitions, affirmations, echelle, parametres, domaines, sousDomaines, metiers,
-    metierDomaines, metierSecteurs, scores, demandes, metierUes, metierOptions, combinaisons,
-    combinaisonDomaines, combinaisonMetiers, ues, ees, eeDomaines, ueDomaines, options, optionDomaines,
-    ecoles, programmes, filieres, filiereDomaines, items, calendriers, bourses, liens, sources,
-    admissions, parcours, glossaire, regions, secteurs, references, regles, flux,
+    criteres,
+    ambitions,
+    affirmations,
+    echelle,
+    parametres,
+    domaines,
+    sousDomaines,
+    metiers,
+    metierDomaines,
+    metierSecteurs,
+    scores,
+    demandes,
+    metierUes,
+    metierOptions,
+    combinaisons,
+    combinaisonDomaines,
+    combinaisonMetiers,
+    ues,
+    ees,
+    eeDomaines,
+    ueDomaines,
+    options,
+    optionDomaines,
+    ecoles,
+    programmes,
+    filieres,
+    filiereDomaines,
+    items,
+    calendriers,
+    bourses,
+    liens,
+    sources,
+    admissions,
+    parcours,
+    glossaire,
+    regions,
+    secteurs,
+    references,
+    regles,
+    flux,
   ] = await Promise.all([
     q('SELECT id, label, type, ordre FROM critere ORDER BY ordre'),
     q('SELECT id, domaine_id, label, court FROM ambition ORDER BY ordre'),
@@ -40,7 +77,9 @@ async function requetes() {
     q('SELECT valeur, label FROM quiz_echelle ORDER BY ordre'),
     q('SELECT cle, valeur, description FROM parametre ORDER BY cle'),
     q('SELECT * FROM domaine ORDER BY ordre'),
-    q(`SELECT sd.* FROM sous_domaine sd JOIN domaine d ON d.id = sd.domaine_id ORDER BY d.ordre, sd.ordre`),
+    q(
+      `SELECT sd.* FROM sous_domaine sd JOIN domaine d ON d.id = sd.domaine_id ORDER BY d.ordre, sd.ordre`,
+    ),
     q(`SELECT m.*, sd.domaine_id, i.libelle AS isco_libelle, i.verifie AS isco_verifie
          FROM metier m JOIN sous_domaine sd ON sd.id = m.sous_domaine_id
          JOIN domaine d ON d.id = sd.domaine_id
@@ -48,12 +87,16 @@ async function requetes() {
         ORDER BY d.ordre, sd.ordre, m.ordre NULLS LAST, m.nom`),
     q('SELECT metier_id, domaine_id FROM metier_domaine ORDER BY metier_id, rang'),
     q('SELECT metier_id, secteur_id FROM metier_secteur ORDER BY metier_id, secteur_id'),
-    q('SELECT metier_id, augmentation, tendance, exposition, risque, avenir, debutants, justification FROM v_score_courant'),
+    q(
+      'SELECT metier_id, augmentation, tendance, exposition, risque, avenir, debutants, justification FROM v_score_courant',
+    ),
     q(`SELECT metier_id, region_id, horizon, niveau FROM demande_metier
         WHERE version = (SELECT version FROM modele_score ORDER BY publie_le DESC, version DESC LIMIT 1)`),
     q(`SELECT mu.metier_id, mu.ue_code, mu.score FROM metier_ue mu JOIN ue u ON u.code = mu.ue_code
         ORDER BY mu.metier_id, mu.score DESC, u.ordre NULLS LAST, u.code`),
-    q('SELECT metier_id, option_sigle, score FROM metier_option ORDER BY metier_id, score DESC, option_sigle'),
+    q(
+      'SELECT metier_id, option_sigle, score FROM metier_option ORDER BY metier_id, score DESC, option_sigle',
+    ),
     q('SELECT * FROM combinaison ORDER BY id'),
     q('SELECT combinaison_id, domaine_id FROM combinaison_domaine'),
     q('SELECT combinaison_id, metier_id FROM combinaison_metier'),
@@ -68,7 +111,9 @@ async function requetes() {
     q('SELECT *, trim(type) AS type FROM programme ORDER BY ordre NULLS LAST, id'),
     q('SELECT * FROM filiere ORDER BY id'),
     q('SELECT filiere_id, domaine_id FROM filiere_domaine'),
-    q('SELECT programme_id, categorie, texte FROM programme_item ORDER BY programme_id, categorie, ordre'),
+    q(
+      'SELECT programme_id, categorie, texte FROM programme_item ORDER BY programme_id, categorie, ordre',
+    ),
     q(`SELECT programme_id, etape, to_char(date_limite, 'YYYY-MM-DD') AS date FROM programme_calendrier
         ORDER BY programme_id, date_limite, etape`),
     q('SELECT programme_id, type, detail FROM programme_bourse'),
@@ -81,14 +126,51 @@ async function requetes() {
     q('SELECT id, nom FROM secteur ORDER BY id'),
     q('SELECT id, titre, url, fiabilite FROM source ORDER BY length(id), id'),
     q('SELECT categorie, texte FROM mobilite_regle ORDER BY ordre'),
-    q('SELECT annee_universitaire, dd, mnd, bourses_nationales, bourses_autres FROM mobilite_flux ORDER BY annee_universitaire'),
+    q(
+      'SELECT annee_universitaire, dd, mnd, bourses_nationales, bourses_autres FROM mobilite_flux ORDER BY annee_universitaire',
+    ),
   ]);
   return {
-    criteres, ambitions, affirmations, echelle, parametres, domaines, sousDomaines, metiers,
-    metierDomaines, metierSecteurs, scores, demandes, metierUes, metierOptions, combinaisons,
-    combinaisonDomaines, combinaisonMetiers, ues, ees, eeDomaines, ueDomaines, options, optionDomaines,
-    ecoles, programmes, filieres, filiereDomaines, items, calendriers, bourses, liens, sources,
-    admissions, parcours, glossaire, regions, secteurs, references, regles, flux,
+    criteres,
+    ambitions,
+    affirmations,
+    echelle,
+    parametres,
+    domaines,
+    sousDomaines,
+    metiers,
+    metierDomaines,
+    metierSecteurs,
+    scores,
+    demandes,
+    metierUes,
+    metierOptions,
+    combinaisons,
+    combinaisonDomaines,
+    combinaisonMetiers,
+    ues,
+    ees,
+    eeDomaines,
+    ueDomaines,
+    options,
+    optionDomaines,
+    ecoles,
+    programmes,
+    filieres,
+    filiereDomaines,
+    items,
+    calendriers,
+    bourses,
+    liens,
+    sources,
+    admissions,
+    parcours,
+    glossaire,
+    regions,
+    secteurs,
+    references,
+    regles,
+    flux,
   };
 }
 
@@ -109,7 +191,12 @@ async function construire() {
   const valeurParametre = (cle: string) => t.parametres.find((p) => p.cle === cle)?.valeur?.v;
 
   // ---------------------------------------------------------------- référentiels
-  const criteres = t.criteres.map((c) => ({ id: c.id, label: c.label, type: c.type, ordre: c.ordre }));
+  const criteres = t.criteres.map((c) => ({
+    id: c.id,
+    label: c.label,
+    type: c.type,
+    ordre: c.ordre,
+  }));
   const ambitions = t.ambitions.map((a) => ({
     id: a.id,
     domaineId: a.domaine_id,
@@ -121,12 +208,23 @@ async function construire() {
     titre: 'Atlas des compétences',
     echelle: t.echelle.map((e) => ({ valeur: e.valeur, label: e.label })),
     methode: valeurParametre('atlas_calcul') ?? '',
-    affirmations: t.affirmations.map((a) => ({ id: a.id, critere: a.critere_id, texte: a.texte, ordre: a.ordre })),
+    affirmations: t.affirmations.map((a) => ({
+      id: a.id,
+      critere: a.critere_id,
+      texte: a.texte,
+      ordre: a.ordre,
+    })),
     ambitions: { ...(valeurParametre('quiz_ecran_ambitions') ?? {}), items: ambitions },
     poidsAmbitions: valeurParametre('atlas_poids_ambitions') ?? 0.5,
   };
-  const parametres = t.parametres.map((p) => ({ cle: p.cle, valeur: p.valeur?.v, description: p.description }));
-  const regions = [...t.regions].sort(parOrdre(ordreRegions, (r: Ligne) => r.id)).map((r) => ({ id: r.id, nom: r.nom }));
+  const parametres = t.parametres.map((p) => ({
+    cle: p.cle,
+    valeur: p.valeur?.v,
+    description: p.description,
+  }));
+  const regions = [...t.regions]
+    .sort(parOrdre(ordreRegions, (r: Ligne) => r.id))
+    .map((r) => ({ id: r.id, nom: r.nom }));
   const secteurs = t.secteurs.map((s) => ({ id: s.id, nom: s.nom }));
   const glossaire = t.glossaire.map((g) => ({
     id: g.id,
@@ -171,7 +269,11 @@ async function construire() {
     periode: e.periode,
     coef: e.coef,
     evaluation: evaluation(e),
-    domaines: Object.fromEntries((eeDom.get(e.id) ?? []).sort(parOrdre(DOMS, (x: Ligne) => x.domaine_id)).map((x) => [x.domaine_id, x.poids])),
+    domaines: Object.fromEntries(
+      (eeDom.get(e.id) ?? [])
+        .sort(parOrdre(DOMS, (x: Ligne) => x.domaine_id))
+        .map((x) => [x.domaine_id, x.poids]),
+    ),
   }));
   const adequation = new Map<string, Record<string, number>>();
   for (const o of t.options) adequation.set(o.sigle, Object.fromEntries(DOMS.map((d) => [d, 0])));
@@ -182,7 +284,10 @@ async function construire() {
       id: o.sigle.toLowerCase(),
       sigle: o.sigle,
       nom: o.nom,
-      ues: [...ues.filter((u) => u.type === 'option' && u.parcours === o.sigle).map((u) => u.code), 'PRJ05'],
+      ues: [
+        ...ues.filter((u) => u.type === 'option' && u.parcours === o.sigle).map((u) => u.code),
+        'PRJ05',
+      ],
       adequation: fit,
       domainesPrincipaux: Object.entries(fit)
         .filter(([, v]) => v >= 25)
@@ -190,7 +295,9 @@ async function construire() {
         .map(([d]) => d),
     };
   });
-  const tcUes = ues.filter((u) => SEMESTRES_TC.includes(u.semestre) && u.parent === null && TC_TYPES.includes(u.type));
+  const tcUes = ues.filter(
+    (u) => SEMESTRES_TC.includes(u.semestre) && u.parent === null && TC_TYPES.includes(u.type),
+  );
 
   // ---------------------------------------------------------------- métiers
   const domainesDuMetier = grouper(t.metierDomaines, 'metier_id');
@@ -204,9 +311,14 @@ async function construire() {
     .filter((m) => scoreDuMetier.has(m.id))
     .map((m) => {
       const s = scoreDuMetier.get(m.id)!;
-      const demande = { '2030': {} as Record<string, Niveau>, actuelle: {} as Record<string, Niveau> };
-      for (const d of demandeDuMetier.get(m.id) ?? []) demande[d.horizon as '2030' | 'actuelle'][d.region_id] = d.niveau;
-      const trier = (x: Record<string, Niveau>) => Object.fromEntries(REGIONS.map((r) => [r, x[r]]));
+      const demande = {
+        '2030': {} as Record<string, Niveau>,
+        actuelle: {} as Record<string, Niveau>,
+      };
+      for (const d of demandeDuMetier.get(m.id) ?? [])
+        demande[d.horizon as '2030' | 'actuelle'][d.region_id] = d.niveau;
+      const trier = (x: Record<string, Niveau>) =>
+        Object.fromEntries(REGIONS.map((r) => [r, x[r]]));
       const domaines = (domainesDuMetier.get(m.id) ?? []).map((x) => x.domaine_id);
       return {
         id: m.id,
@@ -269,7 +381,8 @@ async function construire() {
       description: f.description,
       id: f.id,
     }));
-    const items = (cat: string) => (itemsDe.get(p.id) ?? []).filter((i) => i.categorie === cat).map((i) => i.texte);
+    const items = (cat: string) =>
+      (itemsDe.get(p.id) ?? []).filter((i) => i.categorie === cat).map((i) => i.texte);
     return {
       type: p.type,
       intitule: p.intitule,
@@ -302,7 +415,9 @@ async function construire() {
       notes: p.notes,
       ecoleId: p.ecole_id,
       id: p.id,
-      domaines: [...new Set(filieres.flatMap((f) => f.domaines))].sort(parOrdre(DOMS, (x: string) => x)),
+      domaines: [...new Set(filieres.flatMap((f) => f.domaines))].sort(
+        parOrdre(DOMS, (x: string) => x),
+      ),
       anneeReference: p.annee_reference,
       periodeAppel: p.periode_appel,
       /** Seuils sur 20, session principale. */
@@ -314,25 +429,26 @@ async function construire() {
     };
   });
   const programmesDe = grouper(programmes as unknown as Ligne[], 'ecoleId');
-  const ecoles = t.ecoles
-    .map((e) => {
-      const ps = programmesDe.get(e.id) ?? [];
-      return {
-        id: e.id,
-        nom: e.nom,
-        pays: e.pays,
-        ville: e.ville,
-        siteWeb: e.site_web,
-        miseAJour: e.mis_a_jour,
-        types: (['DD', 'MND'] as const).filter((ty) => ps.some((p) => p['type'] === ty)),
-        domaines: [...new Set(ps.flatMap((p) => p['domaines'] as string[]))].sort(parOrdre(DOMS, (x: string) => x)),
-        rangMin: e.rang_min,
-        rangMax: e.rang_max,
-        deadline: e.deadline,
-        photo: e.photo ?? null,
-        photoCredit: e.photo_credit ?? null,
-      };
-    });
+  const ecoles = t.ecoles.map((e) => {
+    const ps = programmesDe.get(e.id) ?? [];
+    return {
+      id: e.id,
+      nom: e.nom,
+      pays: e.pays,
+      ville: e.ville,
+      siteWeb: e.site_web,
+      miseAJour: e.mis_a_jour,
+      types: (['DD', 'MND'] as const).filter((ty) => ps.some((p) => p['type'] === ty)),
+      domaines: [...new Set(ps.flatMap((p) => p['domaines'] as string[]))].sort(
+        parOrdre(DOMS, (x: string) => x),
+      ),
+      rangMin: e.rang_min,
+      rangMax: e.rang_max,
+      deadline: e.deadline,
+      photo: e.photo ?? null,
+      photoCredit: e.photo_credit ?? null,
+    };
+  });
   // ---------------------------------------------------------------- règlement commun des mobilités
   const reglesDe = (categorie: string) =>
     t.regles.filter((r) => r.categorie === categorie).map((r) => r.texte as string);
@@ -343,7 +459,9 @@ async function construire() {
     // Une bourse est rangée en une ligne « type — pour : règle ».
     bourses: reglesDe('bourse').map((texte) => {
       const m = /^(.+?) — (.+?) : (.+)$/.exec(texte);
-      return m ? { type: m[1]!, pour: m[2]!, regle: m[3]! } : { type: texte, pour: null, regle: null };
+      return m
+        ? { type: m[1]!, pour: m[2]!, regle: m[3]! }
+        : { type: texte, pour: null, regle: null };
     }),
     flux: t.flux.map((f) => ({
       annee: f.annee_universitaire,
@@ -354,19 +472,31 @@ async function construire() {
       boursesAutres: f.bourses_autres,
     })),
   };
-  const toutesFilieres = programmes.flatMap((p) => p.filieres.map((f) => ({ programmeId: p.id, ...f })));
+  const toutesFilieres = programmes.flatMap((p) =>
+    p.filieres.map((f) => ({ programmeId: p.id, ...f })),
+  );
 
   // ---------------------------------------------------------------- domaines et sous-domaines
   const sousDomaines = t.sousDomaines.map((s) => {
     const ids = metiers.filter((m) => m.sousDomaine === s.id).map((m) => m.id);
-    return { id: s.id, domaineId: s.domaine_id, nom: s.nom, ordre: s.ordre, metiers: ids, niveaux: niveauxDe(ids) };
+    return {
+      id: s.id,
+      domaineId: s.domaine_id,
+      nom: s.nom,
+      ordre: s.ordre,
+      metiers: ids,
+      niveaux: niveauxDe(ids),
+    };
   });
 
   const domaines = t.domaines.map((d) => {
     const sds = sousDomaines.filter((s) => s.domaineId === d.id);
     const ids = sds.flatMap((s) => s.metiers);
     const ueCritiques = [...tcUes]
-      .sort((a, b) => b.correlation[d.id]! - a.correlation[d.id]! || a.semestre.localeCompare(b.semestre))
+      .sort(
+        (a, b) =>
+          b.correlation[d.id]! - a.correlation[d.id]! || a.semestre.localeCompare(b.semestre),
+      )
       .filter((u) => u.correlation[d.id]! >= 20)
       .slice(0, 6)
       .map((u) => ({
@@ -400,7 +530,11 @@ async function construire() {
       niveaux: niveauxDe(ids),
       ueCritiques,
       eeCles: ees
-        .filter((e) => SEMESTRES_TC.includes(ueParCode.get(e.ueCode)?.semestre ?? '') && (e.domaines[d.id] ?? 0) >= 3)
+        .filter(
+          (e) =>
+            SEMESTRES_TC.includes(ueParCode.get(e.ueCode)?.semestre ?? '') &&
+            (e.domaines[d.id] ?? 0) >= 3,
+        )
         .map((e) => ({ id: e.id, intitule: e.intitule, ueCode: e.ueCode })),
       optionsSupcom: [...options]
         .sort((a, b) => b.adequation[d.id]! - a.adequation[d.id]!)
@@ -413,7 +547,9 @@ async function construire() {
           ecoleId: p.ecoleId,
           filieres: p.filieres.filter((f) => f.domaines.includes(d.id)).map((f) => f.code ?? f.nom),
         })),
-      mobilites: programmes.filter((p) => p.type === 'MND' && p.domaines.includes(d.id)).map((p) => p.id),
+      mobilites: programmes
+        .filter((p) => p.type === 'MND' && p.domaines.includes(d.id))
+        .map((p) => p.id),
     };
   });
 
@@ -423,13 +559,17 @@ async function construire() {
   const ordreMetiers = metiers.map((m) => m.id);
   const combinaisons = t.combinaisons
     .map((c) => {
-      const doms = (domainesDeCombi.get(c.id) ?? []).map((x) => x.domaine_id as string).sort(parOrdre(DOMS, (x: string) => x));
+      const doms = (domainesDeCombi.get(c.id) ?? [])
+        .map((x) => x.domaine_id as string)
+        .sort(parOrdre(DOMS, (x: string) => x));
       const ids = (metiersDeCombi.get(c.id) ?? [])
         .map((x) => x.metier_id as string)
         .sort(parOrdre(ordreMetiers, (x: string) => x));
       const joint = (u: (typeof ues)[number]) =>
-        Math.min(...doms.map((x) => u.correlation[x]!)) + doms.reduce((s, x) => s + u.correlation[x]!, 0);
-      const sommeOpt = (o: (typeof options)[number]) => doms.reduce((s, x) => s + o.adequation[x]!, 0);
+        Math.min(...doms.map((x) => u.correlation[x]!)) +
+        doms.reduce((s, x) => s + u.correlation[x]!, 0);
+      const sommeOpt = (o: (typeof options)[number]) =>
+        doms.reduce((s, x) => s + o.adequation[x]!, 0);
       const avec = (liste: string[]) => doms.every((x) => liste.includes(x));
       return {
         id: c.id,
@@ -439,14 +579,28 @@ async function construire() {
         metiers: ids,
         nommee: c.nommee,
         niveaux: niveauxDe(ids),
-        ueCritiques: [...tcUes].sort((a, b) => joint(b) - joint(a)).slice(0, 5).map((u) => u.code),
-        optionsSupcom: [...options].sort((a, b) => sommeOpt(b) - sommeOpt(a)).slice(0, 2).map((o) => o.sigle),
-        doublesDiplomes: programmes.filter((p) => p.type === 'DD' && avec(p.domaines)).map((p) => p.id),
-        filieres: toutesFilieres.filter((f) => avec(f.domaines)).map((f) => `${f.programmeId}:${f.code ?? f.nom}`),
+        ueCritiques: [...tcUes]
+          .sort((a, b) => joint(b) - joint(a))
+          .slice(0, 5)
+          .map((u) => u.code),
+        optionsSupcom: [...options]
+          .sort((a, b) => sommeOpt(b) - sommeOpt(a))
+          .slice(0, 2)
+          .map((o) => o.sigle),
+        doublesDiplomes: programmes
+          .filter((p) => p.type === 'DD' && avec(p.domaines))
+          .map((p) => p.id),
+        filieres: toutesFilieres
+          .filter((f) => avec(f.domaines))
+          .map((f) => `${f.programmeId}:${f.code ?? f.nom}`),
         prerequis: c.prerequis,
       };
     })
-    .sort((a, b) => DOMS.indexOf(a.domaines[0]!) - DOMS.indexOf(b.domaines[0]!) || DOMS.indexOf(a.domaines[1]!) - DOMS.indexOf(b.domaines[1]!));
+    .sort(
+      (a, b) =>
+        DOMS.indexOf(a.domaines[0]!) - DOMS.indexOf(b.domaines[0]!) ||
+        DOMS.indexOf(a.domaines[1]!) - DOMS.indexOf(b.domaines[1]!),
+    );
 
   // ---------------------------------------------------------------- parcours
   const parcours = t.parcours.map((p) => ({
@@ -461,10 +615,31 @@ async function construire() {
   }));
 
   return {
-    criteres, ambitions, quiz, parametres, regions, secteurs, glossaire, ues, ees, options,
-    metiers, ecoles, programmes, sousDomaines, domaines, combinaisons, parcours, mobilite,
+    criteres,
+    ambitions,
+    quiz,
+    parametres,
+    regions,
+    secteurs,
+    glossaire,
+    ues,
+    ees,
+    options,
+    metiers,
+    ecoles,
+    programmes,
+    sousDomaines,
+    domaines,
+    combinaisons,
+    parcours,
+    mobilite,
     /** Sources citées (titre, lien, fiabilité). */
-    sources: t.references.map((s) => ({ id: s.id, titre: s.titre, url: s.url, fiabilite: s.fiabilite })),
+    sources: t.references.map((s) => ({
+      id: s.id,
+      titre: s.titre,
+      url: s.url,
+      fiabilite: s.fiabilite,
+    })),
   };
 }
 

@@ -12,7 +12,9 @@ const serveur = creerApp().listen(env.PORT, () => {
 
 serveur.on('error', (error: NodeJS.ErrnoException) => {
   if (error.code === 'EADDRINUSE') {
-    console.error(`Le port ${env.PORT} est déjà utilisé : une autre API tourne déjà ? Ferme-la, ou change PORT dans backend/.env.`);
+    console.error(
+      `Le port ${env.PORT} est déjà utilisé : une autre API tourne déjà ? Ferme-la, ou change PORT dans backend/.env.`,
+    );
   } else {
     console.error(error);
   }

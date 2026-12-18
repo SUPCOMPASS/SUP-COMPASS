@@ -16,7 +16,8 @@ export type NiveauxMetier = {
 
 const rang = (n: Niveau) => NIVEAUX.indexOf(n) + 1;
 /** Niveau le plus proche d'une moyenne de rangs (x,5 arrondi vers le haut), comme niveau_de() en SQL. */
-const niveauDe = (moyenne: number): Niveau => NIVEAUX[Math.max(1, Math.min(3, Math.floor(moyenne + 0.5))) - 1]!;
+const niveauDe = (moyenne: number): Niveau =>
+  NIVEAUX[Math.max(1, Math.min(3, Math.floor(moyenne + 0.5))) - 1]!;
 
 /** Niveaux d'un ensemble de métiers (domaine, sous-domaine, combinaison). */
 export function agreger(niveaux: NiveauxMetier[]) {

@@ -12,7 +12,8 @@ export async function lister<K extends keyof Catalogue>(cle: K): Promise<Catalog
 }
 
 /** Collections dont on peut lire un élément par son id. */
-export type CleAvecId = 'domaines' | 'combinaisons' | 'options' | 'metiers' | 'ecoles' | 'programmes';
+export type CleAvecId =
+  'domaines' | 'combinaisons' | 'options' | 'metiers' | 'ecoles' | 'programmes';
 
 /** Un élément par son id ; undefined s'il n'existe pas. */
 export async function trouver(cle: CleAvecId, id: string) {
@@ -40,7 +41,14 @@ export interface FiltresMetiers {
   tri?: (typeof TRIS)[number];
 }
 
-export async function chercherMetiers({ domaine, sousDomaine, acces, secteur, debutants, tri }: FiltresMetiers) {
+export async function chercherMetiers({
+  domaine,
+  sousDomaine,
+  acces,
+  secteur,
+  debutants,
+  tri,
+}: FiltresMetiers) {
   let liste = (await catalogue()).metiers.filter(
     (m) =>
       (!domaine || m.domaines.includes(domaine)) &&
@@ -71,9 +79,16 @@ export async function chercherEcoles(type?: 'DD' | 'MND', domaine?: string) {
 
 export type StageIngenieur = 'obligatoire' | 'facultatif';
 
-export async function chercherProgrammes(ecole?: string, type?: 'DD' | 'MND', stage?: StageIngenieur) {
+export async function chercherProgrammes(
+  ecole?: string,
+  type?: 'DD' | 'MND',
+  stage?: StageIngenieur,
+) {
   return (await catalogue()).programmes.filter(
-    (p) => (!ecole || p.ecoleId === ecole) && (!type || p.type === type) && (!stage || p.stageIngenieur === stage),
+    (p) =>
+      (!ecole || p.ecoleId === ecole) &&
+      (!type || p.type === type) &&
+      (!stage || p.stageIngenieur === stage),
   );
 }
 

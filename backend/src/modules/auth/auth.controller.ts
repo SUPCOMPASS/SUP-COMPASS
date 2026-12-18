@@ -15,7 +15,9 @@ export const connexion: RequestHandler = async (_req, res) => {
 
 /** POST /api/auth/mot-de-passe-oublie : réponse identique que le compte existe ou non (aucun e-mail n'est envoyé pour l'instant). */
 export const motDePasseOublie: RequestHandler = (_req, res) => {
-  res.status(202).json({ message: 'Si un compte existe, un lien de réinitialisation a été envoyé.' });
+  res
+    .status(202)
+    .json({ message: 'Si un compte existe, un lien de réinitialisation a été envoyé.' });
 };
 
 /** GET /api/auth/moi */

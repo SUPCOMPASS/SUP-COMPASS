@@ -39,10 +39,17 @@ authRoutes.post(
 );
 authRoutes.post(
   '/connexion',
-  valider({ body: z.object({ email, motDePasse: z.string({ error: 'Le mot de passe est obligatoire.' }) }) }),
+  valider({
+    body: z.object({ email, motDePasse: z.string({ error: 'Le mot de passe est obligatoire.' }) }),
+  }),
   connexion,
 );
 authRoutes.post('/mot-de-passe-oublie', valider({ body: z.object({ email }) }), motDePasseOublie);
 authRoutes.get('/moi', authentifier, moi);
-authRoutes.patch('/moi/mot-de-passe', authentifier, valider({ body: z.object({ motDePasse }) }), nouveauMotDePasse);
+authRoutes.patch(
+  '/moi/mot-de-passe',
+  authentifier,
+  valider({ body: z.object({ motDePasse }) }),
+  nouveauMotDePasse,
+);
 authRoutes.delete('/moi', authentifier, suppressionCompte);

@@ -83,7 +83,9 @@ export async function utilisateurDuJeton(token: string): Promise<Utilisateur> {
     throw nonAuthentifie('Session expirée, reconnecte-toi.');
   }
   if (typeof sub !== 'string') throw nonAuthentifie('Session invalide, reconnecte-toi.');
-  const { rows } = await pool.query<LigneUser>(`SELECT ${COLONNES} FROM users WHERE id = $1`, [sub]);
+  const { rows } = await pool.query<LigneUser>(`SELECT ${COLONNES} FROM users WHERE id = $1`, [
+    sub,
+  ]);
   if (!rows[0]) throw nonAuthentifie('Ce compte n’existe plus.');
   return versUtilisateur(rows[0]);
 }

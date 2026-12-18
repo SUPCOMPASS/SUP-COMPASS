@@ -35,7 +35,9 @@ export function creerApp() {
       await verifierBase();
       res.json({ statut: 'ok', base: 'connectée' });
     } catch {
-      res.status(503).json({ erreur: 'BASE_INDISPONIBLE', message: 'La base de données est indisponible.' });
+      res
+        .status(503)
+        .json({ erreur: 'BASE_INDISPONIBLE', message: 'La base de données est indisponible.' });
     }
   });
 

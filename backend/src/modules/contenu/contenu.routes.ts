@@ -1,7 +1,16 @@
 import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
 import { valider } from '../../middlewares/valider.js';
-import { detail, ecole, ecoles, liste, listeSousDomaines, metiers, parcours, programmes } from './contenu.controller.js';
+import {
+  detail,
+  ecole,
+  ecoles,
+  liste,
+  listeSousDomaines,
+  metiers,
+  parcours,
+  programmes,
+} from './contenu.controller.js';
 import { TRIS } from './contenu.service.js';
 
 /** /api : contenu public en lecture (domaines, métiers, écoles, quiz…). */
@@ -25,7 +34,11 @@ contenuRoutes.get('/combinaisons', liste('combinaisons'));
 contenuRoutes.get('/combinaisons/:id', id, detail('combinaisons', 'Combinaison'));
 contenuRoutes.get('/options', liste('options'));
 contenuRoutes.get('/options/:id', id, detail('options', 'Option'));
-contenuRoutes.get('/sous-domaines', valider({ query: z.object({ domaine: texte }) }), listeSousDomaines);
+contenuRoutes.get(
+  '/sous-domaines',
+  valider({ query: z.object({ domaine: texte }) }),
+  listeSousDomaines,
+);
 
 // ---------------------------------------------------------------- métiers (filtres et tri)
 contenuRoutes.get(
@@ -45,12 +58,20 @@ contenuRoutes.get(
 contenuRoutes.get('/metiers/:id', id, detail('metiers', 'Métier'));
 
 // ---------------------------------------------------------------- écoles et programmes
-contenuRoutes.get('/ecoles', valider({ query: z.object({ type: typeProgramme, domaine: texte }) }), ecoles);
+contenuRoutes.get(
+  '/ecoles',
+  valider({ query: z.object({ type: typeProgramme, domaine: texte }) }),
+  ecoles,
+);
 contenuRoutes.get('/ecoles/:id', id, ecole);
 contenuRoutes.get(
   '/programmes',
   valider({
-    query: z.object({ ecole: texte, type: typeProgramme, stage: z.enum(['obligatoire', 'facultatif']).optional() }),
+    query: z.object({
+      ecole: texte,
+      type: typeProgramme,
+      stage: z.enum(['obligatoire', 'facultatif']).optional(),
+    }),
   }),
   programmes,
 );

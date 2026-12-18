@@ -25,7 +25,9 @@ const identifiant = (max: number) =>
     .trim()
     .min(1)
     .max(max, { error: `L’identifiant fait ${max} caractères au maximum.` })
-    .regex(/^[a-z0-9][a-z0-9-]*$/, { error: 'Identifiant : minuscules, chiffres et tirets uniquement.' });
+    .regex(/^[a-z0-9][a-z0-9-]*$/, {
+      error: 'Identifiant : minuscules, chiffres et tirets uniquement.',
+    });
 const requis = (champ: string, max = 500) =>
   z
     .string({ error: `${champ} : champ obligatoire.` })
@@ -40,12 +42,26 @@ const optionnel = (max = 2000) =>
     .nullish()
     .transform((v) => (v ? v : null));
 const liste = z.array(z.string().trim().min(1).max(2000)).max(100).default([]);
-const niveau = z.enum(['faible', 'moyen', 'fort'], { error: 'Niveau attendu : faible, moyen ou fort.' });
+const niveau = z.enum(['faible', 'moyen', 'fort'], {
+  error: 'Niveau attendu : faible, moyen ou fort.',
+});
 const regions = z.object({ tn: niveau, eu: niveau, na: niveau, gcc: niveau });
-const rang = z.number().int().min(1).max(500).nullish().transform((v) => v ?? null);
+const rang = z
+  .number()
+  .int()
+  .min(1)
+  .max(500)
+  .nullish()
+  .transform((v) => v ?? null);
 
 /** Exécute une suppression ; « encore utilisé ailleurs » (clé étrangère) devient un 409 explicite. */
-async function supprimerLigne(client: pg.PoolClient, sql: string, id: string, nom: string, siLie: string) {
+async function supprimerLigne(
+  client: pg.PoolClient,
+  sql: string,
+  id: string,
+  nom: string,
+  siLie: string,
+) {
   try {
     const { rowCount } = await client.query(sql, [id]);
     if (!rowCount) throw introuvable(`${nom} introuvable.`);
@@ -66,7 +82,9 @@ const ecole = z
     nom: requis('Nom', 200),
     pays: requis('Pays', 100),
     ville: optionnel(200),
-    siteWeb: optionnel(500).refine((v) => !v || /^https?:\/\//.test(v), { error: 'Le site doit commencer par http(s)://' }),
+    siteWeb: optionnel(500).refine((v) => !v || /^https?:\/\//.test(v), {
+      error: 'Le site doit commencer par http(s)://',
+    }),
     rangMin: rang,
     rangMax: rang,
     deadline: optionnel(100),
@@ -85,7 +103,18 @@ const ecoles: Ressource<typeof ecole> = {
   schema: ecole,
   lire: (c) => c.ecoles,
   async ecrire(client, id, e, creation) {
-    const v = [id, e.nom, e.pays, e.ville, e.siteWeb, e.rangMin, e.rangMax, e.deadline, e.photo, e.photoCredit];
+    const v = [
+      id,
+      e.nom,
+      e.pays,
+      e.ville,
+      e.siteWeb,
+      e.rangMin,
+      e.rangMax,
+      e.deadline,
+      e.photo,
+      e.photoCredit,
+    ];
     if (creation) {
       await client.query(
         `INSERT INTO ecole (id, nom, pays, ville, site_web, rang_min, rang_max, deadline, photo, photo_credit, mis_a_jour)
@@ -105,7 +134,13 @@ const ecoles: Ressource<typeof ecole> = {
   },
   // Les programmes de l'école partent avec elle (ON DELETE CASCADE).
   supprimer: (client, id) =>
-    supprimerLigne(client, 'DELETE FROM ecole WHERE id = $1', id, 'École', 'Cette école est encore utilisée.'),
+    supprimerLigne(
+      client,
+      'DELETE FROM ecole WHERE id = $1',
+      id,
+      'École',
+      'Cette école est encore utilisée.',
+    ),
 };
 
 // ---------------------------------------------------------------- programmes (doubles diplômes, mobilités)
@@ -123,11 +158,20 @@ const programme = z.object({
   type: z.enum(['DD', 'MND'], { error: 'Type attendu : DD (double diplôme) ou MND (mobilité).' }),
   intitule: requis('Intitulé', 300),
   diplomeObtenu: optionnel(),
-  dureeMois: z.number().int().min(1).max(60).nullish().transform((v) => v ?? null),
+  dureeMois: z
+    .number()
+    .int()
+    .min(1)
+    .max(60)
+    .nullish()
+    .transform((v) => v ?? null),
   dureeTexte: optionnel(),
   entree: optionnel(),
   langue: optionnel(),
-  places: z.union([z.number(), z.string()]).nullish().transform((v) => (v === null || v === undefined || v === '' ? null : String(v))),
+  places: z
+    .union([z.number(), z.string()])
+    .nullish()
+    .transform((v) => (v === null || v === undefined || v === '' ? null : String(v))),
   fraisScolarite: optionnel(),
   moisLancementAppel: optionnel(),
   logement: optionnel(),
@@ -154,7 +198,9 @@ const programme = z.object({
     .nullish()
     .transform((v) => v ?? null),
   stageIngenieur: z
-    .enum(['obligatoire', 'facultatif', ''], { error: 'Stage ingénieur : obligatoire, facultatif ou vide.' })
+    .enum(['obligatoire', 'facultatif', ''], {
+      error: 'Stage ingénieur : obligatoire, facultatif ou vide.',
+    })
     .nullish()
     .transform((v) => v || null),
 });
@@ -165,9 +211,27 @@ const programmes: Ressource<typeof programme> = {
   lire: (c) => c.programmes,
   async ecrire(client, id, p, creation) {
     const v = [
-      id, p.ecoleId, p.type, p.intitule, p.diplomeObtenu, p.dureeMois, p.dureeTexte, p.entree, p.langue,
-      p.places, p.fraisScolarite, p.moisLancementAppel, p.logement, p.notes, p.aCompleter,
-      p.anneeReference, p.periodeAppel, p.moyenneIndp1Min, p.moyenneS3Min, p.toeicMin, p.stageIngenieur,
+      id,
+      p.ecoleId,
+      p.type,
+      p.intitule,
+      p.diplomeObtenu,
+      p.dureeMois,
+      p.dureeTexte,
+      p.entree,
+      p.langue,
+      p.places,
+      p.fraisScolarite,
+      p.moisLancementAppel,
+      p.logement,
+      p.notes,
+      p.aCompleter,
+      p.anneeReference,
+      p.periodeAppel,
+      p.moyenneIndp1Min,
+      p.moyenneS3Min,
+      p.toeicMin,
+      p.stageIngenieur,
     ];
     if (creation) {
       await client.query(
@@ -207,7 +271,13 @@ const programmes: Ressource<typeof programme> = {
     }
   },
   supprimer: (client, id) =>
-    supprimerLigne(client, 'DELETE FROM programme WHERE id = $1', id, 'Programme', 'Ce programme est encore utilisé.'),
+    supprimerLigne(
+      client,
+      'DELETE FROM programme WHERE id = $1',
+      id,
+      'Programme',
+      'Ce programme est encore utilisé.',
+    ),
 };
 
 // ---------------------------------------------------------------- domaines
@@ -241,8 +311,23 @@ const domaines: Ressource<typeof domaine> = {
   lire: (c) => c.domaines,
   async ecrire(client, id, d, creation) {
     const v = [
-      id, d.nom, d.icone, d.couleur, d.statut, d.resume, d.enBref, d.tuVasAimerSi, d.prerequis, d.competences,
-      d.outils, d.certifications, d.clubs, d.profil, d.profilAmbitions, d.type, d.ordre,
+      id,
+      d.nom,
+      d.icone,
+      d.couleur,
+      d.statut,
+      d.resume,
+      d.enBref,
+      d.tuVasAimerSi,
+      d.prerequis,
+      d.competences,
+      d.outils,
+      d.certifications,
+      d.clubs,
+      d.profil,
+      d.profilAmbitions,
+      d.type,
+      d.ordre,
     ];
     if (creation) {
       await client.query(
@@ -280,7 +365,9 @@ const combinaison = z.object({
   resume: optionnel(500),
   nommee: z.boolean().default(true),
   prerequis: liste,
-  domaines: z.array(z.string().min(1).max(8)).length(2, { error: 'Une combinaison relie exactement 2 domaines.' }),
+  domaines: z
+    .array(z.string().min(1).max(8))
+    .length(2, { error: 'Une combinaison relie exactement 2 domaines.' }),
   metiers: z.array(z.string().min(1).max(40)).max(50).default([]),
 });
 
@@ -289,27 +376,46 @@ const combinaisons: Ressource<typeof combinaison> = {
   schema: combinaison,
   lire: (c) => c.combinaisons,
   async ecrire(client, id, c, creation) {
-    if (c.domaines[0] === c.domaines[1]) throw conflit('Les deux domaines doivent être différents.');
+    if (c.domaines[0] === c.domaines[1])
+      throw conflit('Les deux domaines doivent être différents.');
     const v = [id, c.nom, c.resume, c.nommee, c.prerequis];
     if (creation) {
-      await client.query('INSERT INTO combinaison (id, nom, resume, nommee, prerequis) VALUES ($1, $2, $3, $4, $5)', v);
+      await client.query(
+        'INSERT INTO combinaison (id, nom, resume, nommee, prerequis) VALUES ($1, $2, $3, $4, $5)',
+        v,
+      );
     } else {
       verifier(
-        await client.query('UPDATE combinaison SET nom = $2, resume = $3, nommee = $4, prerequis = $5 WHERE id = $1', v),
+        await client.query(
+          'UPDATE combinaison SET nom = $2, resume = $3, nommee = $4, prerequis = $5 WHERE id = $1',
+          v,
+        ),
         'Combinaison',
       );
     }
     await client.query('DELETE FROM combinaison_domaine WHERE combinaison_id = $1', [id]);
     await client.query('DELETE FROM combinaison_metier WHERE combinaison_id = $1', [id]);
     for (const d of c.domaines) {
-      await client.query('INSERT INTO combinaison_domaine (combinaison_id, domaine_id) VALUES ($1, $2)', [id, d]);
+      await client.query(
+        'INSERT INTO combinaison_domaine (combinaison_id, domaine_id) VALUES ($1, $2)',
+        [id, d],
+      );
     }
     for (const m of new Set(c.metiers)) {
-      await client.query('INSERT INTO combinaison_metier (combinaison_id, metier_id) VALUES ($1, $2)', [id, m]);
+      await client.query(
+        'INSERT INTO combinaison_metier (combinaison_id, metier_id) VALUES ($1, $2)',
+        [id, m],
+      );
     }
   },
   supprimer: (client, id) =>
-    supprimerLigne(client, 'DELETE FROM combinaison WHERE id = $1', id, 'Combinaison', 'Cette combinaison est encore utilisée.'),
+    supprimerLigne(
+      client,
+      'DELETE FROM combinaison WHERE id = $1',
+      id,
+      'Combinaison',
+      'Cette combinaison est encore utilisée.',
+    ),
 };
 
 // ---------------------------------------------------------------- métiers
@@ -346,7 +452,18 @@ const metiers: Ressource<typeof metier> = {
   schema: metier,
   lire: (c) => c.metiers,
   async ecrire(client, id, m, creation) {
-    const v = [id, m.nom, m.sousDomaine, m.resume, m.isco, m.acces, m.missions, m.competences, m.employeursTypes, m.aSavoir];
+    const v = [
+      id,
+      m.nom,
+      m.sousDomaine,
+      m.resume,
+      m.isco,
+      m.acces,
+      m.missions,
+      m.competences,
+      m.employeursTypes,
+      m.aSavoir,
+    ];
     if (creation) {
       await client.query(
         `INSERT INTO metier (id, nom, sous_domaine_id, resume, isco, acces, missions, competences, employeurs, a_savoir)
@@ -365,11 +482,17 @@ const metiers: Ressource<typeof metier> = {
     }
     await client.query('DELETE FROM metier_domaine WHERE metier_id = $1', [id]);
     for (const [rangDomaine, d] of [...new Set(m.domaines)].entries()) {
-      await client.query('INSERT INTO metier_domaine (metier_id, domaine_id, rang) VALUES ($1, $2, $3)', [id, d, rangDomaine]);
+      await client.query(
+        'INSERT INTO metier_domaine (metier_id, domaine_id, rang) VALUES ($1, $2, $3)',
+        [id, d, rangDomaine],
+      );
     }
     await client.query('DELETE FROM metier_secteur WHERE metier_id = $1', [id]);
     for (const s of new Set(m.secteurs)) {
-      await client.query('INSERT INTO metier_secteur (metier_id, secteur_id) VALUES ($1, $2)', [id, s]);
+      await client.query('INSERT INTO metier_secteur (metier_id, secteur_id) VALUES ($1, $2)', [
+        id,
+        s,
+      ]);
     }
 
     // Niveaux saisis par l'admin, enregistrés dans la version courante du modèle (les autres entrées sont gardées).
@@ -377,7 +500,8 @@ const metiers: Ressource<typeof metier> = {
       'SELECT version FROM modele_score ORDER BY publie_le DESC, version DESC LIMIT 1',
     );
     const version = rows[0]?.version;
-    if (!version) throw conflit('Aucun modèle de score : charge d’abord le contenu (npm run db:seed).');
+    if (!version)
+      throw conflit('Aucun modèle de score : charge d’abord le contenu (npm run db:seed).');
     await client.query(
       `INSERT INTO score_metier (metier_id, version, augmentation, tendance, exposition, risque, avenir, debutants, justification, calcule_le)
        VALUES ($1, $2, 1, 0, $3, $4, $5, $6, 'Niveaux saisis dans l’administration.', CURRENT_DATE)
@@ -386,7 +510,10 @@ const metiers: Ressource<typeof metier> = {
              debutants = EXCLUDED.debutants, calcule_le = CURRENT_DATE`,
       [id, version, m.niveaux.exposition, m.niveaux.risque, m.niveaux.avenir, m.niveaux.debutants],
     );
-    await client.query('DELETE FROM demande_metier WHERE metier_id = $1 AND version = $2', [id, version]);
+    await client.query('DELETE FROM demande_metier WHERE metier_id = $1 AND version = $2', [
+      id,
+      version,
+    ]);
     for (const horizon of ['actuelle', '2030'] as const) {
       for (const [region, n] of Object.entries(m.niveaux.demande[horizon])) {
         await client.query(
@@ -399,7 +526,13 @@ const metiers: Ressource<typeof metier> = {
   async supprimer(client, id) {
     // Un métier supprimé quitte aussi les combinaisons (le reste suit par ON DELETE CASCADE).
     await client.query('DELETE FROM combinaison_metier WHERE metier_id = $1', [id]);
-    await supprimerLigne(client, 'DELETE FROM metier WHERE id = $1', id, 'Métier', 'Ce métier a encore des relevés d’offres.');
+    await supprimerLigne(
+      client,
+      'DELETE FROM metier WHERE id = $1',
+      id,
+      'Métier',
+      'Ce métier a encore des relevés d’offres.',
+    );
   },
 };
 
@@ -409,7 +542,10 @@ const terme = z.object({
   categorie: z.enum(['indicateur', 'region', 'structure', 'quiz', 'formation']),
   court: requis('Infobulle', 160),
   detail: z.string().trim().max(5000).default(''),
-  niveaux: z.record(z.string(), z.string().max(500)).nullish().transform((v) => (v && Object.keys(v).length ? v : null)),
+  niveaux: z
+    .record(z.string(), z.string().max(500))
+    .nullish()
+    .transform((v) => (v && Object.keys(v).length ? v : null)),
 });
 
 const glossaire: Ressource<typeof terme> = {
@@ -417,7 +553,14 @@ const glossaire: Ressource<typeof terme> = {
   schema: terme,
   lire: (c) => c.glossaire,
   async ecrire(client, id, g, creation) {
-    const v = [id, g.terme, g.categorie, g.court, g.detail, g.niveaux ? JSON.stringify(g.niveaux) : null];
+    const v = [
+      id,
+      g.terme,
+      g.categorie,
+      g.court,
+      g.detail,
+      g.niveaux ? JSON.stringify(g.niveaux) : null,
+    ];
     if (creation) {
       await client.query(
         'INSERT INTO glossaire (id, terme, categorie, court, detail, niveaux) VALUES ($1, $2, $3, $4, $5, $6)',
@@ -434,7 +577,13 @@ const glossaire: Ressource<typeof terme> = {
     }
   },
   supprimer: (client, id) =>
-    supprimerLigne(client, 'DELETE FROM glossaire WHERE id = $1', id, 'Terme', 'Ce terme est encore utilisé.'),
+    supprimerLigne(
+      client,
+      'DELETE FROM glossaire WHERE id = $1',
+      id,
+      'Terme',
+      'Ce terme est encore utilisé.',
+    ),
 };
 
 // ---------------------------------------------------------------- parcours
@@ -455,7 +604,10 @@ const parcours: Ressource<typeof etape> = {
   async ecrire(client, id, p, creation) {
     const table = p.cibleType === 'domaine' ? 'domaine' : 'combinaison';
     const cible = await client.query(`SELECT 1 FROM ${table} WHERE id = $1`, [p.cibleId]);
-    if (!cible.rowCount) throw introuvable(`${p.cibleType === 'domaine' ? 'Domaine' : 'Combinaison'} « ${p.cibleId} » introuvable.`);
+    if (!cible.rowCount)
+      throw introuvable(
+        `${p.cibleType === 'domaine' ? 'Domaine' : 'Combinaison'} « ${p.cibleId} » introuvable.`,
+      );
     const v = [id, p.cibleType, p.cibleId, p.ordre, p.moment, p.titre, p.contenu, p.ueCodes];
     if (creation) {
       await client.query(
@@ -475,7 +627,13 @@ const parcours: Ressource<typeof etape> = {
     }
   },
   supprimer: (client, id) =>
-    supprimerLigne(client, 'DELETE FROM parcours_etape WHERE id = $1', id, 'Étape de parcours', 'Cette étape est encore utilisée.'),
+    supprimerLigne(
+      client,
+      'DELETE FROM parcours_etape WHERE id = $1',
+      id,
+      'Étape de parcours',
+      'Cette étape est encore utilisée.',
+    ),
 };
 
 /** Nom de la ressource dans l'URL (/api/admin/<nom>) → sa description, avec la longueur max de son id. */

@@ -10,8 +10,15 @@ messagesRoutes.post(
   '/',
   valider({
     body: z.object({
-      nom: z.string({ error: 'Le nom est obligatoire.' }).trim().min(1, { error: 'Le nom est obligatoire.' }).max(100),
-      email: z.string().trim().pipe(z.email({ error: 'Adresse e-mail invalide.' })),
+      nom: z
+        .string({ error: 'Le nom est obligatoire.' })
+        .trim()
+        .min(1, { error: 'Le nom est obligatoire.' })
+        .max(100),
+      email: z
+        .string()
+        .trim()
+        .pipe(z.email({ error: 'Adresse e-mail invalide.' })),
       message: z
         .string({ error: 'Le message est obligatoire.' })
         .trim()
