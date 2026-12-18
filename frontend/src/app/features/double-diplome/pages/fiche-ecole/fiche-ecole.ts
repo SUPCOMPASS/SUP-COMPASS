@@ -9,6 +9,7 @@ import { PageHeader } from '@shared/components/page-header/page-header';
 import { ProgrammeCarte } from '../../components/programme-carte/programme-carte';
 import { EcoleVisuel } from '@shared/components/ecole-visuel/ecole-visuel';
 
+/** Fiche d'une école partenaire : présentation, domaines préparés et une carte par programme. */
 @Component({
   selector: 'app-fiche-ecole',
   imports: [RouterLink, PageHeader, EmptyState, AsyncState, InfoBulle, ProgrammeCarte, EcoleVisuel],

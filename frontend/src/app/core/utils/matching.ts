@@ -1,5 +1,13 @@
 import { Combinaison, Domaine } from '../models/models';
 
+/**
+ * Calcul du résultat de l'Atlas et du quiz (règles du §3 de ATLAS.md, dans le projet de données supcompass-v4) : chaque domaine reçoit un score
+ * de compatibilité avec les notes de l'étudiant, puis on propose un domaine, une combinaison de deux
+ * domaines ou un domaine « + Management ». Les profils sont centrés sur leur moyenne : on compare
+ * ce qui ressort des réponses, pas leur niveau général.
+ */
+
+/** Notes de 0 à 5 ; 3 est la note neutre (« Moyennement »). */
 export const MAX_NOTE = 5;
 export const NOTE_NEUTRE = 3;
 /** Écart maximal (en points) pour proposer une combinaison ou « + Management » (atlas_seuil_combinaison). */

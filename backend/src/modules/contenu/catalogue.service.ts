@@ -6,7 +6,7 @@ import { requetes, type Ligne } from './catalogue.requetes.js';
  * avec la même forme que les fichiers de référence data/v4/*.json.
  *
  * Les champs calculés (niveaux agrégés, UE critiques, options conseillées, doubles diplômes d'un
- * domaine…) suivent les règles du générateur des données (scripts/gen4_data.py).
+ * domaine…) suivent les règles du générateur des données (scripts/gen4_data.py du projet de données supcompass-v4).
  *
  * Le contenu change rarement : il est gardé en mémoire et rechargé après chaque modification faite
  * dans l'admin (invaliderCatalogue), ou au plus tard après CACHE_MS.

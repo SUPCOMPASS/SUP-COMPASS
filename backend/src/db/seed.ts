@@ -7,7 +7,7 @@ import { DOSSIER_DATABASE } from './chemins.js';
 import { MISE_A_JOUR_CONTENU } from './migrations.js';
 
 const SEEDS = path.join(DOSSIER_DATABASE, 'seeds');
-/** Contenu de référence (copie inchangée de 003_seed_atlas.sql), puis ses compléments. */
+/** Contenu de référence (copie inchangée de 003_seed_atlas.sql, fourni par le projet de données supcompass-v4), puis ses compléments. */
 const FICHIER_CONTENU = 'contenu_atlas_v4.sql';
 const FICHIER_COMPLEMENTS = 'complements.sql';
 /**

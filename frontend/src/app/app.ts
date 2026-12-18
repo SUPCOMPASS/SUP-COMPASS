@@ -15,6 +15,7 @@ import { AuthService } from './core/services/auth.service';
 import { DataService } from './core/services/data.service';
 import { QuizService } from './core/services/quiz.service';
 
+/** Coquille du site : barre de navigation, page courante et pied de page ; charge la session et les contenus au démarrage. */
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, NavbarComponent, FooterComponent],

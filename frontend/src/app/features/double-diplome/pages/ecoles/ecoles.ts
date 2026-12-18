@@ -48,6 +48,10 @@ export function lireMoyenne(saisie: string): number | null {
   return saisie.trim() && Number.isFinite(n) && n >= 0 && n <= 20 ? n : null;
 }
 
+/**
+ * Page « Double diplôme et mobilité » : frise « Quand candidater ? », règles à connaître, filtres
+ * et une carte par programme. La moyenne saisie grise les programmes au seuil plus haut, sans les masquer.
+ */
 @Component({
   selector: 'app-ecoles',
   imports: [PageHeader, ProgrammeCarte, FriseAppels, ReglesMobilite, EmptyState, AsyncState],

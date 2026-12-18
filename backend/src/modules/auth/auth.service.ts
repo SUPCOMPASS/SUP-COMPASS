@@ -4,6 +4,11 @@ import { pool } from '../../config/database.js';
 import { env } from '../../config/env.js';
 import { HttpError, conflit, nonAuthentifie } from '../../utils/http-error.js';
 
+/**
+ * Comptes et sessions : inscription, connexion, jetons JWT, mot de passe, suppression du compte.
+ * Le jeton ne contient que l'identifiant et le rôle ; l'utilisateur est relu en base à chaque
+ * requête (utilisateurDuJeton), pour qu'un compte supprimé perde aussitôt l'accès.
+ */
 export type Role = 'student' | 'admin';
 
 /** Utilisateur tel qu'il est renvoyé au front (jamais le mot de passe). */
@@ -12,6 +17,7 @@ export type Session = { token: string; user: Utilisateur };
 
 type LigneUser = { id: string; first_name: string; last_name: string; email: string; role: Role };
 
+/** Coût de bcrypt (2^12 tours) : chaque essai de mot de passe est volontairement lent. */
 const COUT_BCRYPT = 12;
 const COLONNES = 'id, first_name, last_name, email, role';
 /** Hash d'un mot de passe factice, comparé quand le compte n'existe pas (même temps de réponse). */

@@ -2,6 +2,10 @@ import type { RequestHandler } from 'express';
 import { interdit, nonAuthentifie } from '../utils/http-error.js';
 import { utilisateurDuJeton, type Utilisateur } from '../modules/auth/auth.service.js';
 
+/**
+ * Contrôle d'accès : connexion par jeton (en-tête « Authorization: Bearer … ») et réservation aux
+ * administrateurs. Le jeton voyage avec chaque requête, l'API ne garde donc aucune session en mémoire.
+ */
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace Express {

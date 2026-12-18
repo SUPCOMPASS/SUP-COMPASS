@@ -3,6 +3,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { Logo } from '@shared/components/logo/logo';
 
+/** Barre de navigation : liens principaux, connexion / profil, menu burger sur mobile. */
 @Component({
   selector: 'app-navbar',
   imports: [RouterLink, RouterLinkActive, Logo],

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { PageHeader } from '@shared/components/page-header/page-header';
 
+/** Cadre de l'espace admin : onglets des sections, avec la section choisie en dessous. */
 @Component({
   selector: 'app-admin-layout',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, PageHeader],

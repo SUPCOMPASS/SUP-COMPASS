@@ -10,6 +10,7 @@ import { EmptyState } from '@shared/components/empty-state/empty-state';
 import { PageHeader } from '@shared/components/page-header/page-header';
 import { TabDef, Tabs } from '@shared/components/tabs/tabs';
 
+/** Profil de l'étudiant connecté : résultats de l'Atlas, domaines favoris, mot de passe et suppression du compte. */
 @Component({
   selector: 'app-profil',
   imports: [DatePipe, RouterLink, PageHeader, Tabs, DomainCard, EmptyState, AsyncState],
