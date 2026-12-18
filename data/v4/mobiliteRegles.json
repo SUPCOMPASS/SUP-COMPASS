@@ -29,7 +29,12 @@
   "SUP'COM peut annuler une mobilité en cas de baisse notable des résultats (rang ou moyenne) après l'admission",
   "Aucune candidature sans accord préalable de SUP'COM ; la Direction des stages doit être en copie de tous les échanges avec le partenaire",
   "Un étudiant peut proposer une bourse dans un établissement non partenaire : une commission SUP'COM étudie le dossier",
-  "Pendant la mobilité : rester inscrit à SUP'COM, transmettre ses résultats et, pour un DD, le diplôme étranger"
+  "Pendant la mobilité : rester inscrit à SUP'COM, transmettre ses résultats et, pour un DD, le diplôme étranger",
+  "Un dossier incomplet ou déposé hors délai entraîne le rejet de la candidature, considéré comme un refus définitif : l'étudiant ne peut plus candidater à un autre programme d'échange",
+  "Un désistement non justifié après la manifestation d'intérêt, avant les résultats, exclut définitivement de tous les programmes d'échange à l'étranger",
+  "Un étudiant déjà retenu pour un DD ou une mobilité n'est pas concerné par les autres appels",
+  "Stage ingénieur (été de 2A) pour les admis : obligatoire en mobilité non diplômante ; facultatif en DD ingénieur-ingénieur et en DD ingénieur-master M1 + M2 (60 + 60 ECTS) ; obligatoire pour les autres DD ingénieur-master (CentraleSupélec, Rennes, Trente)",
+  "Stage d'été : 5 semaines au moins, après les examens (et les rattrapages), au plus tard fin août ; fiche de proposition à envoyer avant le 15 juillet. Un stage facultatif peut être fait (lettre d'affectation possible) sans validation"
  ],
  "etapes": [
   "Lancement de l'appel par la Direction des stages (offre, conditions, calendrier)",
@@ -38,7 +43,8 @@
   "Dépôt du dossier sur la plateforme du partenaire",
   "Sélection par le partenaire (dossier et/ou entretien)",
   "Résultats, confirmation (sinon affecté d'office), annulation des autres candidatures",
-  "Admission finale en fin d'année (résultats S3/S4, TOEIC, stages) et ordre de mérite des bourses"
+  "Admission finale en fin d'année (résultats S3/S4, TOEIC, stages) et ordre de mérite des bourses",
+  "Préparer dès l'appel les pièces à demander à SUP'COM (relevés, attestations), surtout avant les vacances de printemps"
  ],
  "bourses": [
   {
@@ -135,6 +141,8 @@
  ],
  "sources": [
   "S36",
-  "S37"
+  "S37",
+  "S59",
+  "S64"
  ]
 }

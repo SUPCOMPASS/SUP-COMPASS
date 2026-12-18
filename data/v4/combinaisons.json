@@ -167,7 +167,7 @@
    "imt-atlantique-dd:Computer science and networks",
    "unitn-dd:Big data",
    "esigelec-mnd:BDTN",
-   "inp-toulouse-mnd:Infrastructure du Big Data et IoT"
+   "inp-toulouse-mnd:IBDIOT"
   ],
   "prerequis": [
    "Probabilités et statistiques",
@@ -418,7 +418,7 @@
    "imt-atlantique-dd:Healthcare engineering",
    "uni-passau-dd:Intelligent Technical Systems",
    "ensta-paris-mnd:Robotique",
-   "inp-toulouse-mnd:Infrastructure du Big Data et IoT"
+   "inp-toulouse-mnd:IBDIOT"
   ],
   "prerequis": [
    "Probabilités et statistiques",
@@ -1521,7 +1521,7 @@
    "esigelec-dd-master"
   ],
   "filieres": [
-   "inp-toulouse-mnd:Infrastructure du Big Data et IoT"
+   "inp-toulouse-mnd:IBDIOT"
   ],
   "prerequis": [
    "Linux et programmation système",
@@ -1937,7 +1937,7 @@
    "eurecom-dd-master:MRT-ICS",
    "centralesupelec-dd:SAR",
    "univ-rennes-dd:ICS",
-   "inp-toulouse-mnd:Télécom sans fil et objets connectés"
+   "inp-toulouse-mnd:TSFOC"
   ],
   "prerequis": [
    "Fondements des réseaux",
@@ -2023,7 +2023,7 @@
    "telecom-paris-dd:RIO",
    "imt-atlantique-dd:Electrical engineering / robotics, electronics, automation, telecommunication and embedded systems",
    "eurecom-dd-master:MRT-IOT",
-   "inp-toulouse-mnd:Télécom sans fil et objets connectés",
+   "inp-toulouse-mnd:TSFOC",
    "offenburg-mnd:Mobile communications, computer networks, information theory and coding",
    "inp-grenoble-mnd:Architecture de services et IoT, WLAN and IoT"
   ],

@@ -5,7 +5,7 @@
   "pays": "France",
   "ville": "Palaiseau",
   "siteWeb": "https://www.telecom-paris.fr/en/home",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "DD",
    "MND"
@@ -30,7 +30,7 @@
   "pays": "France",
   "ville": "Brest / Nantes / Rennes",
   "siteWeb": "https://www.imt-atlantique.fr",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "DD"
   ],
@@ -54,7 +54,7 @@
   "pays": "France",
   "ville": "Évry / Palaiseau",
   "siteWeb": "https://www.telecom-sudparis.eu",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "DD"
   ],
@@ -75,7 +75,7 @@
   "pays": "France",
   "ville": "Sophia Antipolis",
   "siteWeb": "https://www.eurecom.edu",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "DD"
   ],
@@ -93,7 +93,7 @@
   "pays": "France",
   "ville": "Gif-sur-Yvette",
   "siteWeb": "https://www.centralesupelec.fr",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "DD"
   ],
@@ -108,7 +108,7 @@
   "pays": "Allemagne",
   "ville": "Passau",
   "siteWeb": "https://www.uni-passau.de",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "DD"
   ],
@@ -127,7 +127,7 @@
   "pays": "Italie",
   "ville": "Trente",
   "siteWeb": "https://www.unitn.it",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "DD",
    "MND"
@@ -149,7 +149,7 @@
   "pays": "France",
   "ville": "Rennes",
   "siteWeb": "https://www.univ-rennes.fr",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "DD"
   ],
@@ -166,7 +166,7 @@
   "pays": "France",
   "ville": "Rouen",
   "siteWeb": "https://www.esigelec.fr",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "DD",
    "MND"
@@ -188,7 +188,7 @@
   "pays": "France",
   "ville": "Palaiseau",
   "siteWeb": "https://www.ensta-paris.fr",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "MND"
   ],
@@ -203,11 +203,11 @@
  },
  {
   "id": "inp-toulouse",
-  "nom": "INP Toulouse",
+  "nom": "Toulouse INP – ENSEEIHT (INP-N7)",
   "pays": "France",
   "ville": "Toulouse",
   "siteWeb": "https://www.inp-toulouse.fr",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "MND"
   ],
@@ -216,9 +216,7 @@
    "cl",
    "rt",
    "rf",
-   "em",
-   "iot",
-   "sm"
+   "iot"
   ]
  },
  {
@@ -227,7 +225,7 @@
   "pays": "Italie",
   "ville": "Padoue",
   "siteWeb": "https://www.unipd.it",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "MND"
   ],
@@ -242,7 +240,7 @@
   "pays": "Suisse",
   "ville": "Genève",
   "siteWeb": "https://www.hesge.ch/hepia",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "MND"
   ],
@@ -260,7 +258,7 @@
   "pays": "Allemagne",
   "ville": "Offenburg",
   "siteWeb": "https://www.hs-offenburg.de",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "MND"
   ],
@@ -280,7 +278,7 @@
   "pays": "France",
   "ville": "Paris",
   "siteWeb": "https://www.cnam.fr",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "MND"
   ],
@@ -298,7 +296,7 @@
   "pays": "France",
   "ville": "Grenoble",
   "siteWeb": "https://www.grenoble-inp.fr",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "MND"
   ],
@@ -316,7 +314,7 @@
   "pays": "Turquie",
   "ville": "Ankara",
   "siteWeb": "https://w3.bilkent.edu.tr",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "MND"
   ],
@@ -331,7 +329,7 @@
   "pays": "France",
   "ville": "Bordeaux",
   "siteWeb": "https://enseirb-matmeca.bordeaux-inp.fr",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "MND"
   ],
@@ -343,7 +341,7 @@
   "pays": "Canada",
   "ville": "Montréal",
   "siteWeb": "https://www.etsmtl.ca",
-  "miseAJour": "2026-12-04",
+  "miseAJour": "2026-12-11",
   "types": [
    "MND"
   ],
