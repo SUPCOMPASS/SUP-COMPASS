@@ -18,7 +18,13 @@ export function differences(a: unknown, b: unknown, chemin = '', sortie: string[
   }
   if (a && b && typeof a === 'object' && typeof b === 'object') {
     const cles = new Set([...Object.keys(a), ...Object.keys(b)]);
-    for (const k of cles) differences((a as any)[k], (b as any)[k], `${chemin}.${k}`, sortie);
+    for (const k of cles)
+      differences(
+        (a as Record<string, unknown>)[k],
+        (b as Record<string, unknown>)[k],
+        `${chemin}.${k}`,
+        sortie,
+      );
     return sortie;
   }
   if (a !== b && !(a == null && b == null))

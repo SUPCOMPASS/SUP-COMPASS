@@ -324,7 +324,6 @@ export type Region = { id: RegionId; nom: string };
 /** Source citée (GET /sources). */
 export type Source = { id: string; titre: string; url: string | null; fiabilite: string };
 export type Secteur = { id: string; nom: string };
-export type Parametre = { cle: string; valeur: unknown; description: string };
 
 // ---------- Données personnelles ----------
 

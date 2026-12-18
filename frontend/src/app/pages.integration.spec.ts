@@ -1,20 +1,36 @@
 import { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import combinaisons from '../../../data/v4/combinaisons.json';
-import criteres from '../../../data/v4/criteres.json';
-import domaines from '../../../data/v4/domaines.json';
-import ecoles from '../../../data/v4/ecoles.json';
-import glossaire from '../../../data/v4/glossaire.json';
-import metiers from '../../../data/v4/metiers.json';
-import options from '../../../data/v4/options.json';
-import parcours from '../../../data/v4/parcours.json';
-import programmes from '../../../data/v4/programmes.json';
-import quizAtlas from '../../../data/v4/quizAtlas.json';
-import regions from '../../../data/v4/regions.json';
-import secteurs from '../../../data/v4/secteurs.json';
-import sousDomaines from '../../../data/v4/sousDomaines.json';
-import ues from '../../../data/v4/ues.json';
+import combinaisonsJson from '../../../data/v4/combinaisons.json';
+import criteresJson from '../../../data/v4/criteres.json';
+import domainesJson from '../../../data/v4/domaines.json';
+import ecolesJson from '../../../data/v4/ecoles.json';
+import glossaireJson from '../../../data/v4/glossaire.json';
+import metiersJson from '../../../data/v4/metiers.json';
+import optionsJson from '../../../data/v4/options.json';
+import parcoursJson from '../../../data/v4/parcours.json';
+import programmesJson from '../../../data/v4/programmes.json';
+import quizAtlasJson from '../../../data/v4/quizAtlas.json';
+import regionsJson from '../../../data/v4/regions.json';
+import secteursJson from '../../../data/v4/secteurs.json';
+import sousDomainesJson from '../../../data/v4/sousDomaines.json';
+import uesJson from '../../../data/v4/ues.json';
 import { testProviders } from '../testing/test-providers';
+import {
+  Combinaison,
+  Critere,
+  Domaine,
+  Ecole,
+  Metier,
+  Option,
+  Parcours,
+  Programme,
+  QuizAtlas,
+  Region,
+  Secteur,
+  SousDomaine,
+  TermeGlossaire,
+  Ue,
+} from './core/models/models';
 import { DataService } from './core/services/data.service';
 import { QuizService } from './core/services/quiz.service';
 import { METIERS_NOUVEAUX, estNouveau } from './core/utils/nouveaux';
@@ -28,28 +44,41 @@ import { FicheCombinaison } from './features/orientation/pages/fiche-combinaison
 import { FicheDomaine } from './features/orientation/pages/fiche-domaine/fiche-domaine';
 import { Quiz } from './features/orientation/pages/quiz/quiz';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/** Données de référence (data/v4) typées comme les réponses de l'API. */
+const comme = <T>(json: unknown) => json as T;
+const criteres = comme<Critere[]>(criteresJson);
+const domaines = comme<Domaine[]>(domainesJson);
+const sousDomaines = comme<SousDomaine[]>(sousDomainesJson);
+const combinaisons = comme<Combinaison[]>(combinaisonsJson);
+const metiers = comme<Metier[]>(metiersJson);
+const parcours = comme<Parcours[]>(parcoursJson);
+// Le JSON de référence n'a pas les champs propres à la base (rang, date limite) : ajoutés vides au chargement.
+const ecoles = comme<Omit<Ecole, 'rangMin' | 'rangMax' | 'deadline'>[]>(ecolesJson);
+const programmes = comme<Programme[]>(programmesJson);
+const options = comme<Option[]>(optionsJson);
+const glossaire = comme<TermeGlossaire[]>(glossaireJson);
+const regions = comme<Region[]>(regionsJson);
+const secteurs = comme<Secteur[]>(secteursJson);
+const ues = comme<Ue[]>(uesJson);
+const quizAtlas = comme<QuizAtlas>(quizAtlasJson);
+
 /** Affiche chaque page avec les données de référence (data/v4), comme si l'API avait répondu. */
 function chargerDonnees(): void {
   const data = TestBed.inject(DataService);
-  const set = (c: { set(v: any[]): void }, v: unknown) => c.set(v as any[]);
-  set(data.criteres, criteres);
-  set(data.domaines, domaines);
-  set(data.sousDomaines, sousDomaines);
-  set(data.combinaisons, combinaisons);
-  set(data.metiers, metiers);
-  set(data.parcours, parcours);
-  set(
-    data.ecoles,
-    (ecoles as any[]).map((e) => ({ rangMin: null, rangMax: null, deadline: null, ...e })),
-  );
-  set(data.programmes, programmes);
-  set(data.options, options);
-  set(data.glossaire, glossaire);
-  set(data.regions, regions);
-  set(data.secteurs, secteurs);
-  data.ues.set(ues as any);
-  data.quizAtlas.set(quizAtlas as any);
+  data.criteres.set(criteres);
+  data.domaines.set(domaines);
+  data.sousDomaines.set(sousDomaines);
+  data.combinaisons.set(combinaisons);
+  data.metiers.set(metiers);
+  data.parcours.set(parcours);
+  data.ecoles.set(ecoles.map((e) => ({ rangMin: null, rangMax: null, deadline: null, ...e })));
+  data.programmes.set(programmes);
+  data.options.set(options);
+  data.glossaire.set(glossaire);
+  data.regions.set(regions);
+  data.secteurs.set(secteurs);
+  data.ues.set(ues);
+  data.quizAtlas.set(quizAtlas);
   data.status.set('ready');
 }
 
@@ -73,7 +102,7 @@ describe('Pages avec les données de référence', () => {
     expect(el.querySelector('h1')?.textContent).toContain('IA & Data');
     expect(el.querySelectorAll('.synthese app-niveau-badge').length).toBeGreaterThanOrEqual(3 + 8);
     const cartes = el.querySelectorAll('app-metier-card');
-    expect(cartes.length).toBe((domaines as any[]).find((d) => d.id === 'ia').metiers.length);
+    expect(cartes.length).toBe(domaines.find((d) => d.id === 'ia')!.metiers.length);
     // Les UE s'affichent par leur intitulé, jamais par leur code seul.
     expect(el.textContent).toContain('Eléments des sciences de données');
     const nomsUe = [...el.querySelectorAll('app-ue-nom button')].map((b) => b.textContent?.trim());
@@ -116,14 +145,12 @@ describe('Pages avec les données de référence', () => {
 
   it('explorateur des métiers : les 141 métiers, badge Débutants, repère « nouveau »', async () => {
     const el = await afficher(Metiers);
-    expect((metiers as any[]).length).toBe(141);
+    expect(metiers.length).toBe(141);
     expect(el.querySelectorAll('app-metier-card').length).toBe(141);
     expect(el.querySelectorAll('app-metier-card .nb').length).toBe(141 * 5);
-    const nouveaux = (metiers as any[]).filter((m) => estNouveau(m.id)).length;
+    const nouveaux = metiers.filter((m) => estNouveau(m.id)).length;
     expect(el.querySelectorAll('.mc-nouveau').length).toBe(nouveaux);
-    expect([...METIERS_NOUVEAUX].every((id) => (metiers as any[]).some((m) => m.id === id))).toBe(
-      true,
-    );
+    expect([...METIERS_NOUVEAUX].every((id) => metiers.some((m) => m.id === id))).toBe(true);
     expect(el.querySelector('details.methode summary')?.textContent).toContain(
       'D’où viennent ces niveaux',
     );
@@ -139,14 +166,14 @@ describe('Pages avec les données de référence', () => {
     select.value = 'fort';
     select.dispatchEvent(new Event('change'));
     await fixture.whenStable();
-    const forts = (metiers as any[]).filter((m) => m.niveaux.debutants === 'fort').length;
+    const forts = metiers.filter((m) => m.niveaux.debutants === 'fort').length;
     expect(forts).toBeGreaterThan(0);
     expect(el.querySelectorAll('app-metier-card').length).toBe(forts);
   });
 
   it('fiche école : une carte par programme, avec ses 3 pastilles', async () => {
     const el = await afficher(FicheEcole, { id: 'telecom-paris' });
-    const n = (programmes as any[]).filter((p) => p.ecoleId === 'telecom-paris').length;
+    const n = programmes.filter((p) => p.ecoleId === 'telecom-paris').length;
     expect(el.querySelectorAll('app-programme-carte').length).toBe(n);
     expect(el.querySelector('app-programme-carte .pastilles')?.textContent).toContain(
       'Moyenne min.',
@@ -168,9 +195,9 @@ describe('Pages avec les données de référence', () => {
     expect(el.querySelector('.stage')?.textContent).toContain('obligatoire');
     expect(el.textContent).toContain('Calendrier du dernier appel (2026)');
     expect(el.querySelector('.prochain')?.textContent).toContain('2027');
-    const ensta = (programmes as any[]).find((p) => p.id === 'ensta-paris-mnd');
+    const ensta = programmes.find((p) => p.id === 'ensta-paris-mnd');
     expect(el.querySelectorAll('.etiquette.pole').length).toBe(
-      ensta.filieres.filter((f: any) => f.groupe).length,
+      ensta!.filieres.filter((f) => f.groupe).length,
     );
   });
 
@@ -202,7 +229,7 @@ describe('Pages avec les données de référence', () => {
     const fixture = TestBed.createComponent(Ecoles);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    const tous = programmes as any[];
+    const tous = programmes;
     const avecMois = tous.filter((p) => p.moisLancementAppel).length;
     expect(el.querySelectorAll('.mois a.point').length).toBe(avecMois);
     expect(el.querySelectorAll('.liste-inconnus a').length).toBe(tous.length - avecMois);
