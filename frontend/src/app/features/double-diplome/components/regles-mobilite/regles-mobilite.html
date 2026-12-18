@@ -1,0 +1,26 @@
+<details class="repli">
+  <summary>Règles à connaître</summary>
+  <div class="repli-corps">
+    <ul class="plain-list exclusions">
+      @for (r of exclusions(); track r) {
+        <li>
+          <svg [lucideIcon]="alerte" [size]="18" aria-hidden="true"></svg>
+          <span><span class="sr-only">Attention : </span>{{ r }}</span>
+        </li>
+      }
+    </ul>
+    <ul class="plain-list">
+      @for (r of autres(); track r) {
+        <li>{{ r }}</li>
+      }
+    </ul>
+    @if (regles().eligibilite.length) {
+      <h3 class="sous-titre">Ce qui compte pour être retenu</h3>
+      <ul class="plain-list">
+        @for (r of regles().eligibilite; track r) {
+          <li>{{ r }}</li>
+        }
+      </ul>
+    }
+  </div>
+</details>

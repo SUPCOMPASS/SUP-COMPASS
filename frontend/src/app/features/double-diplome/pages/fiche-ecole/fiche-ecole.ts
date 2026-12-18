@@ -6,12 +6,12 @@ import { AsyncState } from '../../../../shared/components/async-state/async-stat
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { ProgrammeBloc } from '../../components/programme-bloc/programme-bloc';
+import { ProgrammeCarte } from '../../components/programme-carte/programme-carte';
 import { EcoleVisuel } from '../../../../shared/components/ecole-visuel/ecole-visuel';
 
 @Component({
   selector: 'app-fiche-ecole',
-  imports: [RouterLink, PageHeader, EmptyState, AsyncState, InfoBulle, ProgrammeBloc, EcoleVisuel],
+  imports: [RouterLink, PageHeader, EmptyState, AsyncState, InfoBulle, ProgrammeCarte, EcoleVisuel],
   templateUrl: './fiche-ecole.html',
   styleUrl: './fiche-ecole.css',
 })

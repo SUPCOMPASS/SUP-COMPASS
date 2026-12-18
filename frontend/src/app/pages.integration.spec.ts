@@ -18,7 +18,9 @@ import { testProviders } from '../testing/test-providers';
 import { DataService } from './core/services/data.service';
 import { QuizService } from './core/services/quiz.service';
 import { METIERS_NOUVEAUX, estNouveau } from './core/utils/nouveaux';
+import { Ecoles } from './features/double-diplome/pages/ecoles/ecoles';
 import { FicheEcole } from './features/double-diplome/pages/fiche-ecole/fiche-ecole';
+import { FicheProgramme } from './features/double-diplome/pages/fiche-programme/fiche-programme';
 import { FicheMetier } from './features/metiers/pages/fiche-metier/fiche-metier';
 import { Metiers } from './features/metiers/pages/metiers/metiers';
 import { Atlas } from './features/orientation/pages/atlas/atlas';
@@ -142,10 +144,83 @@ describe('Pages avec les données de référence', () => {
     expect(el.querySelectorAll('app-metier-card').length).toBe(forts);
   });
 
-  it('fiche école : programmes, filières et champs à compléter signalés', async () => {
+  it('fiche école : une carte par programme, avec ses 3 pastilles', async () => {
     const el = await afficher(FicheEcole, { id: 'telecom-paris' });
-    expect(el.querySelectorAll('app-programme-bloc').length).toBeGreaterThan(0);
-    expect(el.textContent).toContain('Filières');
+    const n = (programmes as any[]).filter((p) => p.ecoleId === 'telecom-paris').length;
+    expect(el.querySelectorAll('app-programme-carte').length).toBe(n);
+    expect(el.querySelector('app-programme-carte .pastilles')?.textContent).toContain(
+      'Moyenne min.',
+    );
+  });
+
+  it('fiche programme ENSTA : 5 pastilles, stage d’été, pôles et dernier appel', async () => {
+    const el = await afficher(FicheProgramme, { id: 'ensta-paris-mnd' });
+    const pastilles = [...el.querySelectorAll('.essentiel .pastille dd')].map((x) =>
+      x.textContent?.trim(),
+    );
+    expect(pastilles).toEqual([
+      '2 au maximum',
+      '13,5 / 13,25',
+      '750',
+      "Mi-mars (session d'information fin février)",
+      '1 semestre (S5, 1er semestre 2026-2027) ; 30 ECTS au moins à valider',
+    ]);
+    expect(el.querySelector('.stage')?.textContent).toContain('obligatoire');
+    expect(el.textContent).toContain('Calendrier du dernier appel (2026)');
+    expect(el.querySelector('.prochain')?.textContent).toContain('2027');
+    const ensta = (programmes as any[]).find((p) => p.id === 'ensta-paris-mnd');
+    expect(el.querySelectorAll('.etiquette.pole').length).toBe(
+      ensta.filieres.filter((f: any) => f.groupe).length,
+    );
+  });
+
+  it('fiche programme : une valeur absente s’affiche « — », jamais masquée', async () => {
+    const el = await afficher(FicheProgramme, { id: 'cnam-mnd' });
+    const pastilles = [...el.querySelectorAll('.essentiel .pastille')];
+    expect(pastilles.length).toBe(5);
+    expect(
+      pastilles.filter((x) => x.querySelector('dd')?.textContent?.trim() === '—').length,
+    ).toBeGreaterThanOrEqual(3);
+  });
+
+  it('INP Toulouse : plus sous Embarqué ni Signal-Image, toujours sous IoT', async () => {
+    for (const id of ['em', 'sm']) {
+      expect((await afficher(FicheDomaine, { id })).textContent).not.toContain('Toulouse INP');
+      TestBed.resetTestingModule();
+    }
+    expect((await afficher(FicheDomaine, { id: 'iot' })).textContent).toContain('Toulouse INP');
+  });
+
+  it('fiche programme Trente : 12 mois', async () => {
+    const el = await afficher(FicheProgramme, { id: 'unitn-dd' });
+    expect(el.querySelectorAll('.essentiel .pastille dd')[4]?.textContent?.trim()).toBe('12 mois');
+  });
+
+  it('double diplôme : frise « Quand candidater ? » et moyenne qui grise sans masquer', async () => {
+    TestBed.configureTestingModule({ imports: [Ecoles], providers: testProviders });
+    chargerDonnees();
+    const fixture = TestBed.createComponent(Ecoles);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const tous = programmes as any[];
+    const avecMois = tous.filter((p) => p.moisLancementAppel).length;
+    expect(el.querySelectorAll('.mois a.point').length).toBe(avecMois);
+    expect(el.querySelectorAll('.liste-inconnus a').length).toBe(tous.length - avecMois);
+    expect(el.querySelector('.mois > li')?.textContent).toContain('Sep');
+
+    const champ = el.querySelector<HTMLInputElement>('#ma-moyenne')!;
+    champ.value = '13,3';
+    champ.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    const grisees = [...el.querySelectorAll('app-programme-carte.grise a.lien')].map((a) =>
+      a.getAttribute('href'),
+    );
+    // Seuils INDP1 au-dessus de 13,3 : Télécom Paris (15,5) et ENSTA (13,5) ; Trente (13,25) et les seuils vides restent normaux.
+    expect(grisees).toEqual([
+      '/double-diplome/programme/telecom-paris-dd',
+      '/double-diplome/programme/ensta-paris-mnd',
+    ]);
+    expect(el.querySelectorAll('app-programme-carte').length).toBe(tous.length);
   });
 
   it('quiz : 16 affirmations puis l’écran des ambitions', async () => {

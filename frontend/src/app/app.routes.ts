@@ -75,9 +75,16 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        title: `Double diplôme | ${TITRE}`,
+        title: `Double diplôme et mobilité | ${TITRE}`,
         loadComponent: () =>
           import('./features/double-diplome/pages/ecoles/ecoles').then((m) => m.Ecoles),
+      },
+      {
+        path: 'programme/:id',
+        loadComponent: () =>
+          import('./features/double-diplome/pages/fiche-programme/fiche-programme').then(
+            (m) => m.FicheProgramme,
+          ),
       },
       {
         path: ':id',

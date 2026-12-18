@@ -1,18 +1,24 @@
 <section class="page">
   <app-page-header
-    heading="Double diplôme"
-    subtitle="Trouve les écoles selon ton domaine, le type de séjour, le pays et ton rang."
+    heading="Double diplôme et mobilité"
+    subtitle="Repère quand candidater, puis compare les programmes selon ton domaine, ton rang et ta moyenne."
   />
 
   <app-async-state
     [status]="data.status()"
     [error]="data.error()"
     (retry)="data.load()"
-    label="Chargement des écoles…"
+    label="Chargement des programmes…"
     reserve="75vh"
     [lines]="5"
   >
-    <div class="filters-grid" role="search" aria-label="Filtres des écoles">
+    <app-frise-appels [programmes]="programmes()" [maMoyenne]="maMoyenne()" />
+
+    @if (regles(); as r) {
+      <app-regles-mobilite [regles]="r" />
+    }
+
+    <div class="filters-grid" role="search" aria-label="Filtres des programmes">
       <fieldset>
         <legend class="filter-title">Domaine enseigné</legend>
         <div class="chips">
@@ -107,24 +113,40 @@
           >Laisse vide pour tout voir. Les écoles sans rang renseigné restent affichées.</span
         >
       </div>
+
+      <div class="field rang">
+        <label for="ma-moyenne" class="filter-title">Ma moyenne INDP1 (facultatif)</label>
+        <input
+          id="ma-moyenne"
+          type="text"
+          inputmode="decimal"
+          placeholder="Ex. 13,5"
+          [value]="moyenneInput()"
+          (input)="onMoyenneChange($event)"
+          aria-describedby="moyenne-aide"
+        />
+        <span id="moyenne-aide" class="hint"
+          >Les programmes au seuil plus haut sont grisés, pas masqués.</span
+        >
+      </div>
     </div>
 
-    <h2 class="sr-only">Écoles correspondant aux filtres</h2>
+    <h2 class="sr-only">Programmes correspondant aux filtres</h2>
     <p class="count" role="status">
-      {{ filteredEcoles().length }} école{{ filteredEcoles().length > 1 ? 's' : '' }} trouvée{{
-        filteredEcoles().length > 1 ? 's' : ''
+      {{ programmes().length }} programme{{ programmes().length > 1 ? 's' : '' }} trouvé{{
+        programmes().length > 1 ? 's' : ''
       }}
     </p>
 
-    @if (filteredEcoles().length > 0) {
+    @if (programmes().length > 0) {
       <div class="grid-cards">
-        @for (ecole of filteredEcoles(); track ecole.id) {
-          <app-school-card [ecole]="ecole" />
+        @for (p of programmes(); track p.id) {
+          <app-programme-carte [programme]="p" [grise]="grise(p)" />
         }
       </div>
     } @else {
       <app-empty-state
-        heading="Aucune école trouvée"
+        heading="Aucun programme trouvé"
         message="Élargis tes filtres : change de type, de pays, de domaine ou de rang."
       />
       <p class="reset">

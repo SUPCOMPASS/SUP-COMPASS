@@ -278,6 +278,34 @@ export type Programme = {
   /** Vrai quand l'éligibilité ou les étapes sont celles communes à tous les programmes de l'école. */
   eligibiliteCommune?: boolean;
   etapesCommunes?: boolean;
+  /** Année de l'offre décrite (ex. 2026-2027). */
+  anneeReference: string | null;
+  /** Moment habituel de l'appel, en clair (ex. « 2e semaine de mars »). */
+  periodeAppel: string | null;
+  /** Seuils sur 20, session principale. */
+  moyenneIndp1Min: number | null;
+  moyenneS3Min: number | null;
+  toeicMin: number | null;
+  /** Stage d'été de 2A pour les admis. */
+  stageIngenieur: StageIngenieur | null;
+};
+
+export type StageIngenieur = 'obligatoire' | 'facultatif';
+
+/** Règlement commun des mobilités (GET /mobilite/regles). */
+export type MobiliteRegles = {
+  eligibilite: string[];
+  regles: string[];
+  etapes: string[];
+  bourses: { type: string; pour: string | null; regle: string | null }[];
+  flux: {
+    annee: string;
+    dd: number;
+    mnd: number;
+    total: number;
+    boursesNationales: number | null;
+    boursesAutres: number | null;
+  }[];
 };
 
 // ---------- Référentiels ----------

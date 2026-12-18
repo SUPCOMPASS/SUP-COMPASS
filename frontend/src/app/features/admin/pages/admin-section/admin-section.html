@@ -32,7 +32,7 @@
           @case ('select') {
             <select [id]="'f-' + f.key" (change)="setValue(f.key, $event)">
               @for (o of f.options; track o) {
-                <option [value]="o" [selected]="values()[f.key] === o">{{ o }}</option>
+                <option [value]="o" [selected]="values()[f.key] === o">{{ o || '—' }}</option>
               }
             </select>
           }
@@ -40,6 +40,7 @@
             <input
               [id]="'f-' + f.key"
               type="number"
+              step="any"
               [value]="values()[f.key]"
               (input)="setValue(f.key, $event)"
             />

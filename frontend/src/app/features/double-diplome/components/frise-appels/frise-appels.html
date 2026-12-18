@@ -1,0 +1,55 @@
+<section class="card frise" aria-labelledby="titre-frise">
+  <div class="tete">
+    <h2 id="titre-frise">Quand candidater ?</h2>
+    <p class="legende" aria-hidden="true">
+      <span class="point dd"></span> Double diplôme <span class="point mnd"></span> Mobilité
+    </p>
+  </div>
+  <ol class="mois">
+    @for (m of frise().mois; track m.nom) {
+      <li [class.vide]="!m.programmes.length">
+        <span class="nom"
+          ><span aria-hidden="true">{{ abrege(m.nom) }}</span
+          ><span class="sr-only">{{ m.nom }}</span></span
+        >
+        <ul class="points">
+          @for (p of m.programmes; track p.id) {
+            <li>
+              <a
+                class="point"
+                [class.dd]="p.type === 'DD'"
+                [class.mnd]="p.type === 'MND'"
+                [class.grise]="grise(p)"
+                [routerLink]="['/double-diplome/programme', p.id]"
+                [attr.aria-label]="libelle(p)"
+                [title]="libelle(p)"
+              ></a>
+            </li>
+          }
+        </ul>
+      </li>
+    }
+  </ol>
+  @if (frise().inconnus.length) {
+    <div class="inconnus">
+      <span class="nom">Date inconnue</span>
+      <ul class="liste-inconnus">
+        @for (p of frise().inconnus; track p.id) {
+          <li>
+            <a
+              [routerLink]="['/double-diplome/programme', p.id]"
+              [class.grise]="grise(p)"
+              [attr.aria-label]="libelle(p)"
+              ><span
+                class="point"
+                [class.dd]="p.type === 'DD'"
+                [class.mnd]="p.type === 'MND'"
+              ></span
+              >{{ ecole(p) }}</a
+            >
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</section>

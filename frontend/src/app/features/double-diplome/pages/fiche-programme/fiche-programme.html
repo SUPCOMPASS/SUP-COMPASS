@@ -1,0 +1,250 @@
+@if (data.status() === 'ready') {
+  @if (programme(); as p) {
+    <section class="page">
+      <app-page-header [heading]="p.intitule" [crumbs]="crumbs()" />
+
+      <p class="identite">
+        <a [routerLink]="['/double-diplome', p.ecoleId]">{{ ecoleNom() }}</a>
+        <span class="type" [class.mnd]="p.type === 'MND'">
+          @if (p.type === 'DD') {
+            <app-info-bulle terme="double-diplome">{{ libelleType() }}</app-info-bulle>
+          } @else {
+            <app-info-bulle terme="mobilite">{{ libelleType() }}</app-info-bulle>
+          }
+        </span>
+        @if (p.anneeReference) {
+          <span class="hint">Offre {{ p.anneeReference }}</span>
+        }
+      </p>
+
+      <dl class="pastilles essentiel" aria-label="L’essentiel">
+        @for (x of pastilles(); track x.label) {
+          <div class="pastille">
+            <dt>{{ x.label }}</dt>
+            <dd>{{ x.valeur }}</dd>
+          </div>
+        }
+      </dl>
+      <p class="stage" [class.obligatoire]="stage() === 'obligatoire'">
+        @if (stage(); as s) {
+          <app-info-bulle [texte]="sensStage()">Stage d’été</app-info-bulle> : {{ s }}
+        } @else {
+          Stage d’été : —
+        }
+      </p>
+
+      @if (domaines().length) {
+        <p class="domaines">
+          Prépare à :
+          @for (d of domaines(); track d.id; let last = $last) {
+            <a [routerLink]="['/domaines/domaine', d.id]">{{ d.nom }}</a>{{ last ? '' : ' · ' }}
+          }
+        </p>
+      }
+
+      <details class="repli">
+        <summary>
+          Conditions <span class="compte">{{ p.eligibilite.length }}</span>
+        </summary>
+        <div class="repli-corps">
+          @if (p.eligibilite.length) {
+            <ul class="plain-list">
+              @for (x of p.eligibilite; track x) {
+                <li>{{ x }}</li>
+              }
+            </ul>
+          } @else {
+            <p>—</p>
+          }
+        </div>
+      </details>
+
+      <details class="repli">
+        <summary>
+          Étapes <span class="compte">{{ p.etapes.length }}</span>
+        </summary>
+        <div class="repli-corps">
+          @if (p.etapes.length) {
+            <ol class="plain-list">
+              @for (x of p.etapes; track x) {
+                <li>{{ x }}</li>
+              }
+            </ol>
+          } @else {
+            <p>—</p>
+          }
+        </div>
+      </details>
+
+      <details class="repli">
+        <summary>
+          Documents à préparer <span class="compte">{{ p.documents.length }}</span>
+        </summary>
+        <div class="repli-corps">
+          @if (p.documents.length) {
+            <ul class="plain-list">
+              @for (x of p.documents; track x) {
+                <li>{{ x }}</li>
+              }
+            </ul>
+          } @else {
+            <p>—</p>
+          }
+        </div>
+      </details>
+
+      <details class="repli">
+        <summary>Bourses et frais</summary>
+        <div class="repli-corps">
+          <p><strong>Frais de scolarité :</strong> {{ texte(p.fraisScolarite) }}</p>
+          <p><strong>Logement :</strong> {{ texte(p.logement) }}</p>
+          <p><strong>Bourses :</strong> {{ p.bourses.length ? '' : '—' }}</p>
+          @if (p.bourses.length) {
+            <ul class="plain-list">
+              @for (b of p.bourses; track b.type) {
+                <li>
+                  <strong>{{ b.type }}</strong> : {{ texte(b.detail) }}
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </details>
+
+      <details class="repli">
+        <summary>
+          <app-info-bulle terme="filiere">Filières</app-info-bulle>
+          <span class="compte">{{ p.filieres.length }}</span>
+        </summary>
+        <div class="repli-corps">
+          @if (p.filieres.length) {
+            <ul class="filieres">
+              @for (f of p.filieres; track f.id) {
+                <li>
+                  <span class="filiere-nom">{{ f.nom }}</span>
+                  @if (f.code && f.code !== f.nom) {
+                    <span class="etiquette">{{ f.code }}</span>
+                  }
+                  @if (f.groupe) {
+                    <span class="etiquette pole">{{ f.groupe }}</span>
+                  }
+                  @if (f.description) {
+                    <span class="hint description">{{ f.description }}</span>
+                  }
+                  @if (f.domaines.length) {
+                    <span class="tags-row">
+                      @for (d of f.domaines; track d) {
+                        <a class="tag" [routerLink]="['/domaines/domaine', d]">{{
+                          nomDomaine(d)
+                        }}</a>
+                      }
+                    </span>
+                  }
+                </li>
+              }
+            </ul>
+          } @else {
+            <p>—</p>
+          }
+        </div>
+      </details>
+
+      <details class="repli">
+        <summary>
+          Calendrier du dernier appel{{ anneeAppel() ? ' (' + anneeAppel() + ')' : '' }}
+        </summary>
+        <div class="repli-corps">
+          <p class="prochain">
+            Prochain appel attendu :
+            <strong
+              >{{ texte(p.periodeAppel)
+              }}{{ p.periodeAppel && anneeAppel() ? ' ' + (anneeAppel()! + 1) : '' }}</strong
+            >
+          </p>
+          @if (calendrier().length) {
+            <ol class="dates" aria-label="Dates du dernier appel (passées)">
+              @for (c of calendrier(); track c.etape) {
+                <li>
+                  <span class="point" aria-hidden="true"></span>
+                  <time [attr.datetime]="c.date">{{ date(c.date) }}</time>
+                  <span class="etape">{{ c.etape }}</span>
+                </li>
+              }
+            </ol>
+          } @else {
+            <p>Dates du dernier appel : —</p>
+          }
+        </div>
+      </details>
+
+      <details class="repli">
+        <summary>En détail</summary>
+        <div class="repli-corps">
+          <dl class="detail">
+            <dt>Diplôme obtenu</dt>
+            <dd>{{ texte(p.diplomeObtenu) }}</dd>
+            <dt>Entrée</dt>
+            <dd>{{ texte(p.entree) }}</dd>
+            <dt>Durée</dt>
+            <dd>{{ texte(p.dureeTexte) }}</dd>
+            <dt>Langue</dt>
+            <dd>{{ texte(p.langue) }}</dd>
+          </dl>
+          @if (p.notes.length) {
+            <ul class="plain-list">
+              @for (x of p.notes; track x) {
+                <li>{{ x }}</li>
+              }
+            </ul>
+          }
+          @if (p.liens.length) {
+            <ul class="plain-list">
+              @for (l of p.liens; track l.url) {
+                <li>
+                  <a [href]="l.url" target="_blank" rel="noopener noreferrer"
+                    >{{ l.titre }}<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span> ↗</a
+                  >
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </details>
+
+      @if (p.aCompleter.length) {
+        <details class="repli">
+          <summary>
+            Infos encore manquantes <span class="compte">{{ p.aCompleter.length }}</span>
+          </summary>
+          <div class="repli-corps">
+            <ul class="manquantes">
+              @for (x of p.aCompleter; track x) {
+                <li class="etiquette">{{ x }}</li>
+              }
+            </ul>
+            <p class="hint">Tu es parti dans ce programme ? Aide-nous à compléter.</p>
+          </div>
+        </details>
+      }
+    </section>
+  } @else {
+    <section class="page">
+      <app-empty-state
+        heading="Programme introuvable"
+        message="Ce programme n’existe pas ou a été supprimé."
+        actionLabel="Retour au double diplôme"
+        actionLink="/double-diplome"
+      />
+    </section>
+  }
+} @else {
+  <section class="page">
+    <app-async-state
+      [status]="data.status()"
+      [error]="data.error()"
+      (retry)="data.load()"
+      label="Chargement de la fiche…"
+      [lines]="6"
+    />
+  </section>
+}

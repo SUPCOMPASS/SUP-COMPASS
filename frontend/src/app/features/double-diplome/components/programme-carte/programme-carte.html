@@ -1,0 +1,28 @@
+@let p = programme();
+<article class="card hoverable">
+  @if (avecEcole() && ecole(); as e) {
+    <app-ecole-visuel [ecole]="e" format="vignette" />
+    <p class="ecole">{{ e.nom }}</p>
+  }
+  <p class="type" [class.mnd]="p.type === 'MND'">{{ libelleType() }}</p>
+  <h3>
+    <a class="lien" [routerLink]="['/double-diplome/programme', p.id]">{{ p.intitule }}</a>
+  </h3>
+  <dl class="pastilles">
+    <div class="pastille">
+      <dt>Places</dt>
+      <dd>{{ places() }}</dd>
+    </div>
+    <div class="pastille">
+      <dt>Moyenne min.</dt>
+      <dd>{{ moyennes() }}</dd>
+    </div>
+    <div class="pastille">
+      <dt>Appel</dt>
+      <dd>{{ appel() }}</dd>
+    </div>
+  </dl>
+  @if (grise()) {
+    <p class="note-grise">Seuil INDP1 au-dessus de ta moyenne</p>
+  }
+</article>

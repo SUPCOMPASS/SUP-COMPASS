@@ -21,6 +21,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'domaines/domaine/:id', renderMode: RenderMode.Server },
   { path: 'domaines/combo/:id', renderMode: RenderMode.Server },
   { path: 'metiers/:id', renderMode: RenderMode.Server },
+  { path: 'double-diplome/programme/:id', renderMode: RenderMode.Server },
   { path: 'double-diplome/:id', renderMode: RenderMode.Server },
   // Zones protégées (session dans le navigateur) → rendues côté client
   { path: 'profil', renderMode: RenderMode.Client },

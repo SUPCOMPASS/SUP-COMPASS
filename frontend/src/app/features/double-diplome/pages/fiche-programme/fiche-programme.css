@@ -1,0 +1,151 @@
+:host {
+  display: block;
+}
+.identite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: -4px 0 14px;
+}
+.identite a {
+  font-weight: 600;
+}
+.type {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+.type.mnd {
+  color: #b45f06;
+}
+.essentiel {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.essentiel .pastille {
+  padding: 6px 14px;
+}
+.essentiel .pastille dd {
+  font-size: 15px;
+}
+.stage {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.stage.obligatoire {
+  border-color: #f1cfa6;
+  background: var(--niv-orange-fond);
+}
+.domaines {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.filieres {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.filieres li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.filieres li:last-child {
+  border-bottom: 0;
+}
+.filiere-nom {
+  font-weight: 600;
+}
+.etiquette.pole {
+  border-color: #b9cde4;
+  color: var(--navy);
+}
+.description {
+  flex-basis: 100%;
+}
+.tags-row {
+  margin: 0;
+}
+.tags-row a.tag {
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.tags-row a.tag:hover,
+.tags-row a.tag:focus-visible {
+  border-color: var(--blue);
+}
+.prochain {
+  margin: 0 0 12px;
+}
+/* Frise des dates du dernier appel : passées, donc en gris. */
+.dates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 0;
+}
+.dates li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 140px;
+  padding: 14px 12px 0 0;
+  border-top: 2px solid var(--line);
+  color: var(--mute);
+  font-size: 13px;
+}
+.dates .point {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--niv-gris);
+  border: 2px solid var(--bg);
+}
+.dates time {
+  font-weight: 600;
+  color: var(--ink);
+}
+.detail {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.detail dt {
+  color: var(--mute);
+}
+.detail dd {
+  margin: 0;
+}
+.manquantes {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.manquantes .etiquette {
+  background: var(--soft);
+}

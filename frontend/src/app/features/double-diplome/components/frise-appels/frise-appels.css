@@ -1,0 +1,132 @@
+:host {
+  display: block;
+  margin-bottom: 20px;
+}
+.tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.legende {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.legende .point:last-of-type {
+  margin-left: 8px;
+}
+.mois {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  border-top: 2px solid var(--line);
+}
+.mois > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-left: 1px dashed var(--line);
+  min-height: 70px;
+}
+.mois > li:first-child {
+  border-left: 0;
+}
+.nom {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.vide .nom {
+  color: var(--mute);
+  font-weight: 500;
+}
+.points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+}
+.point {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+a.point {
+  transition: transform 0.12s ease;
+}
+a.point:hover,
+a.point:focus-visible {
+  transform: scale(1.35);
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+.point.dd {
+  background: var(--blue);
+}
+.point.mnd {
+  background: var(--org);
+}
+.grise {
+  opacity: 0.3;
+}
+.inconnus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.liste-inconnus {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+}
+.liste-inconnus a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.liste-inconnus a:hover,
+.liste-inconnus a:focus-visible {
+  text-decoration: underline;
+}
+.liste-inconnus .point {
+  width: 10px;
+  height: 10px;
+}
+@media (max-width: 560px) {
+  .mois {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+  .mois > li:nth-child(7) {
+    border-left: 0;
+  }
+}

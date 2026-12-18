@@ -383,3 +383,30 @@ details.repli > .repli-corps {
     transition: none;
   }
 }
+
+/* Pastilles d'information d'un programme (valeur vide : « — ») */
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+.pastille {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+}
+.pastille dt {
+  font-size: 11.5px;
+  color: var(--mute);
+}
+.pastille dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}

@@ -35,7 +35,7 @@
 
       <div class="programmes">
         @for (p of programmes(); track p.id) {
-          <app-programme-bloc [programme]="p" [deadline]="e.deadline" />
+          <app-programme-carte [programme]="p" [avecEcole]="false" />
         } @empty {
           <p class="hint">Aucun programme renseigné pour cette école.</p>
         }

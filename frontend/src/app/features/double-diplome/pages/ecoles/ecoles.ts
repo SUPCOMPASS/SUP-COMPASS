@@ -1,40 +1,62 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { DataService } from '../../../../core/services/data.service';
+import { ApiService } from '../../../../core/services/api.service';
 import { AsyncState } from '../../../../shared/components/async-state/async-state';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { Ecole, TypeProgramme } from '../../../../core/models/models';
-import { LIBELLE_TYPE, SchoolCard } from '../../../../shared/components/school-card/school-card';
+import { Ecole, MobiliteRegles, Programme, TypeProgramme } from '../../../../core/models/models';
+import { LIBELLE_TYPE, seuilAuDessus } from '../../../../core/utils/programmes';
+import { ProgrammeCarte } from '../../components/programme-carte/programme-carte';
+import { FriseAppels } from '../../components/frise-appels/frise-appels';
+import { ReglesMobilite } from '../../components/regles-mobilite/regles-mobilite';
 
 const TOUS = 'all';
 
-export type FiltresEcoles = { pays: string; type: string; domaine: string; rang: number };
+export type FiltresProgrammes = { pays: string; type: string; domaine: string; rang: number };
+
+/** Un rang non renseigné (null) ne masque jamais : seules les bornes connues sont comparées. */
+function rangDansBornes(ecole: Pick<Ecole, 'rangMin' | 'rangMax'>, rang: number): boolean {
+  return (
+    isNaN(rang) ||
+    ((ecole.rangMin === null || rang >= ecole.rangMin) &&
+      (ecole.rangMax === null || rang <= ecole.rangMax))
+  );
+}
 
 /**
- * Filtre les écoles. Un rang non renseigné (null) ne masque jamais l'école :
- * seules les bornes connues sont comparées au rang de l'étudiant.
+ * Filtre les programmes. Le pays et le rang sont ceux de l'école (filtre par rang inchangé :
+ * bornes de l'école, un rang inconnu ne masque jamais) ; le type et les domaines, ceux du programme.
  */
-export function filtrerEcoles(ecoles: readonly Ecole[], f: FiltresEcoles): Ecole[] {
-  return ecoles.filter((ecole) => {
-    const matchPays = f.pays === TOUS || ecole.pays === f.pays;
-    const matchType = f.type === TOUS || ecole.types.includes(f.type as TypeProgramme);
-    const matchDom = f.domaine === TOUS || ecole.domaines.includes(f.domaine);
-    const matchRang =
-      isNaN(f.rang) ||
-      ((ecole.rangMin === null || f.rang >= ecole.rangMin) &&
-        (ecole.rangMax === null || f.rang <= ecole.rangMax));
+export function filtrerProgrammes(
+  programmes: readonly Programme[],
+  ecoles: ReadonlyMap<string, Ecole>,
+  f: FiltresProgrammes,
+): Programme[] {
+  return programmes.filter((p) => {
+    const ecole = ecoles.get(p.ecoleId);
+    const matchPays = f.pays === TOUS || ecole?.pays === f.pays;
+    const matchType = f.type === TOUS || p.type === f.type;
+    const matchDom = f.domaine === TOUS || p.domaines.includes(f.domaine);
+    const matchRang = !ecole || rangDansBornes(ecole, f.rang);
     return matchPays && matchType && matchDom && matchRang;
   });
 }
 
+/** « 13,5 » ou « 13.5 » → 13.5 ; vide ou hors de 0-20 → null (rien n'est grisé). */
+export function lireMoyenne(saisie: string): number | null {
+  const n = Number(saisie.trim().replace(',', '.'));
+  return saisie.trim() && Number.isFinite(n) && n >= 0 && n <= 20 ? n : null;
+}
+
 @Component({
   selector: 'app-ecoles',
-  imports: [PageHeader, SchoolCard, EmptyState, AsyncState],
+  imports: [PageHeader, ProgrammeCarte, FriseAppels, ReglesMobilite, EmptyState, AsyncState],
   templateUrl: './ecoles.html',
   styleUrl: './ecoles.css',
 })
 export class Ecoles {
   protected readonly data = inject(DataService);
+  private readonly api = inject(ApiService);
 
   protected readonly tous = TOUS;
 
@@ -52,18 +74,46 @@ export class Ecoles {
   protected readonly selectedType = signal<string>(TOUS);
   protected readonly selectedDomaine = signal<string>(TOUS);
   protected readonly rangInput = signal('');
+  protected readonly moyenneInput = signal('');
+  protected readonly maMoyenne = computed(() => lireMoyenne(this.moyenneInput()));
 
-  protected readonly filteredEcoles = computed(() =>
-    filtrerEcoles(this.data.ecoles.items(), {
+  private readonly ecolesParId = computed(
+    () => new Map(this.data.ecoles.items().map((e) => [e.id, e])),
+  );
+
+  /** Doubles diplômes d'abord, puis mobilités ; l'ordre des données est gardé dans chaque groupe. */
+  protected readonly programmes = computed(() =>
+    filtrerProgrammes(this.data.programmes.items(), this.ecolesParId(), {
       pays: this.selectedPays(),
       type: this.selectedType(),
       domaine: this.selectedDomaine(),
       rang: parseInt(this.rangInput(), 10),
-    }),
+    }).sort((a, b) => Number(a.type !== 'DD') - Number(b.type !== 'DD')),
   );
+
+  /** Règlement commun des mobilités (encadré « Règles à connaître »). */
+  protected readonly regles = signal<MobiliteRegles | null>(null);
+
+  constructor() {
+    // Chargé dans le navigateur seulement (pas pendant le pré-rendu) ; sans réponse, l'encadré n'apparaît pas.
+    afterNextRender(() => {
+      this.api.get<MobiliteRegles>('/mobilite/regles').then(
+        (r) => this.regles.set(r),
+        () => undefined,
+      );
+    });
+  }
+
+  protected grise(p: Programme): boolean {
+    return seuilAuDessus(p, this.maMoyenne());
+  }
 
   protected onRangChange(event: Event): void {
     this.rangInput.set((event.target as HTMLInputElement).value);
+  }
+
+  protected onMoyenneChange(event: Event): void {
+    this.moyenneInput.set((event.target as HTMLInputElement).value);
   }
 
   protected reset(): void {
@@ -71,5 +121,6 @@ export class Ecoles {
     this.selectedType.set(TOUS);
     this.selectedDomaine.set(TOUS);
     this.rangInput.set('');
+    this.moyenneInput.set('');
   }
 }

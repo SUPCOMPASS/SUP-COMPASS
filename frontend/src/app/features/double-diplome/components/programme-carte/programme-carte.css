@@ -1,0 +1,62 @@
+:host {
+  display: block;
+  transition: opacity 0.15s ease;
+}
+:host(.grise) {
+  opacity: 0.45;
+}
+:host(.grise):hover,
+:host(.grise):focus-within {
+  opacity: 0.8;
+}
+article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+}
+.ecole {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.type {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.type.mnd {
+  color: #b45f06;
+}
+h3 {
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+/* Toute la carte est cliquable. */
+.lien {
+  color: var(--navy);
+  text-decoration: none;
+}
+.lien::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.lien:focus-visible {
+  outline: none;
+}
+article:has(.lien:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.note-grise {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--mute);
+}
