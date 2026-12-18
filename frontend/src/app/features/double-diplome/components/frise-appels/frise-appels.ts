@@ -1,8 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Programme } from '../../../../core/models/models';
-import { DataService } from '../../../../core/services/data.service';
-import { LIBELLE_TYPE, placerSurFrise, seuilAuDessus } from '../../../../core/utils/programmes';
+import { Programme } from '@core/models/models';
+import { DataService } from '@core/services/data.service';
+import { LIBELLE_TYPE, placerSurFrise, seuilAuDessus } from '@core/utils/programmes';
 
 /** Abréviations usuelles (juin et juillet restent distincts). */
 const ABREGES: Record<string, string> = {

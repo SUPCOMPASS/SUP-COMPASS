@@ -1,9 +1,9 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Programme } from '../../../../core/models/models';
-import { DataService } from '../../../../core/services/data.service';
-import { LIBELLE_TYPE, moyennesMin, texte } from '../../../../core/utils/programmes';
-import { EcoleVisuel } from '../../../../shared/components/ecole-visuel/ecole-visuel';
+import { Programme } from '@core/models/models';
+import { DataService } from '@core/services/data.service';
+import { LIBELLE_TYPE, moyennesMin, texte } from '@core/utils/programmes';
+import { EcoleVisuel } from '@shared/components/ecole-visuel/ecole-visuel';
 
 /** Carte d'un programme : école, type, intitulé et 3 pastilles (places, moyenne min., appel). */
 @Component({

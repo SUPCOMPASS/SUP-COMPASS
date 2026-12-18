@@ -1,10 +1,10 @@
 import { DatePipe } from '@angular/common';
 import { Component, afterNextRender, inject, signal } from '@angular/core';
-import { MessageRecu } from '../../../../core/models/models';
-import { ApiService } from '../../../../core/services/api.service';
-import { LoadStatus } from '../../../../core/services/data.service';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
+import { MessageRecu } from '@core/models/models';
+import { ApiService } from '@core/services/api.service';
+import { LoadStatus } from '@core/services/data.service';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { EmptyState } from '@shared/components/empty-state/empty-state';
 
 type Message = MessageRecu;
 

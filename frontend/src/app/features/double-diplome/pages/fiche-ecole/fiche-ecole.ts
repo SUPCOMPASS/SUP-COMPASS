@@ -1,13 +1,13 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { DataService } from '../../../../core/services/data.service';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
+import { DataService } from '@core/services/data.service';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { EmptyState } from '@shared/components/empty-state/empty-state';
+import { InfoBulle } from '@shared/components/info-bulle/info-bulle';
+import { PageHeader } from '@shared/components/page-header/page-header';
 import { ProgrammeCarte } from '../../components/programme-carte/programme-carte';
-import { EcoleVisuel } from '../../../../shared/components/ecole-visuel/ecole-visuel';
+import { EcoleVisuel } from '@shared/components/ecole-visuel/ecole-visuel';
 
 @Component({
   selector: 'app-fiche-ecole',

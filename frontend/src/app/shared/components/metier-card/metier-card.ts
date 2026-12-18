@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Metier } from '../../../core/models/models';
+import { Metier } from '@core/models/models';
 import { NiveauBadge } from '../niveau-badge/niveau-badge';
 
 /**

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
+import { PageHeader } from '@shared/components/page-header/page-header';
 
 @Component({
   selector: 'app-admin-layout',

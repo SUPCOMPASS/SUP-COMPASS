@@ -1,19 +1,19 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AuthService } from '../../../../core/services/auth.service';
-import { DataService } from '../../../../core/services/data.service';
-import { ProfileService } from '../../../../core/services/profile.service';
-import { QuizService } from '../../../../core/services/quiz.service';
+import { AuthService } from '@core/services/auth.service';
+import { DataService } from '@core/services/data.service';
+import { ProfileService } from '@core/services/profile.service';
+import { QuizService } from '@core/services/quiz.service';
 import {
   NOTE_NEUTRE,
   SEUIL_PRUDENCE,
   classerDomaines,
   facteurAmplification,
   orienter,
-} from '../../../../core/utils/matching';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
+} from '@core/utils/matching';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { InfoBulle } from '@shared/components/info-bulle/info-bulle';
+import { PageHeader } from '@shared/components/page-header/page-header';
 import { OrientationResultat } from '../../components/orientation-resultat/orientation-resultat';
 
 type Phase = 'affirmations' | 'ambitions' | 'resultat';

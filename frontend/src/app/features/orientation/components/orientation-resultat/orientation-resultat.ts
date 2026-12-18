@@ -1,8 +1,8 @@
 import { Component, booleanAttribute, computed, input } from '@angular/core';
-import { DomainePastille } from '../../../../shared/components/domaine-pastille/domaine-pastille';
+import { DomainePastille } from '@shared/components/domaine-pastille/domaine-pastille';
 import { RouterLink } from '@angular/router';
-import { Orientation, lienOrientation, nomOrientation } from '../../../../core/utils/matching';
-import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
+import { Orientation, lienOrientation, nomOrientation } from '@core/utils/matching';
+import { InfoBulle } from '@shared/components/info-bulle/info-bulle';
 
 /** Résultat de l'Atlas : domaine, combinaison ou « + Management », avec le lien direct vers la fiche. */
 @Component({

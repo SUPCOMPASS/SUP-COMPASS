@@ -1,20 +1,20 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { DomainePastille } from '../../../../shared/components/domaine-pastille/domaine-pastille';
+import { DomainePastille } from '@shared/components/domaine-pastille/domaine-pastille';
 import { RouterLink } from '@angular/router';
-import { AuthService } from '../../../../core/services/auth.service';
-import { DataService } from '../../../../core/services/data.service';
-import { ProfileService } from '../../../../core/services/profile.service';
-import { QuizService } from '../../../../core/services/quiz.service';
+import { AuthService } from '@core/services/auth.service';
+import { DataService } from '@core/services/data.service';
+import { ProfileService } from '@core/services/profile.service';
+import { QuizService } from '@core/services/quiz.service';
 import {
   DomaineScore,
   MAX_NOTE,
   NOTE_NEUTRE,
   classerDomaines,
   orienter,
-} from '../../../../core/utils/matching';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
+} from '@core/utils/matching';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { InfoBulle } from '@shared/components/info-bulle/info-bulle';
+import { PageHeader } from '@shared/components/page-header/page-header';
 import { OrientationResultat } from '../../components/orientation-resultat/orientation-resultat';
 
 /** Géométrie du radar (repère SVG) */

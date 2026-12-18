@@ -1,14 +1,14 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../../../core/services/auth.service';
-import { DataService, LoadStatus } from '../../../../core/services/data.service';
-import { ProfileService } from '../../../../core/services/profile.service';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { DomainCard } from '../../../../shared/components/domain-card/domain-card';
-import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { TabDef, Tabs } from '../../../../shared/components/tabs/tabs';
+import { AuthService } from '@core/services/auth.service';
+import { DataService, LoadStatus } from '@core/services/data.service';
+import { ProfileService } from '@core/services/profile.service';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { DomainCard } from '@shared/components/domain-card/domain-card';
+import { EmptyState } from '@shared/components/empty-state/empty-state';
+import { PageHeader } from '@shared/components/page-header/page-header';
+import { TabDef, Tabs } from '@shared/components/tabs/tabs';
 
 @Component({
   selector: 'app-profil',

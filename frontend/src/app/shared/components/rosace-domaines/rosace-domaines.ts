@@ -1,8 +1,8 @@
 import { Component, booleanAttribute, computed, input, model } from '@angular/core';
 import { LucideDynamicIcon } from '@lucide/angular';
-import { ORDRE_CERCLE, visuelDomaine } from '../../../core/data/domaine-visuel';
-import { Combinaison, Domaine } from '../../../core/models/models';
-import { ID_MANAGEMENT } from '../../../core/utils/matching';
+import { ORDRE_CERCLE, visuelDomaine } from '@core/data/domaine-visuel';
+import { Combinaison, Domaine } from '@core/models/models';
+import { ID_MANAGEMENT } from '@core/utils/matching';
 import { CENTRE, Point, ROSACE, corde, lignes, ordonner, positionCercle } from './geometrie';
 
 type Noeud = {

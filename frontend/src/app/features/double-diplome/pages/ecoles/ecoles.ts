@@ -1,11 +1,11 @@
 import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
-import { DataService } from '../../../../core/services/data.service';
-import { ApiService } from '../../../../core/services/api.service';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { Ecole, MobiliteRegles, Programme, TypeProgramme } from '../../../../core/models/models';
-import { LIBELLE_TYPE, seuilAuDessus } from '../../../../core/utils/programmes';
+import { DataService } from '@core/services/data.service';
+import { ApiService } from '@core/services/api.service';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { EmptyState } from '@shared/components/empty-state/empty-state';
+import { PageHeader } from '@shared/components/page-header/page-header';
+import { Ecole, MobiliteRegles, Programme, TypeProgramme } from '@core/models/models';
+import { LIBELLE_TYPE, seuilAuDessus } from '@core/utils/programmes';
 import { ProgrammeCarte } from '../../components/programme-carte/programme-carte';
 import { FriseAppels } from '../../components/frise-appels/frise-appels';
 import { ReglesMobilite } from '../../components/regles-mobilite/regles-mobilite';

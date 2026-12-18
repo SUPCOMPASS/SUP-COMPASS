@@ -1,6 +1,6 @@
 import { Component, booleanAttribute, computed, input } from '@angular/core';
 import { LucideDynamicIcon } from '@lucide/angular';
-import { visuelDomaine } from '../../../core/data/domaine-visuel';
+import { visuelDomaine } from '@core/data/domaine-visuel';
 
 export type TaillePastille = 'xs' | 'sm' | 'md' | 'lg';
 

@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import domainesJson from '../../../../../../../data/v4/domaines.json';
 import { testProviders } from '../../../../../testing/test-providers';
-import { Domaine } from '../../../../core/models/models';
-import { Orientation } from '../../../../core/utils/matching';
+import { Domaine } from '@core/models/models';
+import { Orientation } from '@core/utils/matching';
 import { OrientationResultat } from './orientation-resultat';
 
 const ia = (domainesJson as unknown as Domaine[]).find((d) => d.id === 'ia')!;

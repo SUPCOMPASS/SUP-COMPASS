@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { testProviders } from '../../../../testing/test-providers';
-import { DataService } from '../../../core/services/data.service';
+import { DataService } from '@core/services/data.service';
 import { InfoBulle } from './info-bulle';
 
 describe('InfoBulle', () => {

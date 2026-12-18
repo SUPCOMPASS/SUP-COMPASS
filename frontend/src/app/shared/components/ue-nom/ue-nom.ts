@@ -1,5 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { DataService } from '../../../core/services/data.service';
+import { DataService } from '@core/services/data.service';
 import { InfoBulle } from '../info-bulle/info-bulle';
 
 /** Nom d'une UE ; le code et le semestre vont en infobulle. */

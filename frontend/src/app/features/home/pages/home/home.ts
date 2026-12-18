@@ -1,9 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DataService } from '../../../../core/services/data.service';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { DomainCard } from '../../../../shared/components/domain-card/domain-card';
-import { RosaceDomaines } from '../../../../shared/components/rosace-domaines/rosace-domaines';
+import { DataService } from '@core/services/data.service';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { DomainCard } from '@shared/components/domain-card/domain-card';
+import { RosaceDomaines } from '@shared/components/rosace-domaines/rosace-domaines';
 
 /** Radar d'exemple (8 compétences, notes de 0 à 5) affiché sur la carte de l'Atlas. */
 const RADAR = { c: 130, r: 92, etiquette: 112 };

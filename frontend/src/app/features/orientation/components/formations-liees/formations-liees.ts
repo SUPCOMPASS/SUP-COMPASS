@@ -1,8 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Filiere } from '../../../../core/models/models';
-import { DataService } from '../../../../core/services/data.service';
-import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
+import { Filiere } from '@core/models/models';
+import { DataService } from '@core/services/data.service';
+import { InfoBulle } from '@shared/components/info-bulle/info-bulle';
 
 /** Lien vers un double diplôme : programme + codes des filières concernées. */
 export type DoubleDiplomeRef = { programmeId: string; filieres: string[] };

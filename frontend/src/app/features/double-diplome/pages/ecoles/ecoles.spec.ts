@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Ecole, Programme } from '../../../../core/models/models';
+import { Ecole, Programme } from '@core/models/models';
 import { testProviders } from '../../../../../testing/test-providers';
 import { Ecoles, filtrerProgrammes, lireMoyenne } from './ecoles';
 

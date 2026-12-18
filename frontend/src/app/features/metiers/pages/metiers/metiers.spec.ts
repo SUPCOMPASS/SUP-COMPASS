@@ -1,7 +1,7 @@
 import metiersJson from '../../../../../../../data/v4/metiers.json';
-import { Metier } from '../../../../core/models/models';
-import { RANG_NIVEAU } from '../../../../core/utils/niveaux';
-import { estNouveau } from '../../../../core/utils/nouveaux';
+import { Metier } from '@core/models/models';
+import { RANG_NIVEAU } from '@core/utils/niveaux';
+import { estNouveau } from '@core/utils/nouveaux';
 import { estSourceDesNiveaux, trierMetiers } from './metiers';
 
 const metiers = metiersJson as unknown as Metier[];

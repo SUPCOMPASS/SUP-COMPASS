@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Parcours } from '../../../core/models/models';
+import { Parcours } from '@core/models/models';
 import { EmptyState } from '../empty-state/empty-state';
 import { InfoBulle } from '../info-bulle/info-bulle';
 import { UeNom } from '../ue-nom/ue-nom';

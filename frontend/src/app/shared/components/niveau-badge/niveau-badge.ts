@@ -1,6 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Niveau } from '../../../core/models/models';
-import { GlossaireService } from '../../../core/services/glossaire.service';
+import { Niveau } from '@core/models/models';
+import { GlossaireService } from '@core/services/glossaire.service';
 import { InfoBulle } from '../info-bulle/info-bulle';
 
 /** Indicateurs affichés en badge (identifiant = terme du glossaire). */

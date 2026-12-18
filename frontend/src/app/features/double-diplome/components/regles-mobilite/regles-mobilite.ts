@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { LucideDynamicIcon, LucideTriangleAlert } from '@lucide/angular';
-import { MobiliteRegles } from '../../../../core/models/models';
-import { estRegleExclusion } from '../../../../core/utils/programmes';
+import { MobiliteRegles } from '@core/models/models';
+import { estRegleExclusion } from '@core/utils/programmes';
 
 /** Règlement commun des mobilités, replié ; les règles d'exclusion sont mises en avant. */
 @Component({

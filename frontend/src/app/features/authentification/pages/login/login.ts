@@ -1,6 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../../../core/services/auth.service';
+import { AuthService } from '@core/services/auth.service';
 
 export type AuthMode = 'login' | 'register' | 'forgot';
 type FieldErrors = { prenom?: string; nom?: string; email?: string; password?: string };

@@ -1,20 +1,20 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
-import { DomainePastille } from '../../../../shared/components/domaine-pastille/domaine-pastille';
+import { DomainePastille } from '@shared/components/domaine-pastille/domaine-pastille';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { AuthService } from '../../../../core/services/auth.service';
-import { DataService } from '../../../../core/services/data.service';
-import { ProfileService } from '../../../../core/services/profile.service';
-import { trierParAvenir } from '../../../../core/utils/niveaux';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { DemandeGrille } from '../../../../shared/components/demande-grille/demande-grille';
-import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
-import { MetierCard } from '../../../../shared/components/metier-card/metier-card';
-import { NiveauBadge } from '../../../../shared/components/niveau-badge/niveau-badge';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { Roadmap } from '../../../../shared/components/roadmap/roadmap';
-import { UeNom } from '../../../../shared/components/ue-nom/ue-nom';
+import { AuthService } from '@core/services/auth.service';
+import { DataService } from '@core/services/data.service';
+import { ProfileService } from '@core/services/profile.service';
+import { trierParAvenir } from '@core/utils/niveaux';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { DemandeGrille } from '@shared/components/demande-grille/demande-grille';
+import { EmptyState } from '@shared/components/empty-state/empty-state';
+import { InfoBulle } from '@shared/components/info-bulle/info-bulle';
+import { MetierCard } from '@shared/components/metier-card/metier-card';
+import { NiveauBadge } from '@shared/components/niveau-badge/niveau-badge';
+import { PageHeader } from '@shared/components/page-header/page-header';
+import { Roadmap } from '@shared/components/roadmap/roadmap';
+import { UeNom } from '@shared/components/ue-nom/ue-nom';
 import { FormationsLiees } from '../../components/formations-liees/formations-liees';
 
 /**

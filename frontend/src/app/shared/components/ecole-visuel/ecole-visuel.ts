@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { Ecole } from '../../../core/models/models';
+import { Ecole } from '@core/models/models';
 
 /**
  * Photo d'une école (bandeau de la fiche ou vignette de la carte), avec son crédit.

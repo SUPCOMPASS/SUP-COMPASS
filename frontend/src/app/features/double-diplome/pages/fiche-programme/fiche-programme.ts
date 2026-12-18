@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { DataService } from '../../../../core/services/data.service';
+import { DataService } from '@core/services/data.service';
 import {
   anneeDernierAppel,
   duree,
@@ -9,11 +9,11 @@ import {
   moyennesMin,
   SENS_STAGE,
   texte,
-} from '../../../../core/utils/programmes';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
+} from '@core/utils/programmes';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { EmptyState } from '@shared/components/empty-state/empty-state';
+import { InfoBulle } from '@shared/components/info-bulle/info-bulle';
+import { PageHeader } from '@shared/components/page-header/page-header';
 
 /**
  * Fiche d'un programme (double diplôme ou mobilité) : l'essentiel visible sans défiler,

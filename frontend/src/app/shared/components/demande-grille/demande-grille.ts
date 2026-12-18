@@ -1,6 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Demande, RegionId } from '../../../core/models/models';
-import { DataService } from '../../../core/services/data.service';
+import { Demande, RegionId } from '@core/models/models';
+import { DataService } from '@core/services/data.service';
 import { InfoBulle } from '../info-bulle/info-bulle';
 import { NiveauBadge } from '../niveau-badge/niveau-badge';
 

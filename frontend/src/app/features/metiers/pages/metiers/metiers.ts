@@ -1,15 +1,15 @@
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
-import { DomainePastille } from '../../../../shared/components/domaine-pastille/domaine-pastille';
-import { Acces, Metier, Niveau, Source } from '../../../../core/models/models';
-import { ApiService } from '../../../../core/services/api.service';
-import { DataService } from '../../../../core/services/data.service';
-import { RANG_NIVEAU, trierParAvenir } from '../../../../core/utils/niveaux';
-import { estNouveau } from '../../../../core/utils/nouveaux';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
-import { MetierCard } from '../../../../shared/components/metier-card/metier-card';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
+import { DomainePastille } from '@shared/components/domaine-pastille/domaine-pastille';
+import { Acces, Metier, Niveau, Source } from '@core/models/models';
+import { ApiService } from '@core/services/api.service';
+import { DataService } from '@core/services/data.service';
+import { RANG_NIVEAU, trierParAvenir } from '@core/utils/niveaux';
+import { estNouveau } from '@core/utils/nouveaux';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { EmptyState } from '@shared/components/empty-state/empty-state';
+import { InfoBulle } from '@shared/components/info-bulle/info-bulle';
+import { MetierCard } from '@shared/components/metier-card/metier-card';
+import { PageHeader } from '@shared/components/page-header/page-header';
 
 type Tri =
   | 'domaine'

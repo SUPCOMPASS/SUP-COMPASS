@@ -1,14 +1,14 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Combinaison } from '../../../../core/models/models';
-import { DataService } from '../../../../core/services/data.service';
-import { ID_MANAGEMENT } from '../../../../core/utils/matching';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { DomainePastille } from '../../../../shared/components/domaine-pastille/domaine-pastille';
-import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
-import { NiveauBadge } from '../../../../shared/components/niveau-badge/niveau-badge';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { RosaceDomaines } from '../../../../shared/components/rosace-domaines/rosace-domaines';
+import { Combinaison } from '@core/models/models';
+import { DataService } from '@core/services/data.service';
+import { ID_MANAGEMENT } from '@core/utils/matching';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { DomainePastille } from '@shared/components/domaine-pastille/domaine-pastille';
+import { InfoBulle } from '@shared/components/info-bulle/info-bulle';
+import { NiveauBadge } from '@shared/components/niveau-badge/niveau-badge';
+import { PageHeader } from '@shared/components/page-header/page-header';
+import { RosaceDomaines } from '@shared/components/rosace-domaines/rosace-domaines';
 
 /**
  * Carte des domaines : rosace des 11 domaines (tous égaux) et de leurs combinaisons.

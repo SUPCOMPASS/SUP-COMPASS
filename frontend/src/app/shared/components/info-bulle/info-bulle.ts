@@ -1,5 +1,5 @@
 import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
-import { GlossaireService } from '../../../core/services/glossaire.service';
+import { GlossaireService } from '@core/services/glossaire.service';
 
 let compteur = 0;
 /** Marge minimale entre l'infobulle et le bord de l'écran (px). */

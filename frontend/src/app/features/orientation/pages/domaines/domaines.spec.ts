@@ -2,8 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import combinaisonsJson from '../../../../../../../data/v4/combinaisons.json';
 import domainesJson from '../../../../../../../data/v4/domaines.json';
 import { testProviders } from '../../../../../testing/test-providers';
-import { Combinaison, Domaine } from '../../../../core/models/models';
-import { DataService } from '../../../../core/services/data.service';
+import { Combinaison, Domaine } from '@core/models/models';
+import { DataService } from '@core/services/data.service';
 import { Domaines } from './domaines';
 
 describe('Domaines (carte circulaire)', () => {

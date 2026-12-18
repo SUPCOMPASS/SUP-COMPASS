@@ -2,8 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import combinaisons from '../../../../../../../data/v4/combinaisons.json';
 import domaines from '../../../../../../../data/v4/domaines.json';
 import { testProviders } from '../../../../../testing/test-providers';
-import { Combinaison, Domaine } from '../../../../core/models/models';
-import { DataService } from '../../../../core/services/data.service';
+import { Combinaison, Domaine } from '@core/models/models';
+import { DataService } from '@core/services/data.service';
 import { Home } from './home';
 
 describe('Home', () => {

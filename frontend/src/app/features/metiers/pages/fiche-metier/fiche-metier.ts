@@ -1,14 +1,14 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { DataService } from '../../../../core/services/data.service';
-import { AsyncState } from '../../../../shared/components/async-state/async-state';
-import { DemandeGrille } from '../../../../shared/components/demande-grille/demande-grille';
-import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { InfoBulle } from '../../../../shared/components/info-bulle/info-bulle';
-import { NiveauBadge } from '../../../../shared/components/niveau-badge/niveau-badge';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { UeNom } from '../../../../shared/components/ue-nom/ue-nom';
+import { DataService } from '@core/services/data.service';
+import { AsyncState } from '@shared/components/async-state/async-state';
+import { DemandeGrille } from '@shared/components/demande-grille/demande-grille';
+import { EmptyState } from '@shared/components/empty-state/empty-state';
+import { InfoBulle } from '@shared/components/info-bulle/info-bulle';
+import { NiveauBadge } from '@shared/components/niveau-badge/niveau-badge';
+import { PageHeader } from '@shared/components/page-header/page-header';
+import { UeNom } from '@shared/components/ue-nom/ue-nom';
 import { ACCES } from '../metiers/metiers';
 
 /** Fiche métier : badges, demande par région, puis le détail replié (missions, UE, options…). */
