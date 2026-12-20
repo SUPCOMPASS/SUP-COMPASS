@@ -60,24 +60,47 @@ export function texte(v: string | number | null | undefined): string {
   return v === null || v === undefined || v === '' ? VIDE : String(v);
 }
 
-/** Seuils de moyenne « INDP1 / S3 » (ex. « 13,5 / 13,25 ») ; « — » si aucun n'est connu. */
-export function moyennesMin(p: Pick<Programme, 'moyenneIndp1Min' | 'moyenneS3Min'>): string {
-  if (p.moyenneIndp1Min === null && p.moyenneS3Min === null) return VIDE;
-  const v = (n: number | null) => (n === null ? VIDE : nombreFr(n));
-  return `${v(p.moyenneIndp1Min)} / ${v(p.moyenneS3Min)}`;
+type Seuils = Pick<Programme, 'moyenneIndp1Min' | 'moyenneS3Min' | 'moyenneGeneraleMin'>;
+
+/**
+ * Seuils de moyenne de l'école, nommés, seulement ceux qu'elle utilise
+ * (ex. « INDP1 ≥ 13 · S3 ≥ 13 · Générale ≥ 13,25 ») ; « — » si elle n'en a communiqué aucun.
+ */
+export function moyennesMin(p: Seuils): string {
+  const seuils = [
+    ['INDP1', p.moyenneIndp1Min],
+    ['S3', p.moyenneS3Min],
+    ['Générale', p.moyenneGeneraleMin],
+  ] as const;
+  const connus = seuils.filter(([, v]) => v !== null).map(([nom, v]) => `${nom} ≥ ${nombreFr(v!)}`);
+  return connus.length ? connus.join(' · ') : VIDE;
+}
+
+/** Moyennes saisies par l'étudiant (null = non remplie). */
+export type MesMoyennes = { indp1: number | null; s3: number | null };
+
+/** Moyenne générale des 3 semestres : (S1 + S2 + S3) / 3 = (2 × INDP1 + S3) / 3 ; null s'il manque une note. */
+export function moyenneGenerale(m: MesMoyennes): number | null {
+  return m.indp1 === null || m.s3 === null ? null : (2 * m.indp1 + m.s3) / 3;
+}
+
+/**
+ * Vrai si une des moyennes saisies est sous un seuil que l'école utilise. Seuls les seuils
+ * connus sont comparés (un seuil vide ne grise jamais) ; sans S3, seul le seuil INDP1 compte.
+ */
+export function sousUnSeuil(p: Seuils, m: MesMoyennes): boolean {
+  const sous = (note: number | null, seuil: number | null) =>
+    note !== null && seuil !== null && note < seuil;
+  return (
+    sous(m.indp1, p.moyenneIndp1Min) ||
+    sous(m.s3, p.moyenneS3Min) ||
+    sous(moyenneGenerale(m), p.moyenneGeneraleMin)
+  );
 }
 
 /** Durée : en mois quand elle est connue, sinon le texte de durée, sinon « — ». */
 export function duree(p: Pick<Programme, 'dureeMois' | 'dureeTexte'>): string {
   return p.dureeMois ? `${p.dureeMois} mois` : texte(p.dureeTexte);
-}
-
-/** Un seuil INDP1 plus haut que la moyenne saisie ; un seuil vide ne grise jamais. */
-export function seuilAuDessus(
-  p: Pick<Programme, 'moyenneIndp1Min'>,
-  maMoyenne: number | null,
-): boolean {
-  return maMoyenne !== null && p.moyenneIndp1Min !== null && p.moyenneIndp1Min > maMoyenne;
 }
 
 /** Infobulle de la pastille « Stage d'été » (d'après le règlement commun des mobilités). */

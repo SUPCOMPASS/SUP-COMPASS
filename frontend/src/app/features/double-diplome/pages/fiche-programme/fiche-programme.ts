@@ -58,7 +58,7 @@ export class FicheProgramme {
     if (!p) return [];
     return [
       { label: 'Places', valeur: texte(p.places) },
-      { label: 'Moyenne min. (INDP1 / S3)', valeur: moyennesMin(p) },
+      { label: 'Moyenne min.', valeur: moyennesMin(p), infobulle: p.regleMoyenne },
       { label: 'TOEIC', valeur: texte(p.toeicMin) },
       { label: 'Appel', valeur: texte(p.periodeAppel) },
       { label: 'Durée', valeur: duree(p) },
@@ -83,6 +83,15 @@ export class FicheProgramme {
   protected readonly calendrier = computed(() =>
     [...(this.programme()?.calendrier ?? [])].sort((a, b) => a.date.localeCompare(b.date)),
   );
+
+  /** Une mini-barre par année, de la plus ancienne à la plus récente, proportionnelle au nombre d'admis. */
+  protected readonly admissions = computed(() => {
+    const liste = [...(this.programme()?.admissions ?? [])].sort((a, b) =>
+      a.annee.localeCompare(b.annee),
+    );
+    const max = Math.max(1, ...liste.map((a) => a.admis ?? 0));
+    return liste.map((a) => ({ ...a, largeur: ((a.admis ?? 0) / max) * 100 }));
+  });
 
   protected readonly texte = texte;
 

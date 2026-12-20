@@ -5,13 +5,14 @@ import {
   estRegleExclusion,
   moyennesMin,
   placerSurFrise,
+  moyenneGenerale,
   rangMoisAppel,
-  seuilAuDessus,
+  sousUnSeuil,
   texte,
 } from './programmes';
 
 const prog = (p: Partial<Programme>) =>
-  ({ moyenneIndp1Min: null, moyenneS3Min: null, ...p }) as Programme;
+  ({ moyenneIndp1Min: null, moyenneS3Min: null, moyenneGeneraleMin: null, ...p }) as Programme;
 
 describe('programmes', () => {
   it('frise : septembre en premier, août en dernier, mois inconnu à part', () => {
@@ -33,18 +34,30 @@ describe('programmes', () => {
     expect(texte('')).toBe('—');
     expect(texte(4)).toBe('4');
     expect(moyennesMin(prog({}))).toBe('—');
-    expect(moyennesMin(prog({ moyenneIndp1Min: 13.5, moyenneS3Min: 13.25 }))).toBe('13,5 / 13,25');
-    expect(moyennesMin(prog({ moyenneIndp1Min: 15.5 }))).toBe('15,5 / —');
+    expect(moyennesMin(prog({ moyenneIndp1Min: 15.5 }))).toBe('INDP1 ≥ 15,5');
+    expect(moyennesMin(prog({ moyenneGeneraleMin: 13.75 }))).toBe('Générale ≥ 13,75');
+    expect(
+      moyennesMin(prog({ moyenneIndp1Min: 13, moyenneS3Min: 13, moyenneGeneraleMin: 13.25 })),
+    ).toBe('INDP1 ≥ 13 · S3 ≥ 13 · Générale ≥ 13,25');
     expect(duree(prog({ dureeMois: 12, dureeTexte: '1 an' }))).toBe('12 mois');
     expect(duree(prog({ dureeMois: null, dureeTexte: '1 semestre' }))).toBe('1 semestre');
     expect(duree(prog({ dureeMois: null, dureeTexte: '' }))).toBe('—');
   });
 
-  it('ma moyenne grise un seuil plus haut, jamais un seuil vide', () => {
-    expect(seuilAuDessus(prog({ moyenneIndp1Min: 13.5 }), 13)).toBe(true);
-    expect(seuilAuDessus(prog({ moyenneIndp1Min: 13.5 }), 13.5)).toBe(false);
-    expect(seuilAuDessus(prog({ moyenneIndp1Min: null }), 2)).toBe(false);
-    expect(seuilAuDessus(prog({ moyenneIndp1Min: 13.5 }), null)).toBe(false);
+  it('mes moyennes : seuls les seuils de l’école comptent, un seuil vide ne grise jamais', () => {
+    const m = { indp1: 14, s3: 13 };
+    expect(moyenneGenerale(m)!.toFixed(2)).toBe('13.67');
+    const rennes = prog({ moyenneIndp1Min: 13, moyenneS3Min: 13, moyenneGeneraleMin: 13.25 });
+    const centrale = prog({ moyenneGeneraleMin: 13.75 });
+    const sudparis = prog({ moyenneIndp1Min: 15.5 });
+    expect(sousUnSeuil(rennes, m)).toBe(false);
+    expect(sousUnSeuil(centrale, m)).toBe(true);
+    expect(sousUnSeuil(sudparis, m)).toBe(true);
+    expect(sousUnSeuil(prog({}), { indp1: 2, s3: 2 })).toBe(false);
+    // Sans S3, seul le seuil INDP1 compte.
+    expect(sousUnSeuil(centrale, { indp1: 10, s3: null })).toBe(false);
+    expect(sousUnSeuil(rennes, { indp1: 12, s3: null })).toBe(true);
+    expect(sousUnSeuil(rennes, { indp1: null, s3: null })).toBe(false);
   });
 
   it('année du dernier appel et règles d’exclusion', () => {

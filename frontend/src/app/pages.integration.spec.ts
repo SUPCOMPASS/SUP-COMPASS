@@ -187,7 +187,7 @@ describe('Pages avec les données de référence', () => {
     );
     expect(pastilles).toEqual([
       '2 au maximum',
-      '13,5 / 13,25',
+      'INDP1 ≥ 13,5 · S3 ≥ 13,25',
       '750',
       "Mi-mars (session d'information fin février)",
       '1 semestre (S5, 1er semestre 2026-2027) ; 30 ECTS au moins à valider',
@@ -202,7 +202,7 @@ describe('Pages avec les données de référence', () => {
   });
 
   it('fiche programme : une valeur absente s’affiche « — », jamais masquée', async () => {
-    const el = await afficher(FicheProgramme, { id: 'cnam-mnd' });
+    const el = await afficher(FicheProgramme, { id: 'esigelec-dd-master' });
     const pastilles = [...el.querySelectorAll('.essentiel .pastille')];
     expect(pastilles.length).toBe(5);
     expect(
@@ -223,7 +223,7 @@ describe('Pages avec les données de référence', () => {
     expect(el.querySelectorAll('.essentiel .pastille dd')[4]?.textContent?.trim()).toBe('12 mois');
   });
 
-  it('double diplôme : frise « Quand candidater ? » et moyenne qui grise sans masquer', async () => {
+  it('double diplôme : frise « Quand candidater ? » et moyennes qui grisent sans masquer', async () => {
     TestBed.configureTestingModule({ imports: [Ecoles], providers: testProviders });
     chargerDonnees();
     const fixture = TestBed.createComponent(Ecoles);
@@ -235,18 +235,31 @@ describe('Pages avec les données de référence', () => {
     expect(el.querySelectorAll('.liste-inconnus a').length).toBe(tous.length - avecMois);
     expect(el.querySelector('.mois > li')?.textContent).toContain('Sep');
 
-    const champ = el.querySelector<HTMLInputElement>('#ma-moyenne')!;
-    champ.value = '13,3';
-    champ.dispatchEvent(new Event('input'));
+    for (const [id, valeur] of [
+      ['#ma-indp1', '14'],
+      ['#ma-s3', '13'],
+    ]) {
+      const champ = el.querySelector<HTMLInputElement>(id)!;
+      champ.value = valeur;
+      champ.dispatchEvent(new Event('input'));
+    }
     await fixture.whenStable();
+    expect(el.querySelector('.generale')?.textContent).toContain('13,67');
     const grisees = [...el.querySelectorAll('app-programme-carte.grise a.lien')].map((a) =>
       a.getAttribute('href'),
     );
-    // Seuils INDP1 au-dessus de 13,3 : Télécom Paris (15,5) et ENSTA (13,5) ; Trente (13,25) et les seuils vides restent normaux.
-    expect(grisees).toEqual([
-      '/double-diplome/programme/telecom-paris-dd',
-      '/double-diplome/programme/ensta-paris-mnd',
-    ]);
+    // INDP1 14, S3 13, générale 13,67 : grisés si un seuil utilisé par l'école n'est pas atteint
+    // (Télécom Paris et SudParis INDP1 15,5 ; CentraleSupélec générale 13,75 ; Trente et ENSTA S3 13,25).
+    // Rennes (13 / 13 / 13,25) et les programmes sans seuil restent normaux.
+    expect(grisees).toEqual(
+      [
+        'telecom-paris-dd',
+        'telecom-sudparis-dd',
+        'centralesupelec-dd',
+        'unitn-dd',
+        'ensta-paris-mnd',
+      ].map((id) => `/double-diplome/programme/${id}`),
+    );
     expect(el.querySelectorAll('app-programme-carte').length).toBe(tous.length);
   });
 

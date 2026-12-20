@@ -12,7 +12,7 @@
     reserve="75vh"
     [lines]="5"
   >
-    <app-frise-appels [programmes]="programmes()" [maMoyenne]="maMoyenne()" />
+    <app-frise-appels [programmes]="programmes()" [mesMoyennes]="mesMoyennes()" />
 
     @if (regles(); as r) {
       <app-regles-mobilite [regles]="r" />
@@ -113,23 +113,44 @@
           >Laisse vide pour tout voir. Les écoles sans rang renseigné restent affichées.</span
         >
       </div>
-
-      <div class="field rang">
-        <label for="ma-moyenne" class="filter-title">Ma moyenne INDP1 (facultatif)</label>
-        <input
-          id="ma-moyenne"
-          type="text"
-          inputmode="decimal"
-          placeholder="Ex. 13,5"
-          [value]="moyenneInput()"
-          (input)="onMoyenneChange($event)"
-          aria-describedby="moyenne-aide"
-        />
-        <span id="moyenne-aide" class="hint"
-          >Les programmes au seuil plus haut sont grisés, pas masqués.</span
-        >
-      </div>
     </div>
+
+    <details class="repli mes-moyennes">
+      <summary>Mes moyennes (facultatif)</summary>
+      <div class="repli-corps">
+        <div class="moyennes-grid">
+          <div class="field rang">
+            <label for="ma-indp1" class="filter-title">INDP1</label>
+            <input
+              id="ma-indp1"
+              type="text"
+              inputmode="decimal"
+              placeholder="Ex. 14"
+              [value]="indp1Input()"
+              (input)="onIndp1Change($event)"
+            />
+          </div>
+          <div class="field rang">
+            <label for="ma-s3" class="filter-title">S3</label>
+            <input
+              id="ma-s3"
+              type="text"
+              inputmode="decimal"
+              placeholder="Ex. 13"
+              [value]="s3Input()"
+              (input)="onS3Change($event)"
+            />
+          </div>
+          <p class="generale" role="status">
+            Moyenne générale : <strong>{{ maGenerale() }}</strong>
+          </p>
+        </div>
+        <p class="hint">
+          Seuls les seuils de chaque école comptent. Un programme dont un seuil n’est pas atteint
+          est grisé, pas masqué.
+        </p>
+      </div>
+    </details>
 
     <h2 class="sr-only">Programmes correspondant aux filtres</h2>
     <p class="count" role="status">

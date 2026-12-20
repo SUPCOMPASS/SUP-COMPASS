@@ -20,7 +20,13 @@
       <dl class="pastilles essentiel" aria-label="L’essentiel">
         @for (x of pastilles(); track x.label) {
           <div class="pastille">
-            <dt>{{ x.label }}</dt>
+            <dt>
+              @if (x.infobulle) {
+                <app-info-bulle [texte]="x.infobulle">{{ x.label }}</app-info-bulle>
+              } @else {
+                {{ x.label }}
+              }
+            </dt>
             <dd>{{ x.valeur }}</dd>
           </div>
         }
@@ -148,6 +154,30 @@
           }
         </div>
       </details>
+
+      @if (admissions().length) {
+        <details class="repli">
+          <summary>
+            Admissions des années passées <span class="compte">{{ admissions().length }}</span>
+          </summary>
+          <div class="repli-corps">
+            <ul class="admissions">
+              @for (a of admissions(); track a.annee) {
+                <li>
+                  <span class="annee">{{ a.annee }}</span>
+                  <span class="barre" aria-hidden="true"
+                    ><span [style.width.%]="a.largeur"></span
+                  ></span>
+                  <span class="admis">{{ a.admis === null ? '—' : a.admis + ' admis' }}</span>
+                  @if (a.note) {
+                    <span class="hint note">{{ a.note }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        </details>
+      }
 
       <details class="repli">
         <summary>

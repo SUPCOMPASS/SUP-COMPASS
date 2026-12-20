@@ -5,7 +5,7 @@ import { AsyncState } from '@shared/components/async-state/async-state';
 import { EmptyState } from '@shared/components/empty-state/empty-state';
 import { PageHeader } from '@shared/components/page-header/page-header';
 import { Ecole, MobiliteRegles, Programme, TypeProgramme } from '@core/models/models';
-import { LIBELLE_TYPE, seuilAuDessus } from '@core/utils/programmes';
+import { LIBELLE_TYPE, moyenneGenerale, nombreFr, sousUnSeuil } from '@core/utils/programmes';
 import { ProgrammeCarte } from '../../components/programme-carte/programme-carte';
 import { FriseAppels } from '../../components/frise-appels/frise-appels';
 import { ReglesMobilite } from '../../components/regles-mobilite/regles-mobilite';
@@ -50,7 +50,8 @@ export function lireMoyenne(saisie: string): number | null {
 
 /**
  * Page « Double diplôme et mobilité » : frise « Quand candidater ? », règles à connaître, filtres
- * et une carte par programme. La moyenne saisie grise les programmes au seuil plus haut, sans les masquer.
+ * et une carte par programme. Les moyennes saisies grisent les programmes dont un seuil n'est pas
+ * atteint, sans les masquer.
  */
 @Component({
   selector: 'app-ecoles',
@@ -78,8 +79,17 @@ export class Ecoles {
   protected readonly selectedType = signal<string>(TOUS);
   protected readonly selectedDomaine = signal<string>(TOUS);
   protected readonly rangInput = signal('');
-  protected readonly moyenneInput = signal('');
-  protected readonly maMoyenne = computed(() => lireMoyenne(this.moyenneInput()));
+  protected readonly indp1Input = signal('');
+  protected readonly s3Input = signal('');
+  protected readonly mesMoyennes = computed(() => ({
+    indp1: lireMoyenne(this.indp1Input()),
+    s3: lireMoyenne(this.s3Input()),
+  }));
+  /** Moyenne générale calculée, (2 × INDP1 + S3) / 3, arrondie au centième (« — » sans les deux notes). */
+  protected readonly maGenerale = computed(() => {
+    const g = moyenneGenerale(this.mesMoyennes());
+    return g === null ? '—' : nombreFr(Math.round(g * 100) / 100);
+  });
 
   private readonly ecolesParId = computed(
     () => new Map(this.data.ecoles.items().map((e) => [e.id, e])),
@@ -109,15 +119,19 @@ export class Ecoles {
   }
 
   protected grise(p: Programme): boolean {
-    return seuilAuDessus(p, this.maMoyenne());
+    return sousUnSeuil(p, this.mesMoyennes());
   }
 
   protected onRangChange(event: Event): void {
     this.rangInput.set((event.target as HTMLInputElement).value);
   }
 
-  protected onMoyenneChange(event: Event): void {
-    this.moyenneInput.set((event.target as HTMLInputElement).value);
+  protected onIndp1Change(event: Event): void {
+    this.indp1Input.set((event.target as HTMLInputElement).value);
+  }
+
+  protected onS3Change(event: Event): void {
+    this.s3Input.set((event.target as HTMLInputElement).value);
   }
 
   protected reset(): void {
@@ -125,6 +139,7 @@ export class Ecoles {
     this.selectedType.set(TOUS);
     this.selectedDomaine.set(TOUS);
     this.rangInput.set('');
-    this.moyenneInput.set('');
+    this.indp1Input.set('');
+    this.s3Input.set('');
   }
 }

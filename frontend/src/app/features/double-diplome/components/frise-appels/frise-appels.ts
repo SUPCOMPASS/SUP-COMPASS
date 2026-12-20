@@ -2,7 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Programme } from '@core/models/models';
 import { DataService } from '@core/services/data.service';
-import { LIBELLE_TYPE, placerSurFrise, seuilAuDessus } from '@core/utils/programmes';
+import { LIBELLE_TYPE, MesMoyennes, placerSurFrise, sousUnSeuil } from '@core/utils/programmes';
 
 /** Abréviations usuelles (juin et juillet restent distincts). */
 const ABREGES: Record<string, string> = {
@@ -33,8 +33,8 @@ const ABREGES: Record<string, string> = {
 export class FriseAppels {
   private readonly data = inject(DataService);
   readonly programmes = input.required<readonly Programme[]>();
-  /** Moyenne INDP1 saisie : les programmes au seuil plus haut sont grisés. */
-  readonly maMoyenne = input<number | null>(null);
+  /** Moyennes saisies : les programmes dont un seuil n'est pas atteint sont grisés. */
+  readonly mesMoyennes = input<MesMoyennes>({ indp1: null, s3: null });
 
   protected readonly frise = computed(() => placerSurFrise(this.programmes()));
 
@@ -43,7 +43,7 @@ export class FriseAppels {
   }
 
   protected grise(p: Programme): boolean {
-    return seuilAuDessus(p, this.maMoyenne());
+    return sousUnSeuil(p, this.mesMoyennes());
   }
 
   /** Nom accessible d'un point : école, programme, type et mois. */

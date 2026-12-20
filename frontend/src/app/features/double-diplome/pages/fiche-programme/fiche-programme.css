@@ -149,3 +149,32 @@
 .manquantes .etiquette {
   background: var(--soft);
 }
+.admissions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.admissions li {
+  display: grid;
+  grid-template-columns: 6.5em 1fr 6em;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.admissions .barre {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line, #e6e9f0);
+  overflow: hidden;
+}
+.admissions .barre > span {
+  display: block;
+  height: 100%;
+  background: var(--navy);
+}
+.admissions .note {
+  grid-column: 1 / -1;
+  margin: 0;
+}

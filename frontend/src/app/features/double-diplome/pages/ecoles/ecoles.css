@@ -41,3 +41,20 @@ fieldset {
     grid-template-columns: 1fr;
   }
 }
+.mes-moyennes {
+  margin-bottom: 20px;
+}
+.moyennes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.generale {
+  margin: 0 0 12px;
+}
+@media (max-width: 760px) {
+  .moyennes-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
