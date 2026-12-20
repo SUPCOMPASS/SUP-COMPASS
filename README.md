@@ -97,6 +97,8 @@ Les métiers et les domaines s'affichent avec des niveaux (fort / moyen / faible
 SUP-COMPASS/
 ├── package.json            Scripts communs : npm run dev, npm test, npm run db:*
 ├── docker-compose.yml      PostgreSQL 16 de développement (port 5433)
+├── installer.mjs           Installation en une commande : node installer.mjs
+├── DEMO.md                 Guide de démo : installer, puis accès visiteur, étudiant, admin
 ├── .editorconfig, .prettierrc, .gitignore
 ├── .vscode/                Tâches et lancement partagés pour VS Code
 │
@@ -169,6 +171,8 @@ SUP-COMPASS/
 - **Git**
 
 ### 1. Cloner et installer
+
+Raccourci : après le clonage, `node installer.mjs` fait les étapes 1 et 2 (voir [DEMO.md](DEMO.md)).
 
 ```bash
 git clone https://github.com/SUPCOMPASS/SUP-COMPASS.git
