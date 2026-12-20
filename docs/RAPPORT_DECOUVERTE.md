@@ -947,7 +947,7 @@ Il contient des secrets (clé des jetons, mots de passe). Sur GitHub, n'importe 
 À la connexion, l'API renvoie un jeton signé avec `JWT_SECRET`, qui contient ton identifiant et ton rôle. Le site le garde dans le navigateur (`localStorage`, via `storage.service.ts`). L'intercepteur l'envoie à chaque requête. Tant qu'il n'a pas expiré (1 jour), tu restes connecté, même après avoir fermé l'onglet. Quand l'API répond 401, l'intercepteur ferme la session.
 
 **Comment mettre le site en ligne ?**
-Il faut trois choses : une base PostgreSQL hébergée, un serveur Node pour l'API, et un hébergement pour le site Angular. La section « Mise en production » du `README.md` donne les commandes (`build`, `db:migrate:prod`, `db:seed:prod`, `start`) et les variables à régler (`NODE_ENV=production`, `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`). L'hébergeur n'est pas encore choisi.
+Il faut trois choses : une base PostgreSQL hébergée, un serveur Node pour l'API, et un hébergement pour le site Angular. La section « Mise en production » de `docs/DOCUMENTATION.md` donne les commandes (`build`, `db:migrate:prod`, `db:seed:prod`, `start`) et les variables à régler (`NODE_ENV=production`, `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`). L'hébergeur n'est pas encore choisi.
 
 **Pourquoi deux serveurs (4200 et 3000) ?**
 Ils ne font pas le même travail. Le serveur Angular envoie le site (les fichiers de l'interface). Le serveur Express répond aux questions sur les données. On pourrait les héberger séparément en production.

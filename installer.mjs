@@ -112,5 +112,5 @@ Installation terminée.
   Admin :            ${valeur('ADMIN_EMAIL')}  /  mot de passe ADMIN_PASSWORD de ${ENV}
   Étudiant démo :    ${valeur('DEMO_ETUDIANT_EMAIL')}  /  ${valeur('DEMO_ETUDIANT_PASSWORD')}
 
-Le guide complet est dans DEMO.md.
+Le guide est dans README.md.
 `);

@@ -153,7 +153,7 @@ curl -X POST http://localhost:3000/api/auth/connexion -H "Content-Type: applicat
 ```
 
 La réponse contient `{ token, user }`. Le jeton s'envoie ensuite dans l'en-tête `Authorization: Bearer <token>`.
-La liste complète des routes se trouve dans le `README.md` (section *API*).
+La liste complète des routes se trouve dans `docs/DOCUMENTATION.md` (section *API*).
 
 ---
 
