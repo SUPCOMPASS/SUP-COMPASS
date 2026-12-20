@@ -11,6 +11,59 @@ const moyenne = (champ: string) =>
     .nullish()
     .transform((v) => v ?? null);
 
+/** Effectif facultatif (admis, bourses) : entier positif ou vide. */
+const effectif = (champ: string) =>
+  z
+    .number({ error: `${champ} : un nombre entier.` })
+    .int({ error: `${champ} : un nombre entier.` })
+    .min(0, { error: `${champ} : 0 ou plus.` })
+    .max(999, { error: `${champ} : 999 au plus.` })
+    .nullish()
+    .transform((v) => v ?? null);
+
+/** Admissions d'une année passée. */
+const admission = z.object({
+  annee: z
+    .string({ error: 'Admissions : année obligatoire.' })
+    .trim()
+    .regex(/^\d{4}-\d{4}$/, { error: 'Admissions : année au format 2025-2026.' }),
+  admis: effectif('Admissions : nombre d’admis'),
+  boursesMESRS: effectif('Admissions : bourses MESRS'),
+  boursesEtrangeres: effectif('Admissions : bourses étrangères'),
+  typeBoursesEtrangeres: optionnel(200),
+  note: optionnel(500),
+});
+
+/** Date du calendrier de l'appel. */
+const dateAppel = z.object({
+  etape: requis('Calendrier : étape', 300),
+  date: z
+    .string({ error: 'Calendrier : date obligatoire.' })
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, { error: 'Calendrier : date au format 2026-03-15.' })
+    .refine((d) => !isNaN(Date.parse(d)), { error: 'Calendrier : date invalide.' }),
+});
+
+const bourse = z.object({ type: requis('Bourses : type', 200), detail: optionnel(1000) });
+
+const lien = z.object({
+  titre: requis('Liens : titre', 300),
+  url: z
+    .string({ error: 'Liens : adresse obligatoire.' })
+    .trim()
+    .regex(/^https?:\/\/\S+$/, { error: 'Liens : adresse commençant par http:// ou https://.' }),
+});
+
+/** Liste sans doublon de clé (la clé est celle de la table) ; absente = lignes existantes gardées. */
+const tableau = <T extends z.ZodType>(schema: T, cle: (x: z.output<T>) => string, nom: string) =>
+  z
+    .array(schema)
+    .max(100)
+    .refine((xs) => new Set(xs.map(cle)).size === xs.length, {
+      error: `${nom} : deux lignes ont la même clé.`,
+    })
+    .optional();
+
 const programme = z.object({
   ecoleId: requis('École', 30),
   type: z.enum(['DD', 'MND'], { error: 'Type attendu : DD (double diplôme) ou MND (mobilité).' }),
@@ -38,6 +91,10 @@ const programme = z.object({
   eligibilite: liste,
   etapes: liste,
   documents: liste,
+  admissions: tableau(admission, (a) => a.annee, 'Admissions'),
+  calendrier: tableau(dateAppel, (c) => c.etape, 'Calendrier'),
+  bourses: tableau(bourse, (b) => b.type, 'Bourses'),
+  liens: tableau(lien, (l) => l.url, 'Liens'),
   anneeReference: z
     .string()
     .trim()
@@ -130,6 +187,52 @@ export const programmes: Ressource<typeof programme> = {
         await client.query(
           'INSERT INTO programme_item (programme_id, categorie, ordre, texte) VALUES ($1, $2, $3, $4)',
           [id, categorie, ordre, texte],
+        );
+      }
+    }
+    // Tableaux (admissions, calendrier, bourses, liens) : réécrits seulement s'ils sont envoyés.
+    if (p.admissions) {
+      await client.query('DELETE FROM admission_historique WHERE programme_id = $1', [id]);
+      for (const a of p.admissions) {
+        await client.query(
+          `INSERT INTO admission_historique (programme_id, annee_universitaire, admis, bourses_mesrs,
+             bourses_etrangeres, type_bourses_etrangeres, note) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+          [
+            id,
+            a.annee,
+            a.admis,
+            a.boursesMESRS,
+            a.boursesEtrangeres,
+            a.typeBoursesEtrangeres,
+            a.note,
+          ],
+        );
+      }
+    }
+    if (p.calendrier) {
+      await client.query('DELETE FROM programme_calendrier WHERE programme_id = $1', [id]);
+      for (const c of p.calendrier) {
+        await client.query(
+          'INSERT INTO programme_calendrier (programme_id, etape, date_limite) VALUES ($1, $2, $3)',
+          [id, c.etape, c.date],
+        );
+      }
+    }
+    if (p.bourses) {
+      await client.query('DELETE FROM programme_bourse WHERE programme_id = $1', [id]);
+      for (const b of p.bourses) {
+        await client.query(
+          'INSERT INTO programme_bourse (programme_id, type, detail) VALUES ($1, $2, $3)',
+          [id, b.type, b.detail],
+        );
+      }
+    }
+    if (p.liens) {
+      await client.query('DELETE FROM programme_lien WHERE programme_id = $1', [id]);
+      for (const l of p.liens) {
+        await client.query(
+          'INSERT INTO programme_lien (programme_id, titre, url) VALUES ($1, $2, $3)',
+          [id, l.titre, l.url],
         );
       }
     }

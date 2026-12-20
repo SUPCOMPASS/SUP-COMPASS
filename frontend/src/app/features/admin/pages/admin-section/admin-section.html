@@ -22,6 +22,14 @@
               (input)="setValue(f.key, $event)"
             ></textarea>
           }
+          @case ('table') {
+            <textarea
+              [id]="'f-' + f.key"
+              class="table"
+              [value]="values()[f.key]"
+              (input)="setValue(f.key, $event)"
+            ></textarea>
+          }
           @case ('lines') {
             <textarea
               [id]="'f-' + f.key"

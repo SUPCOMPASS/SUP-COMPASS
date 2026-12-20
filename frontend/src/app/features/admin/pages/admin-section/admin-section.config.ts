@@ -6,7 +6,11 @@ import type { DataService, RessourceAdmin } from '@core/services/data.service';
  */
 
 export type Row = { id: string } & Record<string, unknown>;
-export type FieldKind = 'text' | 'textarea' | 'number' | 'list' | 'lines' | 'numbers' | 'select';
+export type FieldKind =
+  'text' | 'textarea' | 'number' | 'list' | 'lines' | 'numbers' | 'select' | 'table';
+
+/** Colonne d'un champ « table » : une ligne par élément, colonnes séparées par « | ». */
+export type Colonne = { key: string; nombre?: boolean };
 export type Field = {
   key: string;
   label: string;
@@ -15,6 +19,8 @@ export type Field = {
   hint?: string;
   /** Champ facultatif : vide → null. */
   optional?: boolean;
+  /** Colonnes d'un champ « table », dans l'ordre de saisie. */
+  colonnes?: Colonne[];
 };
 
 export type SectionConfig = {
@@ -291,6 +297,41 @@ export const CONFIGS: Record<RessourceAdmin, SectionConfig> = {
       { key: 'eligibilite', label: 'Éligibilité', kind: 'lines', hint: LIGNES },
       { key: 'etapes', label: 'Étapes de candidature', kind: 'lines', hint: LIGNES },
       { key: 'documents', label: 'Documents', kind: 'lines', hint: LIGNES },
+      {
+        key: 'admissions',
+        label: 'Admissions des années passées',
+        kind: 'table',
+        colonnes: [
+          { key: 'annee' },
+          { key: 'admis', nombre: true },
+          { key: 'boursesMESRS', nombre: true },
+          { key: 'boursesEtrangeres', nombre: true },
+          { key: 'typeBoursesEtrangeres' },
+          { key: 'note' },
+        ],
+        hint: 'Une année par ligne : 2025-2026 | admis | bourses MESRS | bourses étrangères | type de bourse | note (case vide = inconnu)',
+      },
+      {
+        key: 'calendrier',
+        label: 'Calendrier du dernier appel',
+        kind: 'table',
+        colonnes: [{ key: 'etape' }, { key: 'date' }],
+        hint: 'Une date par ligne : étape | 2026-03-15',
+      },
+      {
+        key: 'bourses',
+        label: 'Bourses',
+        kind: 'table',
+        colonnes: [{ key: 'type' }, { key: 'detail' }],
+        hint: 'Une bourse par ligne : type | détail',
+      },
+      {
+        key: 'liens',
+        label: 'Liens',
+        kind: 'table',
+        colonnes: [{ key: 'titre' }, { key: 'url' }],
+        hint: 'Un lien par ligne : titre | https://…',
+      },
     ],
   },
   glossaire: {

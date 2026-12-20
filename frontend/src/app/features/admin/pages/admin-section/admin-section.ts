@@ -29,6 +29,38 @@ function ecrire(
  * Chaque action appelle l'API (/api/admin, POST / PUT / DELETE) ; l'API vérifie le rôle admin
  * et valide les données (ses messages d'erreur s'affichent dans le formulaire).
  */
+/** Champ « table » → texte : une ligne par élément, colonnes séparées par « | », case vide = inconnu. */
+function versLignes(f: Field, raw: unknown): string {
+  if (!Array.isArray(raw)) return '';
+  return raw
+    .map((x: Record<string, unknown>) =>
+      (f.colonnes ?? [])
+        .map((c) => (x[c.key] === null || x[c.key] === undefined ? '' : String(x[c.key])))
+        .join(' | '),
+    )
+    .join('\n');
+}
+
+/**
+ * Texte → champ « table ». Une case vide devient null ; un nombre mal écrit est envoyé tel quel
+ * pour que l'API le refuse avec un message clair.
+ */
+function depuisLignes(f: Field, raw: string): Record<string, unknown>[] {
+  return raw
+    .split('\n')
+    .filter((ligne) => ligne.trim())
+    .map((ligne) => {
+      const cases = ligne.split('|').map((x) => x.trim());
+      return Object.fromEntries(
+        (f.colonnes ?? []).map((c, i) => {
+          const v = cases[i] ?? '';
+          if (!v) return [c.key, null];
+          return [c.key, c.nombre && /^\d+$/.test(v) ? Number(v) : v];
+        }),
+      );
+    });
+}
+
 @Component({
   selector: 'app-admin-section',
   imports: [EmptyState, AsyncState],
@@ -81,9 +113,12 @@ export class AdminSection {
     const v: Record<string, string> = {};
     for (const f of this.config().fields) {
       const raw = lire(row, f.key);
-      v[f.key] = Array.isArray(raw)
-        ? raw.join(f.kind === 'lines' ? '\n' : ', ')
-        : String(raw ?? '');
+      v[f.key] =
+        f.kind === 'table'
+          ? versLignes(f, raw)
+          : Array.isArray(raw)
+            ? raw.join(f.kind === 'lines' ? '\n' : ', ')
+            : String(raw ?? '');
     }
     this.values.set(v);
   }
@@ -109,6 +144,7 @@ export class AdminSection {
         f.kind !== 'list' &&
         f.kind !== 'lines' &&
         f.kind !== 'numbers' &&
+        f.kind !== 'table' &&
         !v[f.key]?.trim(),
     );
     if (vide) {
@@ -195,6 +231,8 @@ export class AdminSection {
           .split('\n')
           .map((s) => s.trim())
           .filter(Boolean);
+      case 'table':
+        return depuisLignes(field, raw);
       case 'numbers':
         return raw.split(',').map((s) => Math.min(5, Math.max(0, Number(s.trim()) || 0)));
       default:

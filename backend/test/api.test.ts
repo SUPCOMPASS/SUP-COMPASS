@@ -583,6 +583,58 @@ describe('Administration', () => {
         .send({ ...programme, ...invalide });
       assert.equal(res.status, 400, JSON.stringify(invalide));
     }
+    // Admissions, calendrier, bourses et liens : modifiables, validés, gardés quand ils ne sont pas envoyés.
+    const tableaux = {
+      admissions: [
+        {
+          annee: '2025-2026',
+          admis: 6,
+          boursesMESRS: 4,
+          boursesEtrangeres: null,
+          note: 'Jury de mai',
+        },
+      ],
+      calendrier: [{ etape: 'Dépôt des dossiers', date: '2026-03-15' }],
+      bourses: [{ type: 'MESRS', detail: 'Environ 50 % des demandes' }],
+      liens: [{ titre: 'Site de l’école', url: 'https://exemple.org' }],
+    };
+    const avecTableaux = await request(app)
+      .put('/api/admin/programmes/programme-test')
+      .set(auth)
+      .send({ ...programme, ...tableaux });
+    assert.equal(avecTableaux.status, 200, JSON.stringify(avecTableaux.body));
+    const lu = (await request(app).get('/api/programmes/programme-test')).body;
+    assert.deepEqual(lu.admissions, [
+      {
+        annee: '2025-2026',
+        admis: 6,
+        boursesMESRS: 4,
+        boursesEtrangeres: null,
+        typeBoursesEtrangeres: null,
+        note: 'Jury de mai',
+      },
+    ]);
+    assert.deepEqual(lu.calendrier, tableaux.calendrier);
+    assert.deepEqual(lu.bourses, tableaux.bourses);
+    assert.deepEqual(lu.liens, tableaux.liens);
+    for (const invalide of [
+      { admissions: [{ annee: '2025', admis: 6 }] },
+      { admissions: [{ annee: '2025-2026', admis: 'six' }] },
+      { admissions: [{ annee: '2025-2026' }, { annee: '2025-2026' }] },
+      { calendrier: [{ etape: 'Dépôt', date: '15/03/2026' }] },
+      { liens: [{ titre: 'Site', url: 'exemple.org' }] },
+    ]) {
+      const res = await request(app)
+        .put('/api/admin/programmes/programme-test')
+        .set(auth)
+        .send({ ...programme, ...invalide });
+      assert.equal(res.status, 400, JSON.stringify(invalide));
+    }
+    await request(app).put('/api/admin/programmes/programme-test').set(auth).send(programme);
+    assert.equal(
+      (await request(app).get('/api/programmes/programme-test')).body.admissions.length,
+      1,
+    );
     const vide = await request(app)
       .put('/api/admin/programmes/programme-test')
       .set(auth)

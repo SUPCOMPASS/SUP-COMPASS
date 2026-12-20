@@ -47,3 +47,8 @@ th {
 tr:last-child td {
   border-bottom: 0;
 }
+textarea.table {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  min-height: 120px;
+}
