@@ -255,6 +255,7 @@ Migrations, dans l'ordre :
 | `004_maj_metiers_v41.sql` | Mise à jour du contenu des métiers (version 4.1) |
 | `005_photos_ecoles.sql` | Photo et crédit de chaque école |
 | `006_maj_mobilite_v42.sql` | Doubles diplômes et mobilités (version 4.2) : 6 colonnes de programme, contenu des 24 programmes, règlement commun |
+| `007_maj_mobilite_v43.sql` | Doubles diplômes et mobilités (version 4.3) : moyenne générale et règle de moyenne par école, 17 programmes et 14 écoles, règlement commun du 9 juillet 2026 |
 
 Seeds : `database/seeds/contenu_atlas_v4.sql` (contenu de référence), puis `complements.sql` (échelle du quiz, écran des ambitions). `database/docker/01-base-de-test.sql` crée la base `supcompass_test` des tests au premier démarrage du conteneur.
 

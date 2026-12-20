@@ -34,7 +34,11 @@
   "Un désistement non justifié après la manifestation d'intérêt, avant les résultats, exclut définitivement de tous les programmes d'échange à l'étranger",
   "Un étudiant déjà retenu pour un DD ou une mobilité n'est pas concerné par les autres appels",
   "Stage ingénieur (été de 2A) pour les admis : obligatoire en mobilité non diplômante ; facultatif en DD ingénieur-ingénieur et en DD ingénieur-master M1 + M2 (60 + 60 ECTS) ; obligatoire pour les autres DD ingénieur-master (CentraleSupélec, Rennes, Trente)",
-  "Stage d'été : 5 semaines au moins, après les examens (et les rattrapages), au plus tard fin août ; fiche de proposition à envoyer avant le 15 juillet. Un stage facultatif peut être fait (lettre d'affectation possible) sans validation"
+  "Stage d'été : 5 semaines au moins, après les examens (et les rattrapages), au plus tard fin août ; fiche de proposition à envoyer avant le 15 juillet. Un stage facultatif peut être fait (lettre d'affectation possible) sans validation",
+  "Sans réponse dans les délais après une admission, l'étudiant est considéré comme ayant confirmé et ne peut plus candidater ailleurs",
+  "Un accusé de réception par e-mail est attendu à chaque demande de la Direction des stages",
+  "Mobilité non diplômante : le PFE ne démarre qu'après validation des ECTS dus et du sujet par le Comité pédagogique de SUP'COM",
+  "Une baisse du rang dans la promotion après l'admission peut annuler l'autorisation de départ"
  ],
  "etapes": [
   "Lancement de l'appel par la Direction des stages (offre, conditions, calendrier)",
@@ -143,6 +147,7 @@
   "S36",
   "S37",
   "S59",
-  "S64"
+  "S64",
+  "S70"
  ]
 }

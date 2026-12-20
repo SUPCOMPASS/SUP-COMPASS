@@ -299,91 +299,10 @@
   "periodeAppel": "Début septembre (début de 2A)",
   "moyenneIndp1Min": 15.5,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": "INDP1 seule (moyenne annuelle, session principale)",
   "toeicMin": null,
   "stageIngenieur": "facultatif"
- },
- {
-  "type": "MND",
-  "intitule": "Mobilité 3A (semestre d'études + PFE)",
-  "diplomeObtenu": null,
-  "dureeMois": 12,
-  "dureeTexte": "1 an : 1 semestre d'études + semestre de PFE",
-  "entree": "3A",
-  "langue": null,
-  "places": null,
-  "fraisScolarite": null,
-  "moisLancementAppel": null,
-  "filieres": [
-   {
-    "code": null,
-    "nom": "Enseignements : bases de données, entrepreneuriat et innovation numérique, fondements des algorithmes, imagerie médicale, traitement des images, machine learning, programmation avancée, statistiques",
-    "groupe": null,
-    "domaines": [
-     "ia",
-     "sm",
-     "gl",
-     "mi",
-     "mq"
-    ],
-    "description": "Semestre de mobilité : bases de données, algorithmes, imagerie médicale, image, ML, statistiques, entrepreneuriat",
-    "id": 15
-   }
-  ],
-  "eligibilite": [],
-  "etapes": [],
-  "calendrier": [],
-  "documents": [],
-  "logement": null,
-  "bourses": [],
-  "liens": [],
-  "admissions": [
-   {
-    "annee": "2023-2024",
-    "admis": null,
-    "boursesMESRS": null,
-    "boursesEtrangeres": null,
-    "typeBoursesEtrangeres": null,
-    "note": null
-   },
-   {
-    "annee": "2024-2025",
-    "admis": 0,
-    "boursesMESRS": null,
-    "boursesEtrangeres": null,
-    "typeBoursesEtrangeres": null,
-    "note": null
-   }
-  ],
-  "aCompleter": [
-   "places",
-   "calendrier",
-   "bourses",
-   "langue",
-   "frais",
-   "logement"
-  ],
-  "sources": [
-   "S36",
-   "S64"
-  ],
-  "notes": [],
-  "ecoleId": "telecom-paris",
-  "id": "telecom-paris-mnd",
-  "domaines": [
-   "ia",
-   "gl",
-   "sm",
-   "mq",
-   "mi"
-  ],
-  "eligibiliteCommune": true,
-  "etapesCommunes": true,
-  "anneeReference": null,
-  "periodeAppel": null,
-  "moyenneIndp1Min": null,
-  "moyenneS3Min": null,
-  "toeicMin": null,
-  "stageIngenieur": "obligatoire"
  },
  {
   "type": "DD",
@@ -460,9 +379,35 @@
    }
   ],
   "eligibilite": [],
-  "etapes": [],
-  "calendrier": [],
-  "documents": [],
+  "etapes": [
+   "Manifestation d'intérêt (formulaire de la Direction des stages)",
+   "Présélection par SUP'COM",
+   "Dépôt du dossier en ligne dans l'espace de candidature IMT Atlantique (lien envoyé par l'école)",
+   "Entretien de motivation (en ligne)",
+   "Admission ; proposition à la bourse nationale selon le classement sur les 2 années SUP'COM"
+  ],
+  "calendrier": [
+   {
+    "etape": "Dépôt du dossier (présélectionnés)",
+    "date": "2026-04-20"
+   },
+   {
+    "etape": "Entretiens de motivation (prévus)",
+    "date": "2026-04-29"
+   },
+   {
+    "etape": "Entretiens de motivation (2e jour prévu)",
+    "date": "2026-04-30"
+   }
+  ],
+  "documents": [
+   "CV (2 pages au maximum)",
+   "Lettre de motivation (pourquoi ce cursus, pas un second CV)",
+   "Tous les relevés de notes SUP'COM",
+   "Au moins 2 lettres de recommandation d'enseignants scientifiques, dont une du Directeur des études de SUP'COM",
+   "Passeport ou CIN",
+   "Tout en PDF, en français ou en anglais"
+  ],
   "logement": null,
   "bourses": [
    {
@@ -515,9 +460,6 @@
   ],
   "aCompleter": [
    "eligibilite (moyenne minimale)",
-   "etapes",
-   "calendrier",
-   "documents",
    "logement",
    "langue",
    "frais"
@@ -527,11 +469,13 @@
    "S35",
    "S36",
    "S64",
-   "S56"
+   "S56",
+   "S66"
   ],
   "notes": [
    "La filière énergie/nucléaire/environnement n'est reliée qu'à sa partie numérique (smart grid, modélisation) ; le nucléaire est hors du champ SUP'COM.",
-   "Offre 2026-2027 : 10 places au plus, en deux listes (5 + 5) ; la répartition entre listes est précisée au lancement de l'appel."
+   "Offre 2026-2027 : 10 places au plus, en deux listes (5 + 5) ; la répartition entre listes est précisée au lancement de l'appel.",
+   "Exonération des frais confirmée pour tous les admis la 1re année ; pas pour tous la 2e année. La bourse nationale n'est versée qu'aux étudiants exonérés."
   ],
   "ecoleId": "imt-atlantique",
   "id": "imt-atlantique-dd",
@@ -549,11 +493,13 @@
    "mi"
   ],
   "eligibiliteCommune": true,
-  "etapesCommunes": true,
+  "etapesCommunes": false,
   "anneeReference": "2026-2027",
   "periodeAppel": "Dernière semaine de mars",
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": null,
   "toeicMin": null,
   "stageIngenieur": "facultatif"
  },
@@ -565,8 +511,8 @@
   "dureeTexte": "2 ans",
   "entree": "Après la 2A SUP'COM (candidature en début de 2A)",
   "langue": null,
-  "places": 6,
-  "fraisScolarite": null,
+  "places": "Entre 4 et 8 selon les candidatures (8 admis pour 2027-2028)",
+  "fraisScolarite": "Exonération des droits de scolarité pendant les 2 années (accord avec Télécom SudParis)",
   "moisLancementAppel": "Septembre",
   "filieres": [
    {
@@ -605,8 +551,22 @@
     "id": 23
    }
   ],
-  "eligibilite": [],
-  "etapes": [],
+  "eligibilite": [
+   "Être en 2A (INDP2) au moment de l'appel",
+   "Moyenne annuelle générale INDP1 (2 semestres) ≥ 15,50/20, session principale",
+   "Tous les ECTS d'INDP1 validés (60/60)",
+   "Stage de formation humaine effectué avec succès",
+   "Bon niveau en français et en anglais : bonnes moyennes semestrielles, anglais B2 ou plus (TOEIC B2 et plus, si déjà obtenu)",
+   "Toute donnée erronée déclarée à la manifestation d'intérêt peut entraîner la radiation des programmes d'échange"
+  ],
+  "etapes": [
+   "Manifestation d'intérêt (formulaire de la Direction des stages)",
+   "Présélection par SUP'COM",
+   "Dépôt du dossier sur la plateforme de Télécom SudParis, puis e-mail à la Direction des stages (objet « Dossier déposé DD -Télécom Sud Paris »)",
+   "Sélection sur dossier par Télécom SudParis",
+   "Entretien de motivation en présentiel à SUP'COM (45 min par candidat), puis jury d'admission",
+   "Admission selon les résultats des 2 années à SUP'COM et les langues ; accusé de réception sous 24 h"
+  ],
   "calendrier": [
    {
     "etape": "Publication de l'appel",
@@ -623,21 +583,59 @@
    {
     "etape": "Dépôt de candidature",
     "date": "2026-10-16"
+   },
+   {
+    "etape": "Ouverture du dépôt sur la plateforme",
+    "date": "2026-10-05"
+   },
+   {
+    "etape": "Entretiens oraux à SUP'COM",
+    "date": "2026-11-06"
+   },
+   {
+    "etape": "Publication des résultats d'admission (à partir du)",
+    "date": "2026-11-14"
+   },
+   {
+    "etape": "Entretiens de motivation (période prévue, début)",
+    "date": "2026-10-19"
    }
   ],
-  "documents": [],
+  "documents": [
+   "Lettres de recommandation d'enseignants scientifiques (au moins 2 selon l'appel), officielles, en PDF et signées",
+   "CV (2 pages au maximum)",
+   "Classements (concours, promotion et/ou classe)",
+   "Lettre de motivation (projet à venir, pas un second CV)",
+   "Diplôme du bac",
+   "Tous les relevés de notes depuis le bac",
+   "Copie du passeport",
+   "Photo d'identité",
+   "Certificat de scolarité",
+   "Attestation d'anglais (TOEIC, ou lettre de l'enseignant d'anglais d'INDP1)",
+   "Attestation de français (Direction des études, demande par ticket sur EdX)",
+   "Documents en français ou en anglais, scans lisibles et légers"
+  ],
   "logement": null,
   "bourses": [
    {
     "type": "MESRS",
-    "detail": "3 à 4 par an"
+    "detail": "Accordée à environ 50 % des demandes (quota des 3 dernières années)"
    },
    {
-    "type": "Eiffel / IFT",
-    "detail": "1 Eiffel en 2023-2024"
+    "type": "Eiffel",
+    "detail": "1 à 2 candidatures possibles pour les présélectionnés majors de promotion INDP1 ; très sélective (1 obtenue en 2023-2024)"
+   },
+   {
+    "type": "Télécom SudParis",
+    "detail": "Aucune bourse en dehors de l'exonération des frais : prévoir comment financer le séjour"
    }
   ],
-  "liens": [],
+  "liens": [
+   {
+    "titre": "Plateforme de candidature Télécom SudParis",
+    "url": "https://telecom-sudparis.isa-inscription.com/"
+   }
+  ],
   "admissions": [
    {
     "annee": "2023-2024",
@@ -670,23 +668,37 @@
     "boursesEtrangeres": 0,
     "typeBoursesEtrangeres": null,
     "note": null
+   },
+   {
+    "annee": "2027-2028",
+    "admis": 8,
+    "boursesMESRS": null,
+    "boursesEtrangeres": null,
+    "typeBoursesEtrangeres": null,
+    "note": "Tous les présélectionnés admis (jury de novembre 2026)"
    }
   ],
   "aCompleter": [
-   "eligibilite (moyenne minimale)",
-   "documents",
+   "langue",
    "logement",
-   "frais",
-   "langue"
+   "filières réellement suivies",
+   "bourses MESRS 2027-2028"
   ],
   "sources": [
    "S33",
    "S34",
    "S35",
    "S36",
-   "S64"
+   "S64",
+   "S68",
+   "S69"
   ],
-  "notes": [],
+  "notes": [
+   "Calendrier 2026 : appel le 25/09, manifestation d'intérêt jusqu'au 29/09 à 14h, présélection à partir du 06/10, dépôt jusqu'au 16/10.",
+   "Dépôt 2026 : plateforme ouverte du 05/10 au 17/10 ; déposer au plus tard le 16/10 par prudence.",
+   "2027-2028 : les 8 candidats présélectionnés ont tous été admis.",
+   "L'admission reste soumise au maintien des résultats jusqu'au départ ; elle annule les autres candidatures et ferme les prochains appels de mobilité."
+  ],
   "ecoleId": "telecom-sudparis",
   "id": "telecom-sudparis-dd",
   "domaines": [
@@ -700,11 +712,13 @@
    "mq"
   ],
   "eligibiliteCommune": true,
-  "etapesCommunes": true,
-  "anneeReference": null,
-  "periodeAppel": null,
-  "moyenneIndp1Min": null,
+  "etapesCommunes": false,
+  "anneeReference": "2027-2028",
+  "periodeAppel": "Fin septembre (début de 2A)",
+  "moyenneIndp1Min": 15.5,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": "INDP1 seule (moyenne annuelle des 2 semestres, session principale)",
   "toeicMin": null,
   "stageIngenieur": "facultatif"
  },
@@ -834,6 +848,8 @@
   "periodeAppel": "2e semaine de mars",
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": null,
   "toeicMin": null,
   "stageIngenieur": "facultatif"
  },
@@ -943,6 +959,8 @@
   "periodeAppel": "2e semaine de mars",
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": null,
   "toeicMin": null,
   "stageIngenieur": "facultatif"
  },
@@ -954,9 +972,9 @@
   "dureeTexte": "1,5 an",
   "entree": null,
   "langue": null,
-  "places": 5,
-  "fraisScolarite": null,
-  "moisLancementAppel": "Mai",
+  "places": "5 au maximum (selon la pertinence des candidatures)",
+  "fraisScolarite": "5 900 € (plein tarif, à la charge de l'étudiant) ; aide de CentraleSupélec possible pour une partie ou la totalité",
+  "moisLancementAppel": "Avril",
   "filieres": [
    {
     "code": "SAR",
@@ -970,18 +988,69 @@
     "id": 29
    }
   ],
-  "eligibilite": [],
-  "etapes": [],
-  "calendrier": [],
-  "documents": [],
+  "eligibilite": [
+   "Être en 2A (INDP2) au moment de l'appel",
+   "Moyenne générale des 3 semestres (S1 + S2 + S3) / 3 ≥ 13,75/20, session principale (appel révisé du 27/04/2026)",
+   "ECTS : au moins 54/60 en INDP1 et 30/30 en S3 (plus d'ECTS en INDP1 = classé avant)",
+   "Stage de formation humaine validé",
+   "Bons niveaux d'anglais et de français (bonnes moyennes, TOEIC 750 ou plus)",
+   "Pas déjà retenu pour un autre DD ou une mobilité confirmée",
+   "Toute information erronée sur les moyennes ou les ECTS annule la candidature"
+  ],
+  "etapes": [
+   "Manifestation d'intérêt (formulaire de la Direction des stages)",
+   "Présélection par SUP'COM : résultats des 3 semestres et niveau en langues",
+   "Inscription et dépôt du dossier sur la plateforme de l'Université Paris-Saclay (admissibles seulement)",
+   "Sélection finale : classement, moyennes de français et d'anglais, score TOEIC, stage de formation humaine",
+   "Admission ; prévenir la Direction des stages dès le dépôt terminé"
+  ],
+  "calendrier": [
+   {
+    "etape": "Lancement de l'appel",
+    "date": "2026-04-22"
+   },
+   {
+    "etape": "Manifestation d'intérêt (délai initial, 8h)",
+    "date": "2026-04-27"
+   },
+   {
+    "etape": "Manifestation d'intérêt (délai prolongé, 12h)",
+    "date": "2026-04-29"
+   },
+   {
+    "etape": "Dépôt sur la plateforme Paris-Saclay (date conseillée)",
+    "date": "2026-05-28"
+   }
+  ],
+  "documents": [
+   "Lettre de motivation en anglais",
+   "CV en anglais",
+   "Tous les relevés de notes SUP'COM",
+   "Lettres de recommandation en anglais d'enseignants scientifiques, indiquant le rang dans la promotion ou le cours (2 au minimum selon l'appel)",
+   "Passeport ou CIN",
+   "Score TOEIC"
+  ],
   "logement": null,
   "bourses": [
    {
     "type": "IFT",
-    "detail": "3 en 2023-2024"
+    "detail": "Bourse de l'Institut Français de Tunisie possible : 3 en 2023-2024, aucune les 2 années suivantes"
+   },
+   {
+    "type": "Aide CentraleSupélec (M2)",
+    "detail": "Réduction partielle ou totale des frais, sur demande après l'admission ; décidée par un comité (motivation, projet de thèse, excellence, situation financière). 2 des 3 admis SUP'COM semblent en avoir bénéficié en 2025-2026"
    }
   ],
-  "liens": [],
+  "liens": [
+   {
+    "titre": "M2 Systèmes avancés de radiocommunication (Université Paris-Saclay)",
+    "url": "https://www.universite-paris-saclay.fr/formation/master/electronique-energie-electrique-automatique/m2-systemes-avances-de-radiocommunication-sar"
+   },
+   {
+    "titre": "M2 Advanced Wireless Communications Systems (page en anglais)",
+    "url": "https://www.universite-paris-saclay.fr/en/education/masters-degree/electrical-engineering/m2-advanced-wireless-communications-systems"
+   }
+  ],
   "admissions": [
    {
     "annee": "2023-2024",
@@ -1017,34 +1086,37 @@
    }
   ],
   "aCompleter": [
-   "eligibilite",
-   "etapes",
-   "calendrier",
-   "documents",
    "langue",
-   "frais",
-   "logement"
+   "logement",
+   "durée exacte"
   ],
   "sources": [
    "S34",
    "S35",
    "S36",
-   "S64"
+   "S64",
+   "S67"
   ],
-  "notes": [],
+  "notes": [
+   "Programme SAR mis à jour : la part intelligence artificielle et machine learning a été renforcée.",
+   "Appel initial (22/04/2026) : INDP1 ≥ 13,5 et S3 ≥ 13,5. Peu de candidats éligibles : l'appel révisé du 27/04/2026 les a remplacés par une seule moyenne générale des 3 semestres ≥ 13,75.",
+   "Les admis paient les frais et leur séjour en France. Partenariat de plus de 14 ans."
+  ],
   "ecoleId": "centralesupelec",
   "id": "centralesupelec-dd",
   "domaines": [
    "rt",
    "rf"
   ],
-  "eligibiliteCommune": true,
-  "etapesCommunes": true,
-  "anneeReference": null,
-  "periodeAppel": null,
+  "eligibiliteCommune": false,
+  "etapesCommunes": false,
+  "anneeReference": "2026-2027",
+  "periodeAppel": "Fin avril (2e semestre de 2A)",
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
-  "toeicMin": null,
+  "moyenneGeneraleMin": 13.75,
+  "regleMoyenne": "Moyenne générale des 3 semestres seule : (S1 + S2 + S3) / 3 (appel révisé 2026 ; l'appel initial demandait INDP1 et S3 ≥ 13,5)",
+  "toeicMin": 750,
   "stageIngenieur": "obligatoire"
  },
  {
@@ -1187,6 +1259,8 @@
   "periodeAppel": "1re semaine de mars",
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": null,
   "toeicMin": null,
   "stageIngenieur": "facultatif"
  },
@@ -1405,79 +1479,21 @@
   "periodeAppel": "Début avril",
   "moyenneIndp1Min": 13.25,
   "moyenneS3Min": 13.25,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": "INDP1 et S3, chacune avec son seuil",
   "toeicMin": 750,
-  "stageIngenieur": "obligatoire"
- },
- {
-  "type": "MND",
-  "intitule": "Mobilité 3A (semestre d'études + PFE)",
-  "diplomeObtenu": null,
-  "dureeMois": 12,
-  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
-  "entree": "3A",
-  "langue": null,
-  "places": null,
-  "fraisScolarite": null,
-  "moisLancementAppel": null,
-  "filieres": [
-   {
-    "code": null,
-    "nom": "Human machine dialogue, advanced computer vision, data mining, sensing and radar technologies, deep learning",
-    "groupe": null,
-    "domaines": [
-     "ia",
-     "sm",
-     "rf"
-    ],
-    "description": "Dialogue homme-machine, vision, fouille de données, radar",
-    "id": 41
-   }
-  ],
-  "eligibilite": [],
-  "etapes": [],
-  "calendrier": [],
-  "documents": [],
-  "logement": null,
-  "bourses": [],
-  "liens": [],
-  "admissions": [],
-  "aCompleter": [
-   "langue",
-   "frais",
-   "logement",
-   "places"
-  ],
-  "sources": [
-   "S36",
-   "S64"
-  ],
-  "notes": [],
-  "ecoleId": "unitn",
-  "id": "unitn-mnd",
-  "domaines": [
-   "ia",
-   "rf",
-   "sm"
-  ],
-  "eligibiliteCommune": true,
-  "etapesCommunes": true,
-  "anneeReference": null,
-  "periodeAppel": null,
-  "moyenneIndp1Min": null,
-  "moyenneS3Min": null,
-  "toeicMin": null,
   "stageIngenieur": "obligatoire"
  },
  {
   "type": "DD",
   "intitule": "Master EEEA, parcours international ICS (Intelligent Communicating Systems)",
   "diplomeObtenu": "Diplôme national de master + diplôme SUP'COM",
-  "dureeMois": null,
-  "dureeTexte": "Entrée directe en M2 : 1 semestre de cours + stage PFE (le tableau de la présentation indique 1,5 an)",
+  "dureeMois": 12,
+  "dureeTexte": "1 an : semestre d'études (accès direct en M2) + semestre de stage PFE",
   "entree": null,
   "langue": null,
-  "places": "4 à 6",
-  "fraisScolarite": null,
+  "places": "4 au maximum à l'appel (6 admis en 2026-2027 grâce à 2 postes ajoutés par Rennes)",
+  "fraisScolarite": "Pris en charge par l'Université de Rennes pour les admis 2026-2027",
   "moisLancementAppel": "Avril",
   "filieres": [
    {
@@ -1494,8 +1510,23 @@
     "id": 42
    }
   ],
-  "eligibilite": [],
-  "etapes": [],
+  "eligibilite": [
+   "Moyenne générale INDP1 ≥ 13/20 (session principale)",
+   "Moyenne du S3 ≥ 13/20 (session principale)",
+   "Moyenne des 3 semestres ≥ 13,25/20",
+   "ECTS : au moins 54/60 en INDP1 et 30/30 en S3 (plus d'ECTS en INDP1 = classé avant)",
+   "Stage de formation humaine validé",
+   "Bons niveaux d'anglais et de français (TOEIC 750 ou plus)",
+   "Toute information erronée sur les moyennes ou les ECTS annule la candidature"
+  ],
+  "etapes": [
+   "Manifestation d'intérêt (formulaire de la Direction des stages)",
+   "Présélection par SUP'COM, selon les ECTS validés puis le score de mérite",
+   "Dépôt du dossier par les présélectionnés (inscription sur la plateforme indiquée : Paris-Saclay selon l'appel)",
+   "Classement des dossiers par l'équipe du master ICS",
+   "Admission ; confirmation par e-mail sous 24 h",
+   "Admission finale si les résultats se maintiennent jusqu'à la fin de l'année"
+  ],
   "calendrier": [
    {
     "etape": "Inscription à la session d'information",
@@ -1504,14 +1535,25 @@
    {
     "etape": "Lancement de l'appel et session d'information",
     "date": "2026-04-22"
+   },
+   {
+    "etape": "Manifestation d'intérêt (8h)",
+    "date": "2026-04-27"
    }
   ],
-  "documents": [],
+  "documents": [
+   "Lettre de motivation en anglais",
+   "CV en anglais",
+   "Tous les relevés de notes SUP'COM",
+   "Au moins 2 lettres de recommandation en anglais d'enseignants scientifiques (indiquant le rang dans la promotion ou le cours)",
+   "Passeport ou CIN",
+   "Score TOEIC"
+  ],
   "logement": null,
   "bourses": [
    {
-    "type": "Bourses Université de Rennes",
-    "detail": "6 en 2026-2027"
+    "type": "Bourse de mobilité de l'Université de Rennes",
+    "detail": "Pour les 6 admis 2026-2027, avec l'exemption des frais de scolarité"
    }
   ],
   "liens": [
@@ -1527,28 +1569,26 @@
     "boursesMESRS": null,
     "boursesEtrangeres": 6,
     "typeBoursesEtrangeres": "Université de Rennes",
-    "note": null
+    "note": "24 manifestations d'intérêt, 16 éligibles, 12 présélectionnés, 4 admis puis 2 postes ajoutés"
    }
   ],
   "aCompleter": [
-   "dureeMois",
-   "eligibilite",
-   "etapes",
-   "documents",
    "langue",
-   "frais",
-   "logement"
+   "logement",
+   "montant de la bourse"
   ],
   "sources": [
    "S34",
    "S36",
    "S64",
-   "S63"
+   "S63",
+   "S65"
   ],
   "notes": [
-   "Durée à confirmer : 1 an (M2) ou 1,5 an selon les documents",
    "Nouveau programme : première édition en 2026-2027 (appel d'avril 2026). Le master ICS est la version internationale de l'ancien master SIVOS (Signal, Vision, Ondes, Systèmes).",
-   "À SUP'COM : programme ingénieur en télécommunications ; à Rennes : ISTIC, master EEEA parcours ICS."
+   "À SUP'COM : programme ingénieur en télécommunications ; à Rennes : ISTIC, master EEEA parcours ICS.",
+   "Score de mérite utilisé pour la présélection 2026 : [moyenne des 3 semestres + 0,15 × moyenne d'anglais + 0,05 × moyenne de français] / 1,2, avec moyenne des 3 semestres = (2 × INDP1 + S3) / 3, anglais = moyenne des 3 semestres d'anglais et du TOEIC ramené sur 20, français = moyenne des 3 semestres.",
+   "Première édition 2026 : 24 intérêts, 8 non éligibles (moyennes ou ECTS), 12 dossiers présélectionnés pour 4 postes, 6 admis au final."
   ],
   "ecoleId": "univ-rennes",
   "id": "univ-rennes-dd",
@@ -1558,13 +1598,15 @@
    "rt",
    "rf"
   ],
-  "eligibiliteCommune": true,
-  "etapesCommunes": true,
+  "eligibiliteCommune": false,
+  "etapesCommunes": false,
   "anneeReference": "2026-2027",
   "periodeAppel": "Fin avril",
-  "moyenneIndp1Min": null,
-  "moyenneS3Min": null,
-  "toeicMin": null,
+  "moyenneIndp1Min": 13.0,
+  "moyenneS3Min": 13.0,
+  "moyenneGeneraleMin": 13.25,
+  "regleMoyenne": "INDP1, S3 et moyenne générale des 3 semestres (2 × INDP1 + S3) / 3, chacune avec son seuil",
+  "toeicMin": 750,
   "stageIngenieur": "obligatoire"
  },
  {
@@ -1626,6 +1668,8 @@
   "periodeAppel": "2e semaine de février",
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": null,
   "toeicMin": null,
   "stageIngenieur": "facultatif"
  },
@@ -1697,6 +1741,8 @@
   "periodeAppel": null,
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": null,
   "toeicMin": null,
   "stageIngenieur": null
  },
@@ -1806,6 +1852,8 @@
   "periodeAppel": "2e semaine de février",
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": null,
   "toeicMin": null,
   "stageIngenieur": "obligatoire"
  },
@@ -1989,6 +2037,8 @@
   "periodeAppel": "Mi-mars (session d'information fin février)",
   "moyenneIndp1Min": 13.5,
   "moyenneS3Min": 13.25,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": "INDP1 et S3, chacune avec son seuil",
   "toeicMin": 750,
   "stageIngenieur": "obligatoire"
  },
@@ -2117,6 +2167,8 @@
   "periodeAppel": "Début avril (délais très courts : 3 jours)",
   "moyenneIndp1Min": 13.0,
   "moyenneS3Min": 13.0,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": "INDP1 et S3, chacune avec son seuil",
   "toeicMin": 750,
   "stageIngenieur": "obligatoire"
  },
@@ -2201,6 +2253,8 @@
   "periodeAppel": null,
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": null,
   "toeicMin": null,
   "stageIngenieur": "obligatoire"
  },
@@ -2326,6 +2380,8 @@
   "periodeAppel": null,
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": null,
   "toeicMin": null,
   "stageIngenieur": "obligatoire"
  },
@@ -2491,320 +2547,8 @@
   "periodeAppel": "Mi-mars (calendrier très serré)",
   "moyenneIndp1Min": null,
   "moyenneS3Min": null,
-  "toeicMin": null,
-  "stageIngenieur": "obligatoire"
- },
- {
-  "type": "MND",
-  "intitule": "Mobilité 3A (semestre d'études + PFE)",
-  "diplomeObtenu": null,
-  "dureeMois": 12,
-  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
-  "entree": null,
-  "langue": null,
-  "places": null,
-  "fraisScolarite": null,
-  "moisLancementAppel": null,
-  "filieres": [
-   {
-    "code": null,
-    "nom": "Infrastructures technologiques et nouveaux systèmes, network projects",
-    "groupe": null,
-    "domaines": [
-     "rt",
-     "cl"
-    ],
-    "description": "Infrastructures et projets réseaux",
-    "id": 70
-   },
-   {
-    "code": null,
-    "nom": "Internet of things, embedded systems applications",
-    "groupe": null,
-    "domaines": [
-     "iot",
-     "em"
-    ],
-    "description": "IoT et embarqué",
-    "id": 71
-   },
-   {
-    "code": null,
-    "nom": "Artificial intelligence",
-    "groupe": null,
-    "domaines": [
-     "ia"
-    ],
-    "description": "IA",
-    "id": 72
-   }
-  ],
-  "eligibilite": [],
-  "etapes": [],
-  "calendrier": [],
-  "documents": [],
-  "logement": null,
-  "bourses": [],
-  "liens": [],
-  "admissions": [],
-  "aCompleter": [
-   "langue",
-   "frais",
-   "logement",
-   "places"
-  ],
-  "sources": [
-   "S36",
-   "S64"
-  ],
-  "notes": [],
-  "ecoleId": "cnam",
-  "id": "cnam-mnd",
-  "domaines": [
-   "ia",
-   "cl",
-   "rt",
-   "em",
-   "iot"
-  ],
-  "eligibiliteCommune": true,
-  "etapesCommunes": true,
-  "anneeReference": null,
-  "periodeAppel": null,
-  "moyenneIndp1Min": null,
-  "moyenneS3Min": null,
-  "toeicMin": null,
-  "stageIngenieur": "obligatoire"
- },
- {
-  "type": "MND",
-  "intitule": "Mobilité 3A (semestre d'études + PFE)",
-  "diplomeObtenu": null,
-  "dureeMois": 12,
-  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
-  "entree": null,
-  "langue": null,
-  "places": null,
-  "fraisScolarite": null,
-  "moisLancementAppel": null,
-  "filieres": [
-   {
-    "code": null,
-    "nom": "Algorithmique répartie, distributed data, software testing",
-    "groupe": null,
-    "domaines": [
-     "gl",
-     "cl"
-    ],
-    "description": "Algorithmique répartie, données distribuées, test logiciel",
-    "id": 73
-   },
-   {
-    "code": null,
-    "nom": "Architecture de services et IoT, WLAN and IoT",
-    "groupe": null,
-    "domaines": [
-     "iot",
-     "rt"
-    ],
-    "description": "Architecture de services, WLAN, IoT",
-    "id": 74
-   },
-   {
-    "code": null,
-    "nom": "Réseaux cellulaires, advanced data networks",
-    "groupe": null,
-    "domaines": [
-     "rt"
-    ],
-    "description": "Réseaux cellulaires, réseaux de données avancés",
-    "id": 75
-   },
-   {
-    "code": null,
-    "nom": "Sécurité des SI, law and IT",
-    "groupe": null,
-    "domaines": [
-     "cy"
-    ],
-    "description": "Sécurité des SI, droit",
-    "id": 76
-   }
-  ],
-  "eligibilite": [],
-  "etapes": [],
-  "calendrier": [],
-  "documents": [],
-  "logement": null,
-  "bourses": [],
-  "liens": [],
-  "admissions": [],
-  "aCompleter": [
-   "langue",
-   "frais",
-   "logement",
-   "places"
-  ],
-  "sources": [
-   "S36",
-   "S64"
-  ],
-  "notes": [],
-  "ecoleId": "inp-grenoble",
-  "id": "inp-grenoble-mnd",
-  "domaines": [
-   "cy",
-   "cl",
-   "gl",
-   "rt",
-   "iot"
-  ],
-  "eligibiliteCommune": true,
-  "etapesCommunes": true,
-  "anneeReference": null,
-  "periodeAppel": null,
-  "moyenneIndp1Min": null,
-  "moyenneS3Min": null,
-  "toeicMin": null,
-  "stageIngenieur": "obligatoire"
- },
- {
-  "type": "MND",
-  "intitule": "Mobilité 3A (semestre d'études + PFE)",
-  "diplomeObtenu": null,
-  "dureeMois": 12,
-  "dureeTexte": "1 an : semestre d'études + semestre de PFE",
-  "entree": null,
-  "langue": null,
-  "places": null,
-  "fraisScolarite": null,
-  "moisLancementAppel": null,
-  "filieres": [
-   {
-    "code": null,
-    "nom": "Dynamic and social network analysis, machine learning, statistical learning, neural networks, linear system theory",
-    "groupe": null,
-    "domaines": [
-     "ia",
-     "mq"
-    ],
-    "description": "Analyse de réseaux sociaux, apprentissage statistique, théorie des systèmes linéaires",
-    "id": 77
-   }
-  ],
-  "eligibilite": [],
-  "etapes": [],
-  "calendrier": [],
-  "documents": [],
-  "logement": null,
-  "bourses": [],
-  "liens": [],
-  "admissions": [],
-  "aCompleter": [
-   "langue",
-   "frais",
-   "logement",
-   "places"
-  ],
-  "sources": [
-   "S36",
-   "S64"
-  ],
-  "notes": [],
-  "ecoleId": "bilkent",
-  "id": "bilkent-mnd",
-  "domaines": [
-   "ia",
-   "mq"
-  ],
-  "eligibiliteCommune": true,
-  "etapesCommunes": true,
-  "anneeReference": null,
-  "periodeAppel": null,
-  "moyenneIndp1Min": null,
-  "moyenneS3Min": null,
-  "toeicMin": null,
-  "stageIngenieur": "obligatoire"
- },
- {
-  "type": "MND",
-  "intitule": "Mobilité (détails non communiqués)",
-  "diplomeObtenu": null,
-  "dureeMois": null,
-  "dureeTexte": null,
-  "entree": null,
-  "langue": null,
-  "places": null,
-  "fraisScolarite": null,
-  "moisLancementAppel": null,
-  "filieres": [],
-  "eligibilite": [],
-  "etapes": [],
-  "calendrier": [],
-  "documents": [],
-  "logement": null,
-  "bourses": [],
-  "liens": [],
-  "admissions": [],
-  "aCompleter": [
-   "tout"
-  ],
-  "sources": [
-   "S37",
-   "S64"
-  ],
-  "notes": [],
-  "ecoleId": "enseirb",
-  "id": "enseirb-mnd",
-  "domaines": [],
-  "eligibiliteCommune": true,
-  "etapesCommunes": true,
-  "anneeReference": null,
-  "periodeAppel": null,
-  "moyenneIndp1Min": null,
-  "moyenneS3Min": null,
-  "toeicMin": null,
-  "stageIngenieur": "obligatoire"
- },
- {
-  "type": "MND",
-  "intitule": "Partenaire cité (détails non communiqués)",
-  "diplomeObtenu": null,
-  "dureeMois": null,
-  "dureeTexte": null,
-  "entree": null,
-  "langue": null,
-  "places": null,
-  "fraisScolarite": null,
-  "moisLancementAppel": null,
-  "filieres": [],
-  "eligibilite": [],
-  "etapes": [],
-  "calendrier": [],
-  "documents": [],
-  "logement": null,
-  "bourses": [],
-  "liens": [],
-  "admissions": [],
-  "aCompleter": [
-   "tout"
-  ],
-  "sources": [
-   "S36",
-   "S64"
-  ],
-  "notes": [
-   "Cité dans la liste des partenaires de la présentation du 23/09/2026, pas dans la liste MND du règlement"
-  ],
-  "ecoleId": "ets-montreal",
-  "id": "ets-montreal-mnd",
-  "domaines": [],
-  "eligibiliteCommune": true,
-  "etapesCommunes": true,
-  "anneeReference": null,
-  "periodeAppel": null,
-  "moyenneIndp1Min": null,
-  "moyenneS3Min": null,
+  "moyenneGeneraleMin": null,
+  "regleMoyenne": null,
   "toeicMin": null,
   "stageIngenieur": "obligatoire"
  }

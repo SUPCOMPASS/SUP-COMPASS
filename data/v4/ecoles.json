@@ -7,8 +7,7 @@
   "siteWeb": "https://www.telecom-paris.fr/en/home",
   "miseAJour": "2026-12-11",
   "types": [
-   "DD",
-   "MND"
+   "DD"
   ],
   "domaines": [
    "ia",
@@ -129,15 +128,13 @@
   "siteWeb": "https://www.unitn.it",
   "miseAJour": "2026-12-11",
   "types": [
-   "DD",
-   "MND"
+   "DD"
   ],
   "domaines": [
    "ia",
    "cy",
    "cl",
    "rt",
-   "rf",
    "sm",
    "mq",
    "mi"
@@ -271,80 +268,5 @@
    "mq",
    "mi"
   ]
- },
- {
-  "id": "cnam",
-  "nom": "CNAM – Conservatoire national des arts et métiers",
-  "pays": "France",
-  "ville": "Paris",
-  "siteWeb": "https://www.cnam.fr",
-  "miseAJour": "2026-12-11",
-  "types": [
-   "MND"
-  ],
-  "domaines": [
-   "ia",
-   "cl",
-   "rt",
-   "em",
-   "iot"
-  ]
- },
- {
-  "id": "inp-grenoble",
-  "nom": "Grenoble INP",
-  "pays": "France",
-  "ville": "Grenoble",
-  "siteWeb": "https://www.grenoble-inp.fr",
-  "miseAJour": "2026-12-11",
-  "types": [
-   "MND"
-  ],
-  "domaines": [
-   "cy",
-   "cl",
-   "gl",
-   "rt",
-   "iot"
-  ]
- },
- {
-  "id": "bilkent",
-  "nom": "Université de Bilkent",
-  "pays": "Turquie",
-  "ville": "Ankara",
-  "siteWeb": "https://w3.bilkent.edu.tr",
-  "miseAJour": "2026-12-11",
-  "types": [
-   "MND"
-  ],
-  "domaines": [
-   "ia",
-   "mq"
-  ]
- },
- {
-  "id": "enseirb",
-  "nom": "ENSEIRB-MATMECA (Bordeaux INP)",
-  "pays": "France",
-  "ville": "Bordeaux",
-  "siteWeb": "https://enseirb-matmeca.bordeaux-inp.fr",
-  "miseAJour": "2026-12-11",
-  "types": [
-   "MND"
-  ],
-  "domaines": []
- },
- {
-  "id": "ets-montreal",
-  "nom": "ÉTS Montréal",
-  "pays": "Canada",
-  "ville": "Montréal",
-  "siteWeb": "https://www.etsmtl.ca",
-  "miseAJour": "2026-12-11",
-  "types": [
-   "MND"
-  ],
-  "domaines": []
  }
 ]

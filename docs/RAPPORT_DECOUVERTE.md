@@ -372,6 +372,7 @@ Commandes à retenir : `npm run db:up` (démarrer), `npm run db:down` (arrêter)
 004_maj_metiers_v41.sql
 005_photos_ecoles.sql
 006_maj_mobilite_v42.sql
+007_maj_mobilite_v43.sql
 ```
 
 Elles s'appliquent dans l'ordre, une seule fois chacune. La base retient lesquelles sont passées dans la table `schema_migrations`.

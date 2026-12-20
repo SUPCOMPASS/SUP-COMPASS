@@ -382,5 +382,41 @@
   "titre": "E-mails Direction des stages : stage ingénieur été 2026 et obligation pour les admis en DD ou mobilité (05/05, 18/05, 20/05 et 22/06/2026)",
   "url": null,
   "fiabilite": "officielle (e-mail de la Direction des stages SUP'COM)"
+ },
+ {
+  "id": "S65",
+  "titre": "E-mails Direction des stages : appel DD Université de Rennes 2026-2027, présélection et admissions (avril-mai 2026)",
+  "url": null,
+  "fiabilite": "officielle (e-mail de la Direction des stages SUP'COM)"
+ },
+ {
+  "id": "S66",
+  "titre": "E-mail Direction des stages : dépôt des dossiers et entretiens des présélectionnés DD IMT Atlantique (avril 2026)",
+  "url": null,
+  "fiabilite": "officielle (e-mail de la Direction des stages SUP'COM)"
+ },
+ {
+  "id": "S67",
+  "titre": "E-mails Direction des stages : appel DD CentraleSupélec master SAR 2026-2027 (22/04/2026), appel révisé (27/04/2026), dépôt sur la plateforme Paris-Saclay (mai 2026), mise à jour du programme SAR",
+  "url": "https://www.universite-paris-saclay.fr/formation/master/electronique-energie-electrique-automatique/m2-systemes-avances-de-radiocommunication-sar",
+  "fiabilite": "officielle (e-mail de la Direction des stages SUP'COM)"
+ },
+ {
+  "id": "S68",
+  "titre": "E-mails Direction des stages : DD Télécom SudParis 2027-2028, dépôt des dossiers, entretiens oraux, résultats du jury d'admission et exonération (octobre-novembre 2026)",
+  "url": "https://telecom-sudparis.isa-inscription.com/",
+  "fiabilite": "officielle (e-mail de la Direction des stages SUP'COM)"
+ },
+ {
+  "id": "S69",
+  "titre": "E-mail Direction des stages : appel à candidature DD Télécom SudParis, rentrée 2027-2028 (25/09/2026)",
+  "url": null,
+  "fiabilite": "officielle (e-mail de la Direction des stages SUP'COM)"
+ },
+ {
+  "id": "S70",
+  "titre": "SUP'COM, Direction des stages : « Programmes d'échange à l'international », mise à jour du 9 juillet 2026, et tableau des offres 2025-2026 (septembre 2026)",
+  "url": null,
+  "fiabilite": "officielle (document SUP'COM)"
  }
 ]

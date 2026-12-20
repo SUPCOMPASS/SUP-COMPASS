@@ -287,16 +287,12 @@
    }
   ],
   "mobilites": [
-   "telecom-paris-mnd",
-   "unitn-mnd",
    "esigelec-mnd",
    "ensta-paris-mnd",
    "inp-toulouse-mnd",
    "unipd-mnd",
    "hepia-mnd",
-   "offenburg-mnd",
-   "cnam-mnd",
-   "bilkent-mnd"
+   "offenburg-mnd"
   ],
   "profilAmbitions": [
    5,
@@ -555,8 +551,7 @@
   "mobilites": [
    "esigelec-mnd",
    "ensta-paris-mnd",
-   "hepia-mnd",
-   "inp-grenoble-mnd"
+   "hepia-mnd"
   ],
   "profilAmbitions": [
    3,
@@ -831,9 +826,7 @@
   "mobilites": [
    "esigelec-mnd",
    "inp-toulouse-mnd",
-   "hepia-mnd",
-   "cnam-mnd",
-   "inp-grenoble-mnd"
+   "hepia-mnd"
   ],
   "profilAmbitions": [
    3,
@@ -1090,10 +1083,8 @@
    }
   ],
   "mobilites": [
-   "telecom-paris-mnd",
    "esigelec-mnd",
-   "offenburg-mnd",
-   "inp-grenoble-mnd"
+   "offenburg-mnd"
   ],
   "profilAmbitions": [
    3,
@@ -1413,9 +1404,7 @@
   "mobilites": [
    "esigelec-mnd",
    "inp-toulouse-mnd",
-   "offenburg-mnd",
-   "cnam-mnd",
-   "inp-grenoble-mnd"
+   "offenburg-mnd"
   ],
   "profilAmbitions": [
    1,
@@ -1672,7 +1661,6 @@
    }
   ],
   "mobilites": [
-   "unitn-mnd",
    "inp-toulouse-mnd"
   ],
   "profilAmbitions": [
@@ -1905,8 +1893,7 @@
    }
   ],
   "mobilites": [
-   "ensta-paris-mnd",
-   "cnam-mnd"
+   "ensta-paris-mnd"
   ],
   "profilAmbitions": [
    3,
@@ -2131,9 +2118,7 @@
    "ensta-paris-mnd",
    "inp-toulouse-mnd",
    "hepia-mnd",
-   "offenburg-mnd",
-   "cnam-mnd",
-   "inp-grenoble-mnd"
+   "offenburg-mnd"
   ],
   "profilAmbitions": [
    3,
@@ -2334,8 +2319,6 @@
    }
   ],
   "mobilites": [
-   "telecom-paris-mnd",
-   "unitn-mnd",
    "ensta-paris-mnd",
    "offenburg-mnd"
   ],
@@ -2572,12 +2555,10 @@
    }
   ],
   "mobilites": [
-   "telecom-paris-mnd",
    "ensta-paris-mnd",
    "unipd-mnd",
    "hepia-mnd",
-   "offenburg-mnd",
-   "bilkent-mnd"
+   "offenburg-mnd"
   ],
   "profilAmbitions": [
    3,
@@ -2845,7 +2826,6 @@
    }
   ],
   "mobilites": [
-   "telecom-paris-mnd",
    "esigelec-mnd",
    "offenburg-mnd"
   ],

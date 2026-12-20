@@ -223,7 +223,7 @@ describe('Contenu public', () => {
   it('GET /api/sources : lecture publique avec titres et liens', async () => {
     const res = await request(app).get('/api/sources');
     assert.equal(res.status, 200);
-    assert.equal(res.body.length, 64);
+    assert.equal(res.body.length, 70);
     assert.ok(
       res.body.find((s: { id: string; url: string }) => s.id === 'S46' && s.url.startsWith('http')),
     );
@@ -258,6 +258,31 @@ describe('Contenu public', () => {
     assert.equal(res.body.toeicMin, 750);
     assert.equal(res.body.stageIngenieur, 'obligatoire');
     assert.equal(res.body.anneeReference, '2026-2027');
+  });
+
+  it('programmes v4.3 : chaque école a sa règle de moyenne', async () => {
+    const seuils = async (id: string) => {
+      const p = (await request(app).get(`/api/programmes/${id}`)).body;
+      return [p.moyenneIndp1Min, p.moyenneS3Min, p.moyenneGeneraleMin];
+    };
+    assert.deepEqual(await seuils('centralesupelec-dd'), [null, null, 13.75]);
+    assert.equal((await request(app).get('/api/programmes/centralesupelec-dd')).body.toeicMin, 750);
+    assert.deepEqual(await seuils('univ-rennes-dd'), [13, 13, 13.25]);
+    assert.equal((await request(app).get('/api/programmes/univ-rennes-dd')).body.dureeMois, 12);
+    assert.deepEqual(await seuils('telecom-paris-dd'), [15.5, null, null]);
+    assert.deepEqual(await seuils('telecom-sudparis-dd'), [15.5, null, null]);
+    const regle = (await request(app).get('/api/programmes/telecom-paris-dd')).body.regleMoyenne;
+    assert.match(regle, /INDP1 seule/);
+  });
+
+  it('programmes v4.3 : 17 programmes, 14 écoles, programmes et écoles retirés absents', async () => {
+    assert.equal((await request(app).get('/api/programmes')).body.length, 17);
+    assert.equal((await request(app).get('/api/programmes/cnam-mnd')).status, 404);
+    const ecoles = (await request(app).get('/api/ecoles')).body.map((e: { id: string }) => e.id);
+    assert.equal(ecoles.length, 14);
+    for (const id of ['cnam', 'inp-grenoble', 'bilkent', 'enseirb', 'ets-montreal']) {
+      assert.ok(!ecoles.includes(id), id);
+    }
   });
 
   it('programmes v4.2 : Trente dure 12 mois', async () => {
@@ -510,7 +535,7 @@ describe('Administration', () => {
     assert.equal((await request(app).get('/api/ecoles/ecole-test')).status, 404);
   });
 
-  it('programmes : les 6 champs v4.2 sont modifiables et validés', async () => {
+  it('programmes : les 8 champs v4.2 et v4.3 sont modifiables et validés', async () => {
     const auth = {
       Authorization: `Bearer ${await connecter(env.ADMIN_EMAIL!, env.ADMIN_PASSWORD!)}`,
     };
@@ -523,6 +548,8 @@ describe('Administration', () => {
       periodeAppel: 'Mi-mars',
       moyenneIndp1Min: 12.75,
       moyenneS3Min: 13,
+      moyenneGeneraleMin: 13.25,
+      regleMoyenne: 'Les trois moyennes',
       toeicMin: 800,
       stageIngenieur: 'facultatif',
     };
@@ -535,14 +562,17 @@ describe('Administration', () => {
         publique.periodeAppel,
         publique.moyenneIndp1Min,
         publique.moyenneS3Min,
+        publique.moyenneGeneraleMin,
+        publique.regleMoyenne,
         publique.toeicMin,
         publique.stageIngenieur,
       ],
-      ['2026-2027', 'Mi-mars', 12.75, 13, 800, 'facultatif'],
+      ['2026-2027', 'Mi-mars', 12.75, 13, 13.25, 'Les trois moyennes', 800, 'facultatif'],
     );
     for (const invalide of [
       { moyenneIndp1Min: 21 },
       { moyenneS3Min: -1 },
+      { moyenneGeneraleMin: 20.5 },
       { toeicMin: 991 },
       { stageIngenieur: 'parfois' },
       { anneeReference: '2026' },
