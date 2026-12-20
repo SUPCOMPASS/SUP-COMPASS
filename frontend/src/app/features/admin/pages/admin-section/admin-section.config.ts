@@ -45,6 +45,21 @@ const slug = (text: string) =>
 const NIVEAUX = ['faible', 'moyen', 'fort'];
 const LIGNES = 'Un élément par ligne';
 
+/** Un champ de demande par région (Tunisie, Europe, Amérique du Nord, Golfe) pour un horizon. */
+const REGIONS: [string, string][] = [
+  ['tn', 'Tunisie'],
+  ['eu', 'Europe'],
+  ['na', 'Amérique du Nord'],
+  ['gcc', 'Pays du Golfe'],
+];
+const demandeParRegion = (horizon: 'actuelle' | '2030', titre: string): Field[] =>
+  REGIONS.map(([id, nom]) => ({
+    key: `niveaux.demande.${horizon}.${id}`,
+    label: `${titre} — ${nom}`,
+    kind: 'select',
+    options: NIVEAUX,
+  }));
+
 export const CONFIGS: Record<RessourceAdmin, SectionConfig> = {
   domaines: {
     titre: 'Domaines',
@@ -158,6 +173,8 @@ export const CONFIGS: Record<RessourceAdmin, SectionConfig> = {
         kind: 'select',
         options: NIVEAUX,
       },
+      ...demandeParRegion('actuelle', 'Demande aujourd’hui'),
+      ...demandeParRegion('2030', 'Demande en 2030'),
       {
         key: 'aSavoir',
         label: 'À savoir',
