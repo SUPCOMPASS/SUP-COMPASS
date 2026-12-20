@@ -30,6 +30,16 @@ export type Filiere = {
   description?: string;
 };
 
+/** Admissions d'une année passée (nombre d'admis, bourses, note éventuelle). */
+export type Admission = {
+  annee: string;
+  admis: number | null;
+  boursesMESRS: number | null;
+  boursesEtrangeres: number | null;
+  typeBoursesEtrangeres: string | null;
+  note: string | null;
+};
+
 export type Programme = {
   id: string;
   ecoleId: string;
@@ -52,7 +62,7 @@ export type Programme = {
   logement: string | null;
   bourses: { type: string; detail: string }[];
   liens: { titre: string; url: string }[];
-  admissions: Record<string, unknown>[];
+  admissions: Admission[];
   /** Champs encore à compléter (à signaler, ne rien inventer). */
   aCompleter: string[];
   sources: string[];
@@ -67,6 +77,10 @@ export type Programme = {
   /** Seuils sur 20, session principale. */
   moyenneIndp1Min: number | null;
   moyenneS3Min: number | null;
+  /** Moyenne générale des 3 semestres, (2 × INDP1 + S3) / 3 ; null si l'école ne l'utilise pas. */
+  moyenneGeneraleMin: number | null;
+  /** Quelles moyennes comptent pour cette école, en clair. */
+  regleMoyenne: string | null;
   toeicMin: number | null;
   /** Stage d'été de 2A pour les admis. */
   stageIngenieur: StageIngenieur | null;

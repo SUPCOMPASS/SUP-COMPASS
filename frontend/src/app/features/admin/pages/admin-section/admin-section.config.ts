@@ -261,6 +261,20 @@ export const CONFIGS: Record<RessourceAdmin, SectionConfig> = {
         hint: 'Entre 0 et 20, session principale',
       },
       {
+        key: 'moyenneGeneraleMin',
+        label: 'Moyenne générale minimale (sur 20)',
+        kind: 'number',
+        optional: true,
+        hint: 'Moyenne des 3 semestres, (2 × INDP1 + S3) / 3',
+      },
+      {
+        key: 'regleMoyenne',
+        label: 'Règle de moyenne',
+        kind: 'text',
+        optional: true,
+        hint: 'Quelles moyennes comptent pour cette école, en clair',
+      },
+      {
         key: 'toeicMin',
         label: 'TOEIC minimal',
         kind: 'number',

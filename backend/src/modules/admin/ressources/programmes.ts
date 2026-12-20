@@ -48,6 +48,8 @@ const programme = z.object({
   periodeAppel: optionnel(200),
   moyenneIndp1Min: moyenne('Moyenne INDP1 minimale'),
   moyenneS3Min: moyenne('Moyenne S3 minimale'),
+  moyenneGeneraleMin: moyenne('Moyenne générale minimale'),
+  regleMoyenne: optionnel(500),
   toeicMin: z
     .number({ error: 'TOEIC minimal : un nombre.' })
     .int({ error: 'TOEIC minimal : un nombre entier.' })
@@ -90,13 +92,17 @@ export const programmes: Ressource<typeof programme> = {
       p.moyenneS3Min,
       p.toeicMin,
       p.stageIngenieur,
+      p.moyenneGeneraleMin,
+      p.regleMoyenne,
     ];
     if (creation) {
       await client.query(
         `INSERT INTO programme (id, ecole_id, type, intitule, diplome_obtenu, duree_mois, duree_texte, entree,
            langue, places, frais_scolarite, mois_lancement_appel, logement, notes, a_completer,
-           annee_reference, periode_appel, moyenne_indp1_min, moyenne_s3_min, toeic_min, stage_ingenieur)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)`,
+           annee_reference, periode_appel, moyenne_indp1_min, moyenne_s3_min, toeic_min, stage_ingenieur,
+           moyenne_generale_min, regle_moyenne)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21,
+           $22, $23)`,
         v,
       );
     } else {
@@ -106,7 +112,7 @@ export const programmes: Ressource<typeof programme> = {
              duree_texte = $7, entree = $8, langue = $9, places = $10, frais_scolarite = $11,
              mois_lancement_appel = $12, logement = $13, notes = $14, a_completer = $15,
              annee_reference = $16, periode_appel = $17, moyenne_indp1_min = $18, moyenne_s3_min = $19,
-             toeic_min = $20, stage_ingenieur = $21
+             toeic_min = $20, stage_ingenieur = $21, moyenne_generale_min = $22, regle_moyenne = $23
            WHERE id = $1`,
           v,
         ),

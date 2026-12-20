@@ -274,6 +274,10 @@ async function construire() {
       /** Seuils sur 20, session principale. */
       moyenneIndp1Min: nombreOuNull(p.moyenne_indp1_min),
       moyenneS3Min: nombreOuNull(p.moyenne_s3_min),
+      /** Moyenne des 3 semestres, (2 × INDP1 + S3) / 3. */
+      moyenneGeneraleMin: nombreOuNull(p.moyenne_generale_min),
+      /** Quelles moyennes comptent pour cette école, en clair. */
+      regleMoyenne: p.regle_moyenne,
       toeicMin: p.toeic_min,
       stageIngenieur: p.stage_ingenieur as 'obligatoire' | 'facultatif' | null,
       ...(p.regles_communes ? { eligibiliteCommune: true, etapesCommunes: true } : {}),
