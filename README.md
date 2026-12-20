@@ -9,6 +9,8 @@ SUP'COMPASS aide un étudiant à choisir sa voie après le tronc commun. Le site
 - de préparer une candidature en double diplôme ou en mobilité (écoles partenaires, conditions, calendrier des appels) ;
 - de situer son propre profil grâce à l'Atlas des compétences et au quiz d'orientation.
 
+Pour tester rapidement le site (visiteur, étudiant, admin), voir [DEMO.md](DEMO.md).
+
 Le projet est ouvert : de futurs contributeurs peuvent mettre à jour les données, corriger des erreurs ou ajouter des fonctionnalités.
 
 ---

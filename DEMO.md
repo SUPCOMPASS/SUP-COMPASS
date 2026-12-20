@@ -63,6 +63,7 @@ Les changements apparaissent tout de suite sur le site.
 
 > Le mot de passe admin a été changé dans `backend/.env` après le premier lancement ?
 > Lance `npm run db:seed` pour mettre le compte à jour.
+> Attention : cette commande recharge aussi le contenu d'origine et efface les modifications faites dans l'admin.
 
 ## Arrêter
 
